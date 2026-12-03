@@ -210,6 +210,7 @@ Le rapport réel contient une étape `partial` (audit clavier/lecteur d'écran n
 ## 8. Non vérifié / limites
 
 - **Panneau dans le shell DSH** : la page Web renvoie 401 sans le jeton d'authentification ; aucun jeton n'a été recherché. Le composant réel est rendu et capturé hors shell via `panel.test.mjs` ; l'intégration exacte à la colonne DSH n'est pas vérifiée visuellement.
+- **Rechargement des outils dans le processus en cours** : après une réinstallation GitHub, le paquet installé peut contenir le nouveau code alors que le processus DSH continue d'exposer les anciens schémas d'outils. Un `disable/enable` du bundle a rechargé le catalogue de skills mais **pas** les schémas d'outils ; un redémarrage de DSH est requis. Preuve observée : hash du `gate.js` installé identique au dépôt, mais schéma live encore ancien avant redémarrage.
 - **Lecteur d'écran** : aucun test NVDA/VoiceOver dans cette passe.
 - **Clavier réel** : la sonde de focus automatique existe, mais aucun parcours clavier manuel complet n'a été exécuté sur les références.
 - **Autres navigateurs/OS/appareils** : un seul Edge sur Windows.

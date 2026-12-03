@@ -9,7 +9,9 @@ Ce dépôt contient deux formats complémentaires :
 - un **bundle DeepSeek Harness** avec une entrée dans la barre latérale gauche, 14 skills chargés à la demande, 5 outils Host et une chaîne de vérification navigateur ;
 - un **export portable** de 14 skills Markdown pour les autres agents, avec un noyau de 4 modules et un E2E sans DSH.
 
-> **État daté, pas temps réel.** La passe de vérification du 3 décembre 2026 a observé le bundle installé, 14 skills, 5 outils, l’entrée `end-ai-slop` et le panneau `main` actifs, ainsi que les tests listés dans [docs/VERIFICATION.md](docs/VERIFICATION.md). Après une réinstallation du paquet GitHub, le processus DSH déjà ouvert doit être redémarré pour charger la nouvelle génération Host. Le benchmark pilote **ne démontre pas** une supériorité de rendu du système (A 4,00 / B 3,80) ; voir [benchmark/pilot/README.md](benchmark/pilot/README.md).
+> **État daté, pas temps réel.** La passe de vérification du 3 décembre 2026 a observé le bundle installé, 14 skills, 5 outils, l’entrée `end-ai-slop` et le panneau `main` actifs, ainsi que les tests listés dans [docs/VERIFICATION.md](docs/VERIFICATION.md). Le benchmark pilote **ne démontre pas** une supériorité de rendu du système (A 4,00 / B 3,80) ; voir [benchmark/pilot/README.md](benchmark/pilot/README.md).
+>
+> **Après installation ou mise à jour : redémarrez DSH.** Un `disable/enable` du bundle recharge les skills, mais peut laisser les anciens schémas d’outils dans le processus en cours. Le paquet installé et le dépôt peuvent être identiques alors que l’interface expose encore l’ancienne génération.
 
 ## Le problème
 
