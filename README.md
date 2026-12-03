@@ -40,7 +40,7 @@ Chaque porte exige un artefact. Une étape déclarée terminée sans preuve est 
 
 ### Le bundle est déjà installé ?
 
-Clique sur l'icône **End AI Slop** dans la barre latérale gauche. Le panneau s'ouvre dans la colonne centrale.
+**Redémarre DSH une fois après l'installation ou la mise à jour** : le processus en cours conserve l'ancienne génération du module Host jusqu'au redémarrage. Ensuite, clique sur l'icône **End AI Slop** dans la barre latérale gauche. Le panneau s'ouvre dans la colonne centrale.
 
 Dans une session, demande simplement :
 
@@ -75,6 +75,17 @@ Le dossier `plugin/` contient l’implémentation du bundle ; **c’est la racin
 Après une modification du code Host, DSH doit recharger le module : retire le bundle puis réinstalle-le, ou redémarre DSH. Une modification du seul `client.js` peut être rechargée par HMR si le watcher client est actif.
 
 Si une ancienne installation de `plugin/` existe dans le profil, retire-la avant d’installer la racine : `remove_bundle` sur `@salim-ababulgu/end-ai-slop`, puis `install_bundle` sur la racine.
+
+### Si le bundle n'apparaît toujours pas
+
+1. Vérifie que la dépendance du profil est bien `@salim-ababulgu/end-ai-slop` avec `github:salim-ababulgu/end_ai_slop` (ou un chemin racine), et non un paquet `end-ai-slop` sans scope.
+2. Vérifie que `package.json` à la racine contient `dsh.bundle` et `dsh.client`.
+3. Retire le bundle puis réinstalle-le depuis la **racine** du dépôt ou depuis l'URL GitHub.
+4. Redémarre DSH.
+5. Ouvre **Plugins** : le bundle doit apparaître comme paquet installé, avec son icône et sa description.
+6. Ouvre une nouvelle session et appelle `slop_doctor action=launch`.
+
+Une installation de la racine avant le correctif `3340b6a` créait un simple paquet `end-ai-slop` sans `dsh.bundle` : il n'apparaissait pas comme bundle. Ce cas est corrigé et l'ancien paquet a été retiré du profil.
 
 ### Vérifier l'installation dans DSH
 

@@ -14,8 +14,11 @@ import { startFixtureServer } from '../../tests/fixtures/server.mjs'
 
 const pluginRoot = fileURLToPath(new URL('..', import.meta.url))
 const repoRoot = join(pluginRoot, '..')
-const requireFromPlugin = createRequire(join(repoRoot, 'package.json'))
-const { PNG } = requireFromPlugin('pngjs')
+const requireFromPlugin = createRequire(join(pluginRoot, 'index.js'))
+const requireFromRoot = createRequire(join(repoRoot, 'package.json'))
+const { PNG } = (() => {
+  try { return requireFromPlugin('pngjs') } catch { return requireFromRoot('pngjs') }
+})()
 
 function fakeLogger() {
   return { info() {}, warn() {}, error() {}, debug() {} }

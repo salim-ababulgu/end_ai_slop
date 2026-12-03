@@ -15,6 +15,9 @@ Cette page distingue explicitement :
 | Élément | Résultat | Preuve |
 |---|---|---|
 | Bundle installé | `application: applied`, `warnings: []` | `plugin_manager install_bundle` |
+| Source d'installation | `github:salim-ababulgu/end_ai_slop` | `profiles/desktop/package.json` |
+| Paquet installé | import de `index.js` réussi, dépendances optionnelles présentes | import Node + `node_modules` du paquet |
+| Lancement navigateur du paquet installé | Edge 158 lancé sans interface | test isolé du runtime installé |
 | Skills visibles | 14 / 14 | catalogue DSH de la session |
 | Chargement réel d'un skill | contenu `skill-integrity` retourné par l'outil `skill` | appel `skill({ name: 'skill-integrity' })` |
 | Outils visibles | 5 / 5 | `slop_doctor` → `tools.registry` |
@@ -34,6 +37,22 @@ Cette page distingue explicitement :
 | Vérifié visuellement dans DSH | **non vérifié** | page Web DSH en 401, aucun jeton recherché |
 
 Le panneau client est **enregistré** dans les slots, mais son rendu visuel dans l'application authentifiée n'a pas été capturé. On ne peut donc pas affirmer « le panneau s'affiche correctement » ; on peut affirmer « les deux slots sont actifs et le client est syntaxiquement valide ».
+
+### 1.1 Correctif d'installation racine
+
+Une première tentative d'installation depuis GitHub a créé un paquet `end-ai-slop` (sans scope) à partir de la racine du dépôt. Cette racine ne déclarait alors **aucun `dsh.bundle`** : DSH l'a installée comme dépendance ordinaire, sans entrée de bundle, donc sans panneau ni skills. C'était la cause du « il n'y a pas de bundle ».
+
+Correctif appliqué :
+
+- la racine est devenue le paquet installable (`package.json` avec `dsh.bundle`, `dsh.client`, `index.js`, `client.js`, `cordis.patch.yml`) ;
+- `plugin/` est resté le dossier d'implémentation, sans `package.json` propre ;
+- les assets racine (`index.js`, `client.js`, `cordis.patch.yml`, `icon.svg`, `locale`, `docs/DETAIL.md`) sont générés par `plugin/scripts/build-catalog.mjs` pour éviter la dérive ;
+- l'ancien paquet `end-ai-slop` non bundle a été retiré du profil ;
+- `@salim-ababulgu/end-ai-slop` a été réinstallé depuis `github:salim-ababulgu/end_ai_slop`.
+
+Preuve : l'installation GitHub est appliquée, le paquet installé s'importe, ses dépendances optionnelles sont présentes, et son runtime lance Edge 158. Le profil pointe désormais vers `github:salim-ababulgu/end_ai_slop`.
+
+**Limite courante** : le processus DSH déjà lancé conserve l'ancienne génération du module Host. Après la réinstallation, l'outil `slop_doctor` de cette session peut encore afficher un échec `browser.launch` lié à cet ancien module. Un redémarrage de DSH est nécessaire pour charger le paquet GitHub ; le paquet installé a été testé séparément et fonctionne.
 
 ## 2. `slop_doctor`
 

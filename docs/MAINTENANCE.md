@@ -57,9 +57,10 @@ Matrice minimale avant livraison :
 DSH ne recharge pas automatiquement un module Host déjà chargé. Procédure :
 
 1. `plugin_manager remove_bundle` sur `@salim-ababulgu/end-ai-slop` ;
-2. `plugin_manager install_bundle` sur le dossier `plugin/` ;
-3. vérifier `slop_doctor action=launch` ;
-4. vérifier les slots `sidebar.panellist` et `main` via l'inspecteur client.
+2. `plugin_manager install_bundle` sur la **racine du dépôt** (ou `github:salim-ababulgu/end_ai_slop`) ;
+3. redémarrer DSH pour charger la nouvelle génération Host ;
+4. vérifier `slop_doctor action=launch` ;
+5. vérifier les slots `sidebar.panellist` et `main` via l'inspecteur client.
 
 Une modification du seul `client.js` peut être rechargée par HMR si `pnpm run dev:web` ou le watcher équivalent tourne. Sinon, un rafraîchissement de la page DSH peut suffire, mais le bundle doit avoir été reconstruit.
 
@@ -103,6 +104,7 @@ Un module doit rester focalisé. Si deux modules se répètent, fusionner plutô
 |---|---|---|
 | Les skills n'apparaissent pas | bundle non installé, provider non chargé, session démarrée avant l'installation | vérifier `slop_doctor`, rouvrir une session |
 | Le panneau n'apparaît pas | client non rechargé, `main` non enregistré, erreur de composant | inspecter `sidebar.panellist` et `main`, recharger la page, vérifier la console |
+| Le bundle n'apparaît pas dans Plugins | racine installée avant le correctif `3340b6a`, paquet sans `dsh.bundle`, ou ancien paquet `end-ai-slop` non scopé | vérifier `package.json` racine, retirer l'ancien paquet, réinstaller la racine ou GitHub, redémarrer DSH |
 | `slop_study` retourne `DEPENDENCY_MISSING` | `playwright-core` absent | `node plugin/scripts/setup.mjs` |
 | `slop_study` retourne `BROWSER_NOT_FOUND` | Edge/Chrome absent | installer un navigateur ou définir `END_AI_SLOP_BROWSER_PATH` |
 | Capture vide sur une page animée | contenu révélé au scroll ou après interaction | `primeScroll` est actif ; sinon utiliser des étapes de défilement et des captures d'étape |

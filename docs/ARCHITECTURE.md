@@ -4,10 +4,10 @@
 
 End AI Slop est un bundle DSH composé de deux moitiés :
 
-- **Host** (`plugin/index.js` + `plugin/host/`) : publie les skills et enregistre cinq outils ;
-- **Client** (`plugin/client.js`) : ajoute une entrée de navigation dans la barre latérale et un panneau central.
+- **Host** (`index.js` à la racine, généré depuis `plugin/index.js`, et `plugin/host/`) : publie les skills et enregistre cinq outils ;
+- **Client** (`client.js` à la racine, généré depuis `plugin/client.js`) : ajoute une entrée de navigation dans la barre latérale et un panneau central.
 
-Le Host ne dépend d'aucun package DSH à l'import. Il utilise uniquement les API fournies sur `ctx` et Node.js. Les dépendances navigateur et image sont optionnelles et résolues paresseusement.
+La racine du dépôt est le paquet installable. Le dossier `plugin/` contient l'implémentation et les tests ; il n'est pas un paquet DSH séparé.
 
 ```text
 ┌──────────────────────────── DSH Web Client ────────────────────────────┐
@@ -53,7 +53,7 @@ Le Host ne dépend d'aucun package DSH à l'import. Il utilise uniquement les AP
 ## Cycle de vie DSH
 
 1. **Installation** : `plugin_manager install_bundle` ajoute le paquet au profil, lie le dossier local et applique `cordis.patch.yml`.
-2. **Activation Host** : DSH importe `index.js`, appelle `apply(ctx, config)`.
+2. **Activation Host** : DSH importe `index.js`, qui applique `plugin/index.js` avec des chemins explicites vers `plugin/host/`.
 3. **Skills** : `ctx.skills.registerProvider()` enregistre le provider dans la couche globale. Le catalogue de session voit les 14 skills ; l'outil `skill` charge le corps à la demande.
 4. **Outils** : `ctx.tools.register()` enregistre les schémas et les exécuteurs. Le registry DSH les injecte dans le prompt système et les valide avant exécution.
 5. **Client** : le module client est chargé par `window.__ModuleLoader__`. Il enregistre la locale, l'icône `sidebar.panellist` et le panneau `main`.
