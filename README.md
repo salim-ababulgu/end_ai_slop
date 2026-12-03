@@ -2,6 +2,8 @@
 
 **Une infrastructure de compétences pour concevoir des interfaces distinctives, fonctionnelles et vérifiées — pas des rendus génériques.**
 
+Dépôt : [github.com/salim-ababulgu/end_ai_slop](https://github.com/salim-ababulgu/end_ai_slop)
+
 Ce dépôt contient un bundle DeepSeek Harness (DSH) avec une entrée dans la barre latérale gauche, quatorze skills chargés à la demande, cinq outils Host, une base de connaissances versionnée et une chaîne de vérification navigateur réelle.
 
 > État au 3 décembre 2026 : bundle installé, 14 skills visibles dans le catalogue DSH, 5 outils visibles, entrée `end-ai-slop` active dans `sidebar.panellist` et panneau `main` correspondant enregistré. Les preuves et les limites sont dans [docs/VERIFICATION.md](docs/VERIFICATION.md).

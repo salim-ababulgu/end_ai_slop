@@ -197,7 +197,15 @@ Avec les preuves ci-dessus :
 - que les méthodes externes ont été exécutées dans leur dépôt d'origine ;
 - que le système fonctionne sur macOS, Linux, Firefox ou Safari.
 
-## 11. Reproduction
+## 11. Dépôt distant
+
+- Dépôt public : [github.com/salim-ababulgu/end_ai_slop](https://github.com/salim-ababulgu/end_ai_slop)
+- Branche par défaut : `main`
+- Commit initial : `3baeaa8f3f5272450da35ce4c39a182fd690f9fb`
+- Poussé le 3 décembre 2026.
+- Les dépendances `node_modules` et les artefacts `knowledge/studies/` ne sont pas poussés : ils sont ignorés par `.gitignore`. Le code, les skills, les fiches de connaissances, les tests et la documentation le sont.
+
+## 12. Reproduction
 
 ```powershell
 # Dépendances
