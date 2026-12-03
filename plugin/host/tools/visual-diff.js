@@ -126,7 +126,7 @@ export function createVisualDiffTool(runtime) {
       properties: {
         action: { type: 'string', enum: ['capture', 'compare'] },
         url: { type: 'string', description: 'http(s) URL for action capture.' },
-        outputDir: { type: 'string', description: 'Absolute output directory for captures or diff images.' },
+        outputDir: { type: 'string', description: 'Absolute output directory for captures. Relative paths resolve against the Host process cwd; pass an absolute path.' },
         viewports: {
           type: 'array',
           maxItems: 6,
@@ -141,9 +141,9 @@ export function createVisualDiffTool(runtime) {
         colorScheme: { type: 'string', enum: ['light', 'dark', 'no-preference'] },
         reducedMotion: { type: 'string', enum: ['reduce', 'no-preference'] },
         timeoutMs: { type: 'number' },
-        baseline: { type: 'string', description: 'Baseline PNG file or directory (action compare).' },
-        candidate: { type: 'string', description: 'Candidate PNG file or directory (action compare).' },
-        diffPath: { type: 'string', description: 'Diff PNG path for a single-image comparison.' },
+        baseline: { type: 'string', description: 'Baseline PNG file or directory (action compare). Use an absolute path.' },
+        candidate: { type: 'string', description: 'Candidate PNG file or directory (action compare). Use an absolute path.' },
+        diffPath: { type: 'string', description: 'Absolute diff PNG path for a single-image comparison, or absolute directory for a directory comparison.' },
         threshold: { type: 'number', description: 'Per-pixel color threshold, 0-1. Default 0.12.' },
         maxDiffRatio: { type: 'number', description: 'Allowed mismatch ratio, default 0.002 (0.2%).' },
       },

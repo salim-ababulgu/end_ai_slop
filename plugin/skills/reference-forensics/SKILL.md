@@ -53,7 +53,7 @@ useAxe: true
 captureDom: true
 ```
 
-Range les artefacts dans un dossier par étude. Pour un audit de projet, préfère `outputDir` sous `.design/evidence/<date>/` ; pour la connaissance durable, laisse le dossier par défaut `knowledge/studies/`.
+Range les artefacts dans un dossier par étude. Pour un audit de projet, préfère un **chemin absolu** sous `<projet>/.design/evidence/<date>/` ; pour la connaissance durable, laisse le dossier par défaut `knowledge/studies/`.
 
 ### 3. Lecture
 

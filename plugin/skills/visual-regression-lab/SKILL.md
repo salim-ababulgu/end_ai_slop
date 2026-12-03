@@ -48,7 +48,7 @@ Utilise `slop_visual_diff` :
 ```text
 action: capture
 url: http://localhost:3000
-outputDir: .design/visual/<date>/candidate
+outputDir: C:/projet/.design/visual/<date>/candidate
 viewports: [desktop 1440x900, mobile 390x844]
 colorScheme: light
 ```
@@ -57,8 +57,8 @@ Puis :
 
 ```text
 action: compare
-baseline: .design/visual/baseline
-candidate: .design/visual/<date>/candidate
+baseline: C:/projet/.design/visual/baseline
+candidate: C:/projet/.design/visual/<date>/candidate
 maxDiffRatio: 0.002
 ```
 

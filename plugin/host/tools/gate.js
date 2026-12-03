@@ -33,7 +33,7 @@ export function createGateTool(runtime) {
     parameters: {
       type: 'object',
       properties: {
-        reportPath: { type: 'string', description: 'Absolute or relative path to a JSON quality report.' },
+        reportPath: { type: 'string', description: 'Path to a JSON quality report. Use an absolute path; a relative path resolves against the Host process cwd.' },
         report: { type: 'object', description: 'Inline report object when no file is available.' },
         artifactsRoot: { type: 'string', description: 'Base directory for relative evidence paths. Defaults to the report file directory, else the current working directory.' },
         strict: { type: 'boolean', description: 'When true, a done step needs at least one verifiable local file. Default true.' },

@@ -455,7 +455,7 @@ export function createStudyTool(runtime) {
         reducedMotion: { type: 'string', enum: ['reduce', 'no-preference'], description: 'Emulated motion preference. Default no-preference.' },
         locale: { type: 'string', description: 'Browser locale, e.g. fr-FR. Default en-US.' },
         timeoutMs: { type: 'number', description: 'Per-page timeout, 5–120 seconds. Default 30s.' },
-        outputDir: { type: 'string', description: 'Absolute artifact directory. Default knowledge/studies/<studyId>. Relative paths resolve from the current working directory.' },
+        outputDir: { type: 'string', description: 'Absolute artifact directory. Relative paths resolve against the Host process cwd and are unreliable; pass an absolute path. Default knowledge/studies/<studyId>.' },
       },
       additionalProperties: false,
     },
