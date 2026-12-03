@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "studyId": "ref-20261203-102128-benchmark-baseline",
+  "createdAt": "2026-12-03T10:21:47.284Z",
+  "tool": "slop_study",
+  "toolVersion": "0.1.0",
+  "mode": "audit",
+  "label": "benchmark-baseline",
+  "note": "Benchmark reproductible Atelier Fer & Encre.",
+  "artifactsDir": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "executablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:53672/",
+      "title": "Atelier Fer & Encre — Typographie & letterpress à Lyon",
+      "lang": "fr",
+      "views": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": [],
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:53672/",
+          "facts": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\facts-desktop.json",
+          "summary": {
+            "title": "Atelier Fer & Encre — Typographie & letterpress à Lyon",
+            "lang": "fr",
+            "wordCount": 475,
+            "fonts": [
+              {
+                "role": "display",
+                "family": "Iowan Old Style",
+                "size": 80,
+                "weight": "400",
+                "lineHeight": "76.8px"
+              },
+              {
+                "role": "heading",
+                "family": "Cascadia Mono",
+                "size": 11.2,
+                "weight": "600",
+                "lineHeight": "11.424px"
+              },
+              {
+                "role": "heading",
+                "family": "Iowan Old Style",
+                "size": 50.4,
+                "weight": "400",
+                "lineHeight": "51.408px"
+              },
+              {
+                "role": "subheading",
+                "family": "Iowan Old Style",
+                "size": 34.4,
+                "weight": "400",
+                "lineHeight": "35.776px"
+              },
+              {
+                "role": "subheading",
+                "family": "Iowan Old Style",
+                "size": 31.2,
+                "weight": "400",
+                "lineHeight": "34.32px"
+              },
+              {
+                "role": "body",
+                "family": "Cascadia Mono",
+                "size": 11.52,
+                "weight": "400",
+                "lineHeight": "19.008px"
+              },
+              {
+                "role": "body",
+                "family": "Iowan Old Style",
+                "size": 18.88,
+                "weight": "400",
+                "lineHeight": "30.208px"
+              },
+              {
+                "role": "body",
+                "family": "Iowan Old Style",
+                "size": 17,
+                "weight": "400",
+                "lineHeight": "28.05px"
+              }
+            ],
+            "colors": {
+              "text": [
+                {
+                  "value": "27,25,23",
+                  "count": 70
+                },
+                {
+                  "value": "78,72,64",
+                  "count": 23
+                },
+                {
+                  "value": "107,100,90",
+                  "count": 21
+                },
+                {
+                  "value": "138,47,34",
+                  "count": 9
+                },
+                {
+                  "value": "244,239,230",
+                  "count": 7
+                },
+                {
+                  "value": "207,198,184",
+                  "count": 4
+                }
+              ],
+              "background": [
+                {
+                  "value": "27,25,23",
+                  "count": 3
+                },
+                {
+                  "value": "234,227,214",
+                  "count": 2
+                }
+              ]
+            },
+            "layout": {
+              "gridCount": 15,
+              "flexCount": 17,
+              "maxWidths": [
+                {
+                  "value": "1248px",
+                  "count": 8
+                },
+                {
+                  "value": "576px",
+                  "count": 3
+                },
+                {
+                  "value": "341.44px",
+                  "count": 3
+                },
+                {
+                  "value": "434.56px",
+                  "count": 3
+                }
+              ],
+              "horizontalOverflowPixels": 0,
+              "breakpoints": [
+                "(min-width: 56rem)",
+                "(max-width: 34rem)",
+                "(max-width: 56rem)",
+                "(max-width: 40rem)"
+              ]
+            },
+            "a11y": {
+              "h1Count": 1,
+              "skippedLevels": 0,
+              "missingAlt": 0,
+              "emptyInteractive": 0,
+              "smallTargets": 0,
+              "lowContrast": [],
+              "focusProbeFailures": 0
+            },
+            "motion": {
+              "animatedElements": 2,
+              "reducedMotionCss": false
+            },
+            "interaction": {
+              "inventoryCount": 12,
+              "dialogsCount": 0,
+              "shadowHosts": 0,
+              "iframes": 0,
+              "canvases": 0
+            },
+            "assets": {
+              "resourceCount": 1,
+              "transferBytes": 16117,
+              "byType": {
+                "link": 16117
+              },
+              "scripts": 0,
+              "blockingScripts": 0,
+              "stylesheets": 1,
+              "domContentLoadedMs": 89,
+              "loadMs": 146
+            },
+            "frameworkHints": {
+              "next": false,
+              "nuxt": false,
+              "reactRoot": false,
+              "vue": false,
+              "svelte": false,
+              "webComponents": false
+            }
+          },
+          "axe": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\axe-desktop.json",
+          "axeSummary": {
+            "ok": true,
+            "violations": 0,
+            "byImpact": {},
+            "top": []
+          },
+          "screenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\shot-desktop.png",
+          "screenshotBytes": 261669,
+          "screenshotLimited": false,
+          "sha256": "6b8e4df7f5f8089bb2df5186641f1e346425f957e24e2dcb58f40a5f860bd7ca",
+          "viewportScreenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\shot-desktop-viewport.png",
+          "viewportScreenshotBytes": 83709,
+          "dom": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\dom-desktop.html",
+          "domTruncated": false,
+          "aria": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\aria-desktop.txt"
+        },
+        {
+          "name": "tablet",
+          "width": 768,
+          "height": 1024,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": [],
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:53672/",
+          "facts": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\facts-tablet.json",
+          "summary": {
+            "title": "Atelier Fer & Encre — Typographie & letterpress à Lyon",
+            "lang": "fr",
+            "wordCount": 467,
+            "fonts": [
+              {
+                "role": "display",
+                "family": "Iowan Old Style",
+                "size": 62.3,
+                "weight": "400",
+                "lineHeight": "59.8118px"
+              },
+              {
+                "role": "heading",
+                "family": "Cascadia Mono",
+                "size": 11.2,
+                "weight": "600",
+                "lineHeight": "11.424px"
+              },
+              {
+                "role": "heading",
+                "family": "Iowan Old Style",
+                "size": 36.9,
+                "weight": "400",
+                "lineHeight": "37.6339px"
+              },
+              {
+                "role": "subheading",
+                "family": "Iowan Old Style",
+                "size": 27.65,
+                "weight": "400",
+                "lineHeight": "28.7539px"
+              },
+              {
+                "role": "subheading",
+                "family": "Iowan Old Style",
+                "size": 26.08,
+                "weight": "400",
+                "lineHeight": "28.688px"
+              },
+              {
+                "role": "body",
+                "family": "Cascadia Mono",
+                "size": 11.52,
+                "weight": "400",
+                "lineHeight": "19.008px"
+              },
+              {
+                "role": "body",
+                "family": "Iowan Old Style",
+                "size": 18.3,
+                "weight": "400",
+                "lineHeight": "29.2864px"
+              },
+              {
+                "role": "body",
+                "family": "Iowan Old Style",
+                "size": 16.74,
+                "weight": "400",
+                "lineHeight": "27.625px"
+              }
+            ],
+            "colors": {
+              "text": [
+                {
+                  "value": "27,25,23",
+                  "count": 70
+                },
+                {
+                  "value": "78,72,64",
+                  "count": 23
+                },
+                {
+                  "value": "107,100,90",
+                  "count": 20
+                },
+                {
+                  "value": "138,47,34",
+                  "count": 9
+                },
+                {
+                  "value": "244,239,230",
+                  "count": 7
+                },
+                {
+                  "value": "207,198,184",
+                  "count": 4
+                }
+              ],
+              "background": [
+                {
+                  "value": "27,25,23",
+                  "count": 3
+                },
+                {
+                  "value": "234,227,214",
+                  "count": 2
+                }
+              ]
+            },
+            "layout": {
+              "gridCount": 15,
+              "flexCount": 17,
+              "maxWidths": [
+                {
+                  "value": "1248px",
+                  "count": 8
+                },
+                {
+                  "value": "576px",
+                  "count": 3
+                },
+                {
+                  "value": "341.44px",
+                  "count": 3
+                },
+                {
+                  "value": "434.56px",
+                  "count": 3
+                }
+              ],
+              "horizontalOverflowPixels": 0,
+              "breakpoints": [
+                "(min-width: 56rem)",
+                "(max-width: 34rem)",
+                "(max-width: 56rem)",
+                "(max-width: 40rem)"
+              ]
+            },
+            "a11y": {
+              "h1Count": 1,
+              "skippedLevels": 0,
+              "missingAlt": 0,
+              "emptyInteractive": 0,
+              "smallTargets": 0,
+              "lowContrast": [],
+              "focusProbeFailures": 0
+            },
+            "motion": {
+              "animatedElements": 2,
+              "reducedMotionCss": false
+            },
+            "interaction": {
+              "inventoryCount": 12,
+              "dialogsCount": 0,
+              "shadowHosts": 0,
+              "iframes": 0,
+              "canvases": 0
+            },
+            "assets": {
+              "resourceCount": 1,
+              "transferBytes": 16117,
+              "byType": {
+                "link": 16117
+              },
+              "scripts": 0,
+              "blockingScripts": 0,
+              "stylesheets": 1,
+              "domContentLoadedMs": 37,
+              "loadMs": 48
+            },
+            "frameworkHints": {
+              "next": false,
+              "nuxt": false,
+              "reactRoot": false,
+              "vue": false,
+              "svelte": false,
+              "webComponents": false
+            }
+          },
+          "axe": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\axe-tablet.json",
+          "axeSummary": {
+            "ok": true,
+            "violations": 0,
+            "byImpact": {},
+            "top": []
+          },
+          "screenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\shot-tablet.png",
+          "screenshotBytes": 217242,
+          "screenshotLimited": false,
+          "sha256": "411878e35bb4b4a554a4760594ddf5d6056b1ace717923a0cfe4ee83f3ba923c",
+          "viewportScreenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\shot-tablet-viewport.png",
+          "viewportScreenshotBytes": 65275,
+          "dom": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\dom-tablet.html",
+          "domTruncated": false,
+          "aria": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\aria-tablet.txt"
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "height": 844,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": [],
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:53672/",
+          "facts": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\facts-mobile.json",
+          "summary": {
+            "title": "Atelier Fer & Encre — Typographie & letterpress à Lyon",
+            "lang": "fr",
+            "wordCount": 466,
+            "fonts": [
+              {
+                "role": "display",
+                "family": "Iowan Old Style",
+                "size": 42.27,
+                "weight": "400",
+                "lineHeight": "40.5792px"
+              },
+              {
+                "role": "heading",
+                "family": "Cascadia Mono",
+                "size": 11.2,
+                "weight": "600",
+                "lineHeight": "11.424px"
+              },
+              {
+                "role": "heading",
+                "family": "Iowan Old Style",
+                "size": 29.6,
+                "weight": "400",
+                "lineHeight": "30.192px"
+              },
+              {
+                "role": "subheading",
+                "family": "Iowan Old Style",
+                "size": 24,
+                "weight": "400",
+                "lineHeight": "24.96px"
+              },
+              {
+                "role": "subheading",
+                "family": "Iowan Old Style",
+                "size": 22.4,
+                "weight": "400",
+                "lineHeight": "24.64px"
+              },
+              {
+                "role": "body",
+                "family": "Cascadia Mono",
+                "size": 11.52,
+                "weight": "400",
+                "lineHeight": "19.008px"
+              },
+              {
+                "role": "body",
+                "family": "Iowan Old Style",
+                "size": 17.17,
+                "weight": "400",
+                "lineHeight": "27.472px"
+              },
+              {
+                "role": "body",
+                "family": "Iowan Old Style",
+                "size": 16.06,
+                "weight": "400",
+                "lineHeight": "26.5023px"
+              }
+            ],
+            "colors": {
+              "text": [
+                {
+                  "value": "27,25,23",
+                  "count": 70
+                },
+                {
+                  "value": "78,72,64",
+                  "count": 23
+                },
+                {
+                  "value": "107,100,90",
+                  "count": 19
+                },
+                {
+                  "value": "138,47,34",
+                  "count": 9
+                },
+                {
+                  "value": "244,239,230",
+                  "count": 7
+                },
+                {
+                  "value": "207,198,184",
+                  "count": 4
+                }
+              ],
+              "background": [
+                {
+                  "value": "27,25,23",
+                  "count": 3
+                },
+                {
+                  "value": "234,227,214",
+                  "count": 2
+                }
+              ]
+            },
+            "layout": {
+              "gridCount": 15,
+              "flexCount": 17,
+              "maxWidths": [
+                {
+                  "value": "1248px",
+                  "count": 8
+                },
+                {
+                  "value": "576px",
+                  "count": 3
+                },
+                {
+                  "value": "341.44px",
+                  "count": 3
+                },
+                {
+                  "value": "434.56px",
+                  "count": 3
+                }
+              ],
+              "horizontalOverflowPixels": 0,
+              "breakpoints": [
+                "(min-width: 56rem)",
+                "(max-width: 34rem)",
+                "(max-width: 56rem)",
+                "(max-width: 40rem)"
+              ]
+            },
+            "a11y": {
+              "h1Count": 1,
+              "skippedLevels": 0,
+              "missingAlt": 0,
+              "emptyInteractive": 0,
+              "smallTargets": 0,
+              "lowContrast": [],
+              "focusProbeFailures": 0
+            },
+            "motion": {
+              "animatedElements": 2,
+              "reducedMotionCss": false
+            },
+            "interaction": {
+              "inventoryCount": 12,
+              "dialogsCount": 0,
+              "shadowHosts": 0,
+              "iframes": 0,
+              "canvases": 0
+            },
+            "assets": {
+              "resourceCount": 1,
+              "transferBytes": 16117,
+              "byType": {
+                "link": 16117
+              },
+              "scripts": 0,
+              "blockingScripts": 0,
+              "stylesheets": 1,
+              "domContentLoadedMs": 35,
+              "loadMs": 44
+            },
+            "frameworkHints": {
+              "next": false,
+              "nuxt": false,
+              "reactRoot": false,
+              "vue": false,
+              "svelte": false,
+              "webComponents": false
+            }
+          },
+          "axe": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\axe-mobile.json",
+          "axeSummary": {
+            "ok": true,
+            "violations": 0,
+            "byImpact": {},
+            "top": []
+          },
+          "screenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\shot-mobile.png",
+          "screenshotBytes": 181023,
+          "screenshotLimited": false,
+          "sha256": "1ce9046db621e3073c75f382c003488dc4c91403ba09ee56a8b5568e22f578e1",
+          "viewportScreenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\shot-mobile-viewport.png",
+          "viewportScreenshotBytes": 38963,
+          "dom": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\dom-mobile.html",
+          "domTruncated": false,
+          "aria": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\aria-mobile.txt"
+        }
+      ],
+      "finalUrl": "http://127.0.0.1:53672/"
+    }
+  ],
+  "summary": {
+    "pages": 1,
+    "screenshots": 3,
+    "axeViolations": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "stepFailures": 0,
+    "exploredStates": 0,
+    "unobservedStates": [
+      "authentification, paywall ou contenu privé",
+      "erreurs serveur et pannes réseau non provoquées",
+      "données réelles et personnalisation",
+      "lecteur d’écran et parcours clavier manuel complet",
+      "autres navigateurs, appareils et conditions réseau",
+      "parcours scriptés par l’utilisateur",
+      "états révélés par interaction",
+      "lecteur d’écran",
+      "autres navigateurs",
+      "parcours de paiement ou formulaire serveur"
+    ]
+  },
+  "unobservedStates": [
+    "authentification, paywall ou contenu privé",
+    "erreurs serveur et pannes réseau non provoquées",
+    "données réelles et personnalisation",
+    "lecteur d’écran et parcours clavier manuel complet",
+    "autres navigateurs, appareils et conditions réseau",
+    "parcours scriptés par l’utilisateur",
+    "états révélés par interaction",
+    "lecteur d’écran",
+    "autres navigateurs",
+    "parcours de paiement ou formulaire serveur"
+  ],
+  "explore": {
+    "enabled": false,
+    "maxActions": 0,
+    "includeLinks": false
+  },
+  "limitations": [
+    "le contenu derrière authentification, paywall ou personnalisation n’est pas accessible sans session fournie",
+    "axe-core ne couvre pas tous les critères WCAG; une vérification manuelle clavier/lecteur d’écran reste requise",
+    "les iframes cross-origin et les canvas ne sont pas analysés en profondeur",
+    "les animations sont neutralisées pour les captures; leur inventaire ne vaut pas jugement",
+    "un défilement complet est effectué avant capture pour amorcer les contenus différés; un état dépendant d’une interaction précise peut rester absent",
+    "états non observés: 10 (voir unobservedStates)",
+    "navigateur: msedge 158.0.4370.45"
+  ],
+  "studyPath": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\\study.json",
+  "display": "Étude ref-20261203-102128-benchmark-baseline — audit\nArtefacts: C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\baseline\\study\n\n## http://127.0.0.1:53672/\n- desktop: 1440×900, HTTP 200, capture shot-desktop.png (255.5 KiB), axe 0 violations\n  typo: display Iowan Old Style 80px/400; heading Cascadia Mono 11.2px/600; heading Iowan Old Style 50.4px/400; subheading Iowan Old Style 34.4px/400\n  DOM: dom-desktop.html\n- tablet: 768×1024, HTTP 200, capture shot-tablet.png (212.2 KiB), axe 0 violations\n  typo: display Iowan Old Style 62.3px/400; heading Cascadia Mono 11.2px/600; heading Iowan Old Style 36.9px/400; subheading Iowan Old Style 27.65px/400\n  DOM: dom-tablet.html\n- mobile: 390×844, HTTP 200, capture shot-mobile.png (176.8 KiB), axe 0 violations\n  typo: display Iowan Old Style 42.27px/400; heading Cascadia Mono 11.2px/600; heading Iowan Old Style 29.6px/400; subheading Iowan Old Style 24px/400\n  DOM: dom-mobile.html\nNon observé: authentification, paywall ou contenu privé; erreurs serveur et pannes réseau non provoquées; données réelles et personnalisation; lecteur d’écran et parcours clavier manuel complet (+6)\n\nLimites:\n- le contenu derrière authentification, paywall ou personnalisation n’est pas accessible sans session fournie\n- axe-core ne couvre pas tous les critères WCAG; une vérification manuelle clavier/lecteur d’écran reste requise\n- les iframes cross-origin et les canvas ne sont pas analysés en profondeur\n- les animations sont neutralisées pour les captures; leur inventaire ne vaut pas jugement\n- un défilement complet est effectué avant capture pour amorcer les contenus différés; un état dépendant d’une interaction précise peut rester absent\n- états non observés: 10 (voir unobservedStates)\n- navigateur: msedge 158.0.4370.45"
+}

@@ -47,15 +47,22 @@ Ne corrige jamais un `fail` en changeant le rapport. Corrige la cause ou documen
 
 ## Porte de qualité
 
-`slop_gate` vérifie un rapport JSON avant livraison :
+`slop_gate` vérifie un rapport JSON avant livraison. En mode sémantique (`schemaVersion: 2` ou présence de `claims`) :
 
-- une étape `done` exige au moins un fichier de preuve existant ; sinon le verdict est `NOT_VERIFIED` ;
-- une étape `partial`, `blocked`, `not_run` ou `not_applicable` exige une raison ;
-- un finding P0/P1 encore ouvert produit `FAIL` ;
+- une étape `done` doit avoir des `claims` ; chaque claim important exige au moins une preuve existante et **compatible avec sa catégorie** :
+  - visuel → capture, étude avec capture, faits calculés ou axe pour le contraste ;
+  - fonctionnel → étude, capture d'état, ARIA ou test ;
+  - accessibilité → axe, étude, ARIA, capture ;
+  - contenu → document, DOM ou étude ;
+  - code → fichier de code ou test ;
+- une preuve `README.md`, un fichier de code ou une URL ne prouve pas un rendu visuel ;
+- un hash `sha256` fourni est vérifié ;
+- un claim sans preuve, une preuve de mauvais type ou un hash invalide produit `NOT_VERIFIED` ;
+- un finding P0/P1 ouvert produit `FAIL` ;
 - une capacité déclarée `verified` sans preuve produit `NOT_VERIFIED` ;
 - les P2 ouverts et capacités indisponibles produisent `PASS_WITH_RESERVES`.
 
-Un rapport peut être honnête et échouer à la porte : c'est le comportement attendu. La porte ne juge pas la qualité du design, elle refuse une affirmation non étayée.
+Les rapports sans `claims` restent acceptés en mode compatibilité « existence seule », mais ce mode ne prouve pas la validité sémantique. Un rapport honnête peut échouer à la porte : c'est attendu.
 
 ## Preuve de chargement en session
 

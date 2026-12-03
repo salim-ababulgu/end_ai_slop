@@ -39,6 +39,7 @@ These are optional dependencies declared by `plugin/package.json`. They are inst
 | `axe-core` | 4.14.1 | MPL-2.0 | Deque Systems, Inc. and contributors. Used unmodified. Source: https://github.com/dequelabs/axe-core |
 | `pngjs` | 7.0.0 | MIT | Copyright (c) 2013 Krzysztof Kwiatkowski and contributors. |
 | `pixelmatch` | 7.2.0 | ISC | Copyright (c) 2019 Vladimir Agafonkin and contributors. |
+| `react`, `react-dom` | 18.3.1 | MIT | Dev-only dependency for the panel render test (`panel.test.mjs`); not part of the runtime bundle. Copyright Meta Platforms, Inc. and affiliates. |
 
 `playwright-core` does not download browser binaries. This bundle launches a system Microsoft Edge or Google Chrome. Review Microsoft's or Google's terms for browser automation in your context.
 

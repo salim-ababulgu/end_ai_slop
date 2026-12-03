@@ -1,6 +1,7 @@
 /** `slop_knowledge`: versioned, evidence-linked design knowledge. */
-import { join } from 'node:path'
-import { ensureDir, isoNow, listFiles, readJson, safeFileName, stamp, writeJsonAtomic } from '../fsx.js'
+import { copyFile } from 'node:fs/promises'
+import { basename, join } from 'node:path'
+import { ensureDir, isoNow, listFiles, pathExists, readJson, safeFileName, stamp, writeJsonAtomic } from '../fsx.js'
 
 const KINDS = new Set(['principle', 'pattern', 'anti-pattern', 'observation', 'design-system', 'open-question'])
 const CONFIDENCE = new Set(['observed', 'triangulated', 'inferred', 'hypothesis'])
@@ -59,13 +60,99 @@ function normalizeRecordInput(input, { partial = false } = {}) {
 }
 
 function validateEvidencePolicy(record) {
+  if (['principle', 'pattern'].includes(record.kind) && (record.scope || []).length === 0) {
+    throw new Error(`${record.kind} requires at least one scope; a principle without applicability is an unjustified generalization`)
+  }
   if (record.confidence === 'observed' && (record.evidence || []).length === 0) {
     throw new Error('observed knowledge requires at least one evidence entry')
   }
   if (record.confidence === 'triangulated') {
     const evidence = record.evidence || []
-    const distinct = new Set(evidence.map((item) => item.studyId || item.url || item.artifact).filter(Boolean))
+    const distinct = new Set(evidence.map((item) => item.studyId || item.url).filter(Boolean))
     if (distinct.size < 2) throw new Error('triangulated knowledge requires evidence from at least two distinct studies or URLs')
+  }
+}
+
+const STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'des', 'les', 'une', 'dans', 'pour', 'avec', 'que', 'qui', 'est', 'sont', 'sur', 'par', 'pas', 'plus', 'aux', 'ses', 'son', 'sa', 'du', 'de', 'la', 'le', 'un', 'en', 'et', 'ou', 'au', 'ce', 'cette', 'il', 'elle', 'ils', 'elles', 'ne', 'se', 'a', 'à',
+])
+
+function tokensOf(text) {
+  return new Set(String(text || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter((token) => token.length > 2 && !STOP_WORDS.has(token)))
+}
+
+function jaccard(left, right) {
+  const a = left instanceof Set ? left : tokensOf(left)
+  const b = right instanceof Set ? right : tokensOf(right)
+  if (a.size === 0 || b.size === 0) return 0
+  let intersection = 0
+  for (const token of a) if (b.has(token)) intersection += 1
+  return intersection / (a.size + b.size - intersection)
+}
+
+function normalizedTitle(value) {
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+function duplicateCandidates(records, title, statement, id) {
+  const titleKey = normalizedTitle(title)
+  const tokens = tokensOf(statement)
+  const exact = []
+  const near = []
+  for (const record of records) {
+    if (record.id === id || record.status === 'archived') continue
+    const sameTitle = normalizedTitle(record.title) === titleKey
+    const statementSimilarity = jaccard(tokens, tokensOf(record.statement))
+    const titleSimilarity = jaccard(tokensOf(title), tokensOf(record.title))
+    if (sameTitle || statementSimilarity >= 0.9) exact.push({ id: record.id, title: record.title, reason: sameTitle ? 'same title' : 'near-identical statement', statementSimilarity })
+    else if (statementSimilarity >= 0.7 || titleSimilarity >= 0.8) near.push({ id: record.id, title: record.title, reason: 'similar wording', statementSimilarity, titleSimilarity })
+  }
+  return { exact, near }
+}
+
+function hasNegation(text) {
+  return /\b(ne|pas|jamais|aucun|sans|éviter|eviter|avoid|never|not|no)\b/i.test(String(text || ''))
+}
+
+function auditRecords(records) {
+  const active = records.filter((record) => record.status !== 'archived')
+  const duplicates = []
+  const possibleContradictions = []
+  const generalizations = []
+  for (let i = 0; i < active.length; i += 1) {
+    const left = active[i]
+    if (['principle', 'pattern'].includes(left.kind) && (left.scope || []).length === 0) {
+      generalizations.push({ id: left.id, title: left.title, reason: 'principle/pattern without scope' })
+    }
+    if (['observed', 'triangulated'].includes(left.confidence) && (left.evidence || []).length === 0) {
+      generalizations.push({ id: left.id, title: left.title, reason: `${left.confidence} without evidence` })
+    }
+    for (let j = i + 1; j < active.length; j += 1) {
+      const right = active[j]
+      const statementSimilarity = jaccard(tokensOf(left.statement), tokensOf(right.statement))
+      const titleSimilarity = jaccard(tokensOf(left.title), tokensOf(right.title))
+      if (statementSimilarity >= 0.75 || titleSimilarity >= 0.85) {
+        duplicates.push({ a: left.id, b: right.id, statementSimilarity: Number(statementSimilarity.toFixed(3)), titleSimilarity: Number(titleSimilarity.toFixed(3)) })
+        continue
+      }
+      const sharedTags = (left.tags || []).filter((tag) => (right.tags || []).includes(tag))
+      const sharedScope = (left.scope || []).filter((scope) => (right.scope || []).includes(scope))
+      if (sharedTags.length >= 2 && sharedScope.length >= 1 && statementSimilarity >= 0.25 && hasNegation(left.statement) !== hasNegation(right.statement)) {
+        possibleContradictions.push({ a: left.id, b: right.id, sharedTags, sharedScope, statementSimilarity: Number(statementSimilarity.toFixed(3)), reason: 'polarity differs; verify manually' })
+      }
+    }
+  }
+  return {
+    duplicates,
+    possibleContradictions,
+    generalizations,
+    hypotheses: active.filter((record) => record.confidence === 'hypothesis').map((record) => ({ id: record.id, title: record.title, evidenceCount: (record.evidence || []).length })),
   }
 }
 
@@ -119,11 +206,11 @@ async function readAllRecords(runtime) {
 export function createKnowledgeTool(runtime) {
   return {
     name: 'slop_knowledge',
-    description: 'Read and write the versioned design-knowledge base used by the end-ai-slop skills. Records are evidence-linked principles, patterns, anti-patterns, observations, design-system decisions or open questions. Actions: record, revise, get, query, stats, archive. Query it before a new design task; record only distilled, reusable knowledge with provenance.',
+    description: 'Read and write the versioned design-knowledge base used by the end-ai-slop skills. Records are evidence-linked principles, patterns, anti-patterns, observations, design-system decisions or open questions. Actions: record, revise, get, query, stats, audit, seed, archive. Query it before a new design task; record only distilled, reusable knowledge with provenance. Audit reports duplicates, possible contradictions and unjustified generalizations. Seed copies the curated plugin/seed records into an empty store; it never overwrites existing records.',
     parameters: {
       type: 'object',
       properties: {
-        action: { type: 'string', enum: ['record', 'revise', 'get', 'query', 'stats', 'archive'] },
+        action: { type: 'string', enum: ['record', 'revise', 'get', 'query', 'stats', 'audit', 'seed', 'archive'] },
         id: { type: 'string', description: 'Record id for get, revise, archive.' },
         kind: { type: 'string', enum: [...KINDS] },
         title: { type: 'string' },
@@ -176,6 +263,17 @@ export function createKnowledgeTool(runtime) {
       if (action === 'record') {
         const record = normalizeRecordInput(input)
         validateEvidencePolicy(record)
+        const { records } = await readAllRecords(runtime)
+        const duplicates = duplicateCandidates(records, record.title, record.statement)
+        const allowedExact = duplicates.exact.filter((candidate) => candidate.id === input.supersedes)
+        if (duplicates.exact.length > 0 && allowedExact.length === 0) {
+          return {
+            ok: false,
+            code: 'DUPLICATE',
+            duplicateOf: duplicates.exact,
+            display: `Connaissance refusée: doublon probable de ${duplicates.exact.map((item) => item.id).join(', ')}.\nUtiliser revise sur la fiche existante, ou préciser supersedes si le remplacement est intentionnel.`,
+          }
+        }
         const now = isoNow()
         const id = newRecordId(record.title)
         const stored = {
@@ -197,8 +295,9 @@ export function createKnowledgeTool(runtime) {
           ok: true,
           id,
           path,
+          warnings: duplicates.near.map((candidate) => ({ code: 'NEAR_DUPLICATE', ...candidate })),
           record: summaryOf(stored),
-          display: `Connaissance enregistrée: ${id}\n${stored.title} [${stored.kind}/${stored.confidence}]\n${stored.statement}\nPreuves: ${stored.evidence.length} · tags: ${stored.tags.join(', ')}`,
+          display: `Connaissance enregistrée: ${id}\n${stored.title} [${stored.kind}/${stored.confidence}]\n${stored.statement}\nPreuves: ${stored.evidence.length} · tags: ${stored.tags.join(', ')}${duplicates.near.length ? `\nVoisinage proche: ${duplicates.near.map((item) => item.id).join(', ')} — vérifier avant de promouvoir` : ''}`,
         }
       }
 
@@ -287,6 +386,66 @@ export function createKnowledgeTool(runtime) {
           byConfidence,
           latest,
           display: `Base de connaissances: ${records.length} enregistrements dans ${runtime.recordsDir}\n${Object.entries(byKind).map(([kind, count]) => `${kind}: ${count}`).join(' · ')}\nDerniers: ${latest.map((item) => item.title).join('; ') || 'aucun'}`,
+        }
+      }
+
+      if (action === 'audit') {
+        const { records, invalid } = await readAllRecords(runtime)
+        const report = auditRecords(records)
+        const lines = [
+          `Audit de la base: ${records.length} fiches (${invalid.length} fichier(s) invalide(s))`,
+          `Doublons probables: ${report.duplicates.length}`,
+          `Contradictions potentielles: ${report.possibleContradictions.length}`,
+          `Généralisations injustifiées: ${report.generalizations.length}`,
+          `Hypothèses ouvertes: ${report.hypotheses.length}`,
+        ]
+        if (report.duplicates.length) lines.push('', ...report.duplicates.map((pair) => `- doublon ${pair.a} ↔ ${pair.b} (similitude ${pair.statementSimilarity})`))
+        if (report.possibleContradictions.length) lines.push('', ...report.possibleContradictions.map((pair) => `- contradiction à vérifier ${pair.a} ↔ ${pair.b} (${pair.reason})`))
+        if (report.generalizations.length) lines.push('', ...report.generalizations.map((item) => `- généralisation ${item.id}: ${item.reason}`))
+        return {
+          ok: true,
+          total: records.length,
+          invalidFiles: invalid.length,
+          ...report,
+          display: lines.join('\n'),
+        }
+      }
+
+      if (action === 'seed') {
+        const seedDir = join(runtime.packageRoot, 'seed', 'records')
+        const seedFiles = await listFiles(seedDir, (name) => name.endsWith('.json'))
+        if (seedFiles.length === 0) {
+          return { ok: false, code: 'SEED_MISSING', message: `no seed records in ${seedDir}`, display: `Aucune graine trouvée dans ${seedDir}.` }
+        }
+        let copied = 0
+        let skipped = 0
+        for (const file of seedFiles) {
+          let record
+          try {
+            record = await readJson(file)
+          } catch {
+            skipped += 1
+            continue
+          }
+          if (!record || typeof record.id !== 'string' || !/^kb-[a-z0-9-]+$/.test(record.id)) {
+            skipped += 1
+            continue
+          }
+          const destination = join(runtime.recordsDir, `${record.id}.json`)
+          if (await pathExists(destination)) {
+            skipped += 1
+            continue
+          }
+          await copyFile(file, destination)
+          copied += 1
+        }
+        return {
+          ok: true,
+          copied,
+          skipped,
+          seedDir,
+          recordsDir: runtime.recordsDir,
+          display: `Graine: ${copied} fiche(s) copiée(s), ${skipped} ignorée(s) (existante ou invalide).\nSource: ${seedDir}\nDestination: ${runtime.recordsDir}`,
         }
       }
 

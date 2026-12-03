@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -198,6 +199,274 @@ test('visual diff distinguishes identical and changed pixels', async () => {
     assert.ok((await readFile(diff)).length > 0)
   } finally {
     await cleanup()
+  }
+})
+
+test('gate checks claim-to-evidence semantics, not only file existence', async () => {
+  const { dir, cleanup } = await temporaryDirectory()
+  try {
+    const ctx = { logger: fakeLogger() }
+    const runtime = createRuntime(ctx, { knowledgeDir: dir })
+    const tool = createGateTool(runtime)
+    const width = 120
+    const height = 120
+    const image = new PNG({ width, height })
+    for (let index = 0; index < image.data.length; index += 4) {
+      image.data[index] = (index / 4) % 251
+      image.data[index + 1] = (index / 4 * 7) % 241
+      image.data[index + 2] = (index / 4 * 13) % 239
+      image.data[index + 3] = 255
+    }
+    await writeFile(join(dir, 'shot.png'), PNG.sync.write(image))
+    await writeFile(join(dir, 'axe.json'), JSON.stringify({ violations: [] }))
+    await writeFile(join(dir, 'facts.json'), JSON.stringify({ typography: { samples: [] }, layout: {} }))
+    await writeFile(join(dir, 'README.md'), '# not a visual proof\n')
+    const study = {
+      studyId: 'ref-test',
+      pages: [{ url: 'https://example.com', views: [{ screenshot: join(dir, 'shot.png') }] }],
+    }
+    await writeFile(join(dir, 'study.json'), JSON.stringify(study))
+    const baseStep = {
+      id: 'visual-verification',
+      status: 'done',
+      claims: [
+        { id: 'C1', text: 'Le contraste du bouton est mesuré par axe.', evidence: [{ path: 'axe.json', kind: 'axe', supports: 'C1' }] },
+        { id: 'C2', text: 'La typographie display est documentée par les faits calculés.', evidence: [{ path: 'facts.json', kind: 'facts', supports: 'C2' }] },
+        { id: 'C3', text: 'Le rendu visuel est documenté par une capture issue de l’étude.', evidence: [{ path: 'shot.png', kind: 'screenshot', supports: 'C3' }, { path: 'study.json', kind: 'study', supports: 'C3' }] },
+      ],
+    }
+    const valid = await tool.execute({
+      report: { schemaVersion: 2, steps: [baseStep], findings: [] },
+      artifactsRoot: dir,
+    })
+    assert.equal(valid.verdict, 'PASS', valid.display)
+    assert.equal(valid.summary.claimsProven, 3)
+
+    await writeFile(join(dir, 'orphan.png'), PNG.sync.write(image))
+    const orphanScreenshot = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [{
+          id: 'visual-verification',
+          status: 'done',
+          claims: [{ id: 'C1', text: 'Le rendu visuel est prouvé par une capture arbitraire.', evidence: [{ path: 'orphan.png', kind: 'screenshot' }] }],
+        }],
+        findings: [],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(orphanScreenshot.verdict, 'NOT_VERIFIED')
+    assert.ok(orphanScreenshot.issues.some((item) => item.code === 'SCREENSHOT_WITHOUT_PROVENANCE'))
+
+    await writeFile(join(dir, 'empty.png'), '')
+    const emptyEvidence = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [{
+          id: 'visual-verification',
+          status: 'done',
+          claims: [{ id: 'C1', text: 'Le rendu visuel est prouvé par un fichier vide.', evidence: [{ path: 'empty.png', kind: 'screenshot' }] }],
+        }],
+        findings: [],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(emptyEvidence.verdict, 'NOT_VERIFIED')
+    assert.ok(emptyEvidence.issues.some((item) => item.code === 'EVIDENCE_INVALID'))
+
+    const markdownProof = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [{
+          id: 'visual-verification',
+          status: 'done',
+          claims: [{ id: 'C1', text: 'Le rendu visuel du bouton est conforme.', evidence: [{ path: 'README.md', kind: 'document' }] }],
+        }],
+        findings: [],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(markdownProof.verdict, 'NOT_VERIFIED')
+    assert.ok(markdownProof.issues.some((item) => item.code === 'EVIDENCE_KIND_MISMATCH'))
+
+    await writeFile(join(dir, 'study-no-shot.json'), JSON.stringify({ studyId: 'ref-no-shot', pages: [{ views: [] }] }))
+    const inadequateStudy = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [{
+          id: 'visual-verification',
+          status: 'done',
+          claims: [{ id: 'C1', text: 'La composition visuelle est validée.', evidence: [{ path: 'study-no-shot.json', kind: 'study' }] }],
+        }],
+        findings: [],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(inadequateStudy.verdict, 'NOT_VERIFIED')
+    assert.ok(inadequateStudy.issues.some((item) => item.code === 'EVIDENCE_KIND_MISMATCH'))
+
+    const hashMismatch = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [{
+          id: 'visual-verification',
+          status: 'done',
+          claims: [{ id: 'C1', text: 'Le rendu visuel est prouvé par une capture.', evidence: [{ path: 'shot.png', kind: 'screenshot', sha256: '0'.repeat(64) }] }],
+        }],
+        findings: [],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(hashMismatch.verdict, 'NOT_VERIFIED')
+    assert.ok(hashMismatch.issues.some((item) => item.code === 'EVIDENCE_INVALID'))
+
+    const unprovenClaim = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [{ id: 'visual-verification', status: 'done', claims: [{ id: 'C1', text: 'Une affirmation visuelle importante.' }] }],
+        findings: [],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(unprovenClaim.verdict, 'NOT_VERIFIED')
+    assert.ok(unprovenClaim.issues.some((item) => item.code === 'CLAIM_WITHOUT_EVIDENCE'))
+
+    const blocker = await tool.execute({
+      report: {
+        schemaVersion: 2,
+        steps: [baseStep],
+        findings: [{ id: 'F1', severity: 'P0', status: 'open', claim: 'Le bouton principal échoue au contraste.', evidence: [{ path: 'axe.json', kind: 'axe' }] }],
+      },
+      artifactsRoot: dir,
+    })
+    assert.equal(blocker.verdict, 'FAIL')
+  } finally {
+    await cleanup()
+  }
+})
+
+test('knowledge rejects duplicates, unjustified generalization and weak triangulation', async () => {
+  const { dir, cleanup } = await temporaryDirectory()
+  try {
+    const ctx = { logger: fakeLogger() }
+    const runtime = createRuntime(ctx, { knowledgeDir: dir })
+    const tool = createKnowledgeTool(runtime)
+    const first = await tool.execute({
+      action: 'record',
+      kind: 'principle',
+      title: 'Mesure de lecture éditoriale',
+      statement: 'Une mesure de 45 à 70 caractères réduit la fatigue sur un contenu éditorial long et structuré.',
+      confidence: 'inferred',
+      tags: ['typographie', 'lecture'],
+      scope: ['editorial'],
+    })
+    assert.equal(first.ok, true)
+    const duplicate = await tool.execute({
+      action: 'record',
+      kind: 'principle',
+      title: 'Mesure de lecture éditoriale',
+      statement: 'Une mesure de 45 à 70 caractères réduit la fatigue sur un contenu éditorial long et structuré.',
+      confidence: 'inferred',
+      tags: ['typographie', 'lecture'],
+      scope: ['editorial'],
+    })
+    assert.equal(duplicate.ok, false)
+    assert.equal(duplicate.code, 'DUPLICATE')
+
+    await assert.rejects(tool.execute({
+      action: 'record',
+      kind: 'principle',
+      title: 'Principe sans portée',
+      statement: 'Une règle absolue sans contexte ni condition devrait être refusée par la base.',
+      confidence: 'inferred',
+      tags: ['test'],
+    }), /requires at least one scope/)
+
+    await writeFile(join(dir, 'evidence.json'), '{}')
+    await assert.rejects(tool.execute({
+      action: 'record',
+      kind: 'observation',
+      title: 'Triangulation faible',
+      statement: 'Deux artefacts du même étude ne constituent pas deux sources indépendantes.',
+      confidence: 'triangulated',
+      tags: ['test'],
+      scope: ['audit'],
+      evidence: [
+        { studyId: 'same-study', artifact: 'a.json', note: 'artefact A' },
+        { studyId: 'same-study', artifact: 'b.json', note: 'artefact B' },
+      ],
+    }), /two distinct studies or URLs/)
+
+    const hypothesis = await tool.execute({
+      action: 'record',
+      kind: 'observation',
+      title: 'Hypothèse à promouvoir',
+      statement: 'Une hypothèse ne doit devenir observée que si une preuve existe réellement.',
+      confidence: 'hypothesis',
+      tags: ['test'],
+      scope: ['audit'],
+    })
+    assert.equal(hypothesis.ok, true)
+    await assert.rejects(tool.execute({
+      action: 'revise',
+      id: hypothesis.id,
+      confidence: 'observed',
+      changeNote: 'promotion sans preuve',
+    }), /observed knowledge requires/)
+    const promoted = await tool.execute({
+      action: 'revise',
+      id: hypothesis.id,
+      confidence: 'observed',
+      evidence: [{ artifact: 'evidence.json', note: 'preuve créée pour le test' }],
+      changeNote: 'promotion avec preuve',
+    })
+    assert.equal(promoted.record.confidence, 'observed')
+
+    const audit = await tool.execute({ action: 'audit' })
+    assert.equal(audit.ok, true)
+    assert.ok(Array.isArray(audit.duplicates))
+    assert.ok(Array.isArray(audit.possibleContradictions))
+    assert.ok(Array.isArray(audit.generalizations))
+
+    await tool.execute({
+      action: 'record',
+      kind: 'pattern',
+      title: 'Registre de preuve pour une tâche de contenu',
+      statement: 'Pour une tâche éditoriale, un registre de preuves séparé par URL évite de mélanger les observations.',
+      confidence: 'inferred',
+      tags: ['preuve', 'editorial'],
+      scope: ['task-b'],
+    })
+    const taskB = await tool.execute({ action: 'query', filterScope: 'task-b' })
+    assert.ok(taskB.total >= 1)
+    assert.ok(taskB.items.every((item) => (item.scope || []).includes('task-b')))
+    const taskA = await tool.execute({ action: 'query', filterScope: 'audit' })
+    assert.ok(taskA.items.every((item) => (item.scope || []).includes('audit')))
+
+    const seeded = await tool.execute({ action: 'seed' })
+    assert.equal(seeded.ok, true)
+    assert.equal(seeded.copied, 8)
+    const seededAgain = await tool.execute({ action: 'seed' })
+    assert.equal(seededAgain.copied, 0)
+    assert.ok(seededAgain.skipped >= 8)
+  } finally {
+    await cleanup()
+  }
+})
+
+test('root bundle assets and portable export stay in sync', async () => {
+  const rootClient = await readFile(join(repoRoot, 'client.js'), 'utf8')
+  const pluginClient = await readFile(join(pluginRoot, 'client.js'), 'utf8')
+  assert.equal(rootClient, pluginClient)
+  const rootIndex = await readFile(join(repoRoot, 'index.js'), 'utf8')
+  assert.match(rootIndex, /\.\/plugin\/host\/skill-provider\.js/)
+  const patch = await readFile(join(repoRoot, 'cordis.patch.yml'), 'utf8')
+  assert.match(patch, /@salim-ababulgu\/end-ai-slop/)
+  const manifest = JSON.parse(await readFile(join(repoRoot, 'portable', 'MANIFEST.json'), 'utf8'))
+  assert.equal(manifest.skills.length, 14)
+  for (const skill of manifest.skills) {
+    const content = await readFile(join(repoRoot, 'portable', 'skills', skill.name, 'SKILL.md'), 'utf8')
+    assert.equal(createHash('sha256').update(content).digest('hex'), skill.sha256)
   }
 })
 

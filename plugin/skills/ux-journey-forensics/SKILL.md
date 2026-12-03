@@ -69,9 +69,13 @@ mode: journey
 steps:
   - { action: click, selector: "..." }
   - { action: fill, selector: "...", text: "..." }
+  - { action: select, selector: "...", value: "..." }
+  - { action: check, selector: "..." }
   - { action: assertVisible, selector: "..." }
   - { action: screenshot, label: "apres-soumission" }
   - { action: assertText, selector: "...", text: "..." }
+explore: { enabled: true, maxActions: 4 }   # optionnel après les étapes
+notObserved: ["erreur serveur non provoquée", "..."]
 ```
 
 Règles :
@@ -81,7 +85,9 @@ Règles :
 - assertions avant captures finales ;
 - après chaque étape, capture + ARIA si le texte ou la structure change ;
 - si une étape échoue, note l'erreur, ne « continue pas comme si » ;
-- ne déclenche pas d'effet irréversible sur un site tiers.
+- ne déclenche pas d'effet irréversible sur un site tiers ;
+- `explore` est borné : il ne soumet pas de formulaire, ne suit pas les liens par défaut, évite les libellés destructifs, et liste les interactions non testées ;
+- reporte dans `notObserved` / `unobservedStates` les états que tu n'as pas atteints.
 
 ### 5. Lire la friction
 

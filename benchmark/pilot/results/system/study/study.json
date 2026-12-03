@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "studyId": "ref-20261203-102147-benchmark-system",
+  "createdAt": "2026-12-03T10:21:55.304Z",
+  "tool": "slop_study",
+  "toolVersion": "0.1.0",
+  "mode": "audit",
+  "label": "benchmark-system",
+  "note": "Benchmark reproductible Atelier Fer & Encre.",
+  "artifactsDir": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "executablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:53673/",
+      "title": "Atelier Fer & Encre — typographie et letterpress à Lyon",
+      "lang": "fr",
+      "views": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": [],
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:53673/",
+          "facts": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\facts-desktop.json",
+          "summary": {
+            "title": "Atelier Fer & Encre — typographie et letterpress à Lyon",
+            "lang": "fr",
+            "wordCount": 405,
+            "fonts": [
+              {
+                "role": "display",
+                "family": "Palatino Linotype",
+                "size": 64,
+                "weight": "400",
+                "lineHeight": "65.28px"
+              },
+              {
+                "role": "heading",
+                "family": "Palatino Linotype",
+                "size": 37.6,
+                "weight": "400",
+                "lineHeight": "40.608px"
+              },
+              {
+                "role": "subheading",
+                "family": "Palatino Linotype",
+                "size": 28,
+                "weight": "400",
+                "lineHeight": "31.36px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 18,
+                "weight": "400",
+                "lineHeight": "29.7px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 12,
+                "weight": "400",
+                "lineHeight": "19.8px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 20,
+                "weight": "400",
+                "lineHeight": "29px"
+              },
+              {
+                "role": "link",
+                "family": "Palatino Linotype",
+                "size": 23,
+                "weight": "400",
+                "lineHeight": "28.75px"
+              }
+            ],
+            "colors": {
+              "text": [
+                {
+                  "value": "27,23,18",
+                  "count": 84
+                },
+                {
+                  "value": "87,80,63",
+                  "count": 27
+                },
+                {
+                  "value": "156,46,27",
+                  "count": 4
+                },
+                {
+                  "value": "243,238,227",
+                  "count": 2
+                }
+              ],
+              "background": [
+                {
+                  "value": "27,23,18",
+                  "count": 2
+                }
+              ]
+            },
+            "layout": {
+              "gridCount": 13,
+              "flexCount": 8,
+              "maxWidths": [
+                {
+                  "value": "1216px",
+                  "count": 6
+                },
+                {
+                  "value": "414px",
+                  "count": 4
+                },
+                {
+                  "value": "330px",
+                  "count": 4
+                },
+                {
+                  "value": "558px",
+                  "count": 3
+                }
+              ],
+              "horizontalOverflowPixels": 0,
+              "breakpoints": [
+                "(min-width: 56rem)",
+                "(min-width: 64rem)",
+                "(min-width: 80rem)"
+              ]
+            },
+            "a11y": {
+              "h1Count": 1,
+              "skippedLevels": 0,
+              "missingAlt": 0,
+              "emptyInteractive": 0,
+              "smallTargets": 0,
+              "lowContrast": [],
+              "focusProbeFailures": 0
+            },
+            "motion": {
+              "animatedElements": 1,
+              "reducedMotionCss": false
+            },
+            "interaction": {
+              "inventoryCount": 7,
+              "dialogsCount": 0,
+              "shadowHosts": 0,
+              "iframes": 0,
+              "canvases": 0
+            },
+            "assets": {
+              "resourceCount": 2,
+              "transferBytes": 14841,
+              "byType": {
+                "link": 14541,
+                "other": 300
+              },
+              "scripts": 0,
+              "blockingScripts": 0,
+              "stylesheets": 1,
+              "domContentLoadedMs": 166,
+              "loadMs": 233
+            },
+            "frameworkHints": {
+              "next": false,
+              "nuxt": false,
+              "reactRoot": false,
+              "vue": false,
+              "svelte": false,
+              "webComponents": false
+            }
+          },
+          "axe": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\axe-desktop.json",
+          "axeSummary": {
+            "ok": true,
+            "violations": 0,
+            "byImpact": {},
+            "top": []
+          },
+          "screenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\shot-desktop.png",
+          "screenshotBytes": 198194,
+          "screenshotLimited": false,
+          "sha256": "d477867589001d865a2c2a7f3dcaff5dc3cfaa8704f2ef25dc0384d116e7578b",
+          "viewportScreenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\shot-desktop-viewport.png",
+          "viewportScreenshotBytes": 58398,
+          "dom": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\dom-desktop.html",
+          "domTruncated": false,
+          "aria": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\aria-desktop.txt"
+        },
+        {
+          "name": "tablet",
+          "width": 768,
+          "height": 1024,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": [],
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:53673/",
+          "facts": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\facts-tablet.json",
+          "summary": {
+            "title": "Atelier Fer & Encre — typographie et letterpress à Lyon",
+            "lang": "fr",
+            "wordCount": 405,
+            "fonts": [
+              {
+                "role": "display",
+                "family": "Palatino Linotype",
+                "size": 46.08,
+                "weight": "400",
+                "lineHeight": "47.0016px"
+              },
+              {
+                "role": "heading",
+                "family": "Palatino Linotype",
+                "size": 25.6,
+                "weight": "400",
+                "lineHeight": "27.648px"
+              },
+              {
+                "role": "subheading",
+                "family": "Palatino Linotype",
+                "size": 20.8,
+                "weight": "400",
+                "lineHeight": "23.296px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 18,
+                "weight": "400",
+                "lineHeight": "29.7px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 12,
+                "weight": "400",
+                "lineHeight": "19.8px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 19.04,
+                "weight": "400",
+                "lineHeight": "27.608px"
+              },
+              {
+                "role": "link",
+                "family": "Palatino Linotype",
+                "size": 17,
+                "weight": "400",
+                "lineHeight": "21.25px"
+              }
+            ],
+            "colors": {
+              "text": [
+                {
+                  "value": "27,23,18",
+                  "count": 84
+                },
+                {
+                  "value": "87,80,63",
+                  "count": 27
+                },
+                {
+                  "value": "156,46,27",
+                  "count": 4
+                },
+                {
+                  "value": "243,238,227",
+                  "count": 2
+                }
+              ],
+              "background": [
+                {
+                  "value": "27,23,18",
+                  "count": 2
+                }
+              ]
+            },
+            "layout": {
+              "gridCount": 12,
+              "flexCount": 12,
+              "maxWidths": [
+                {
+                  "value": "1216px",
+                  "count": 6
+                },
+                {
+                  "value": "414px",
+                  "count": 4
+                },
+                {
+                  "value": "330px",
+                  "count": 4
+                },
+                {
+                  "value": "558px",
+                  "count": 3
+                }
+              ],
+              "horizontalOverflowPixels": 0,
+              "breakpoints": [
+                "(min-width: 56rem)",
+                "(min-width: 64rem)",
+                "(min-width: 80rem)"
+              ]
+            },
+            "a11y": {
+              "h1Count": 1,
+              "skippedLevels": 0,
+              "missingAlt": 0,
+              "emptyInteractive": 0,
+              "smallTargets": 0,
+              "lowContrast": [],
+              "focusProbeFailures": 0
+            },
+            "motion": {
+              "animatedElements": 1,
+              "reducedMotionCss": false
+            },
+            "interaction": {
+              "inventoryCount": 7,
+              "dialogsCount": 0,
+              "shadowHosts": 0,
+              "iframes": 0,
+              "canvases": 0
+            },
+            "assets": {
+              "resourceCount": 2,
+              "transferBytes": 14841,
+              "byType": {
+                "link": 14541,
+                "other": 300
+              },
+              "scripts": 0,
+              "blockingScripts": 0,
+              "stylesheets": 1,
+              "domContentLoadedMs": 39,
+              "loadMs": 50
+            },
+            "frameworkHints": {
+              "next": false,
+              "nuxt": false,
+              "reactRoot": false,
+              "vue": false,
+              "svelte": false,
+              "webComponents": false
+            }
+          },
+          "axe": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\axe-tablet.json",
+          "axeSummary": {
+            "ok": true,
+            "violations": 0,
+            "byImpact": {},
+            "top": []
+          },
+          "screenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\shot-tablet.png",
+          "screenshotBytes": 161230,
+          "screenshotLimited": false,
+          "sha256": "b077ed9752d82944656fea4088c8ec0820aa3f929064208d0956f780dfb1f74c",
+          "viewportScreenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\shot-tablet-viewport.png",
+          "viewportScreenshotBytes": 54492,
+          "dom": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\dom-tablet.html",
+          "domTruncated": false,
+          "aria": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\aria-tablet.txt"
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "height": 844,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": [],
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:53673/",
+          "facts": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\facts-mobile.json",
+          "summary": {
+            "title": "Atelier Fer & Encre — typographie et letterpress à Lyon",
+            "lang": "fr",
+            "wordCount": 405,
+            "fonts": [
+              {
+                "role": "display",
+                "family": "Palatino Linotype",
+                "size": 40,
+                "weight": "400",
+                "lineHeight": "40.8px"
+              },
+              {
+                "role": "heading",
+                "family": "Palatino Linotype",
+                "size": 25.6,
+                "weight": "400",
+                "lineHeight": "27.648px"
+              },
+              {
+                "role": "subheading",
+                "family": "Palatino Linotype",
+                "size": 20.8,
+                "weight": "400",
+                "lineHeight": "23.296px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 17.36,
+                "weight": "400",
+                "lineHeight": "28.6522px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 12,
+                "weight": "400",
+                "lineHeight": "19.8px"
+              },
+              {
+                "role": "body",
+                "family": "Palatino Linotype",
+                "size": 17.15,
+                "weight": "400",
+                "lineHeight": "24.8675px"
+              },
+              {
+                "role": "link",
+                "family": "Palatino Linotype",
+                "size": 17,
+                "weight": "400",
+                "lineHeight": "21.25px"
+              }
+            ],
+            "colors": {
+              "text": [
+                {
+                  "value": "27,23,18",
+                  "count": 84
+                },
+                {
+                  "value": "87,80,63",
+                  "count": 27
+                },
+                {
+                  "value": "156,46,27",
+                  "count": 4
+                },
+                {
+                  "value": "243,238,227",
+                  "count": 2
+                }
+              ],
+              "background": [
+                {
+                  "value": "27,23,18",
+                  "count": 2
+                }
+              ]
+            },
+            "layout": {
+              "gridCount": 12,
+              "flexCount": 12,
+              "maxWidths": [
+                {
+                  "value": "1216px",
+                  "count": 6
+                },
+                {
+                  "value": "399.28px",
+                  "count": 4
+                },
+                {
+                  "value": "330px",
+                  "count": 4
+                },
+                {
+                  "value": "538.16px",
+                  "count": 3
+                }
+              ],
+              "horizontalOverflowPixels": 0,
+              "breakpoints": [
+                "(min-width: 56rem)",
+                "(min-width: 64rem)",
+                "(min-width: 80rem)"
+              ]
+            },
+            "a11y": {
+              "h1Count": 1,
+              "skippedLevels": 0,
+              "missingAlt": 0,
+              "emptyInteractive": 0,
+              "smallTargets": 0,
+              "lowContrast": [],
+              "focusProbeFailures": 0
+            },
+            "motion": {
+              "animatedElements": 1,
+              "reducedMotionCss": false
+            },
+            "interaction": {
+              "inventoryCount": 7,
+              "dialogsCount": 0,
+              "shadowHosts": 0,
+              "iframes": 0,
+              "canvases": 0
+            },
+            "assets": {
+              "resourceCount": 2,
+              "transferBytes": 14841,
+              "byType": {
+                "link": 14541,
+                "other": 300
+              },
+              "scripts": 0,
+              "blockingScripts": 0,
+              "stylesheets": 1,
+              "domContentLoadedMs": 28,
+              "loadMs": 38
+            },
+            "frameworkHints": {
+              "next": false,
+              "nuxt": false,
+              "reactRoot": false,
+              "vue": false,
+              "svelte": false,
+              "webComponents": false
+            }
+          },
+          "axe": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\axe-mobile.json",
+          "axeSummary": {
+            "ok": true,
+            "violations": 0,
+            "byImpact": {},
+            "top": []
+          },
+          "screenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\shot-mobile.png",
+          "screenshotBytes": 152081,
+          "screenshotLimited": false,
+          "sha256": "5b48f0053fde8ae1d862634425ab450bf67fb344a060e03744ea0cb0a80ce28e",
+          "viewportScreenshot": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\shot-mobile-viewport.png",
+          "viewportScreenshotBytes": 37306,
+          "dom": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\dom-mobile.html",
+          "domTruncated": false,
+          "aria": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\aria-mobile.txt"
+        }
+      ],
+      "finalUrl": "http://127.0.0.1:53673/"
+    }
+  ],
+  "summary": {
+    "pages": 1,
+    "screenshots": 3,
+    "axeViolations": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "stepFailures": 0,
+    "exploredStates": 0,
+    "unobservedStates": [
+      "authentification, paywall ou contenu privé",
+      "erreurs serveur et pannes réseau non provoquées",
+      "données réelles et personnalisation",
+      "lecteur d’écran et parcours clavier manuel complet",
+      "autres navigateurs, appareils et conditions réseau",
+      "parcours scriptés par l’utilisateur",
+      "états révélés par interaction",
+      "lecteur d’écran",
+      "autres navigateurs",
+      "parcours de paiement ou formulaire serveur"
+    ]
+  },
+  "unobservedStates": [
+    "authentification, paywall ou contenu privé",
+    "erreurs serveur et pannes réseau non provoquées",
+    "données réelles et personnalisation",
+    "lecteur d’écran et parcours clavier manuel complet",
+    "autres navigateurs, appareils et conditions réseau",
+    "parcours scriptés par l’utilisateur",
+    "états révélés par interaction",
+    "lecteur d’écran",
+    "autres navigateurs",
+    "parcours de paiement ou formulaire serveur"
+  ],
+  "explore": {
+    "enabled": false,
+    "maxActions": 0,
+    "includeLinks": false
+  },
+  "limitations": [
+    "le contenu derrière authentification, paywall ou personnalisation n’est pas accessible sans session fournie",
+    "axe-core ne couvre pas tous les critères WCAG; une vérification manuelle clavier/lecteur d’écran reste requise",
+    "les iframes cross-origin et les canvas ne sont pas analysés en profondeur",
+    "les animations sont neutralisées pour les captures; leur inventaire ne vaut pas jugement",
+    "un défilement complet est effectué avant capture pour amorcer les contenus différés; un état dépendant d’une interaction précise peut rester absent",
+    "états non observés: 10 (voir unobservedStates)",
+    "navigateur: msedge 158.0.4370.45"
+  ],
+  "studyPath": "C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\\study.json",
+  "display": "Étude ref-20261203-102147-benchmark-system — audit\nArtefacts: C:\\Users\\salim\\Documents\\end_ai_slop\\benchmark\\pilot\\results\\system\\study\n\n## http://127.0.0.1:53673/\n- desktop: 1440×900, HTTP 200, capture shot-desktop.png (193.5 KiB), axe 0 violations\n  typo: display Palatino Linotype 64px/400; heading Palatino Linotype 37.6px/400; subheading Palatino Linotype 28px/400; body Palatino Linotype 18px/400\n  DOM: dom-desktop.html\n- tablet: 768×1024, HTTP 200, capture shot-tablet.png (157.5 KiB), axe 0 violations\n  typo: display Palatino Linotype 46.08px/400; heading Palatino Linotype 25.6px/400; subheading Palatino Linotype 20.8px/400; body Palatino Linotype 18px/400\n  DOM: dom-tablet.html\n- mobile: 390×844, HTTP 200, capture shot-mobile.png (148.5 KiB), axe 0 violations\n  typo: display Palatino Linotype 40px/400; heading Palatino Linotype 25.6px/400; subheading Palatino Linotype 20.8px/400; body Palatino Linotype 17.36px/400\n  DOM: dom-mobile.html\nNon observé: authentification, paywall ou contenu privé; erreurs serveur et pannes réseau non provoquées; données réelles et personnalisation; lecteur d’écran et parcours clavier manuel complet (+6)\n\nLimites:\n- le contenu derrière authentification, paywall ou personnalisation n’est pas accessible sans session fournie\n- axe-core ne couvre pas tous les critères WCAG; une vérification manuelle clavier/lecteur d’écran reste requise\n- les iframes cross-origin et les canvas ne sont pas analysés en profondeur\n- les animations sont neutralisées pour les captures; leur inventaire ne vaut pas jugement\n- un défilement complet est effectué avant capture pour amorcer les contenus différés; un état dépendant d’une interaction précise peut rester absent\n- états non observés: 10 (voir unobservedStates)\n- navigateur: msedge 158.0.4370.45"
+}

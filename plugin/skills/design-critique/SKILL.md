@@ -20,6 +20,37 @@ Une critique n'est pas un avis. C'est une **évaluation située** : le projet at
 
 Sans captures réelles, la critique est limitée à la structure et aux intentions. Dis-le.
 
+## Trois registres à ne jamais confondre
+
+1. **Différence mesurable** — un fait comparable : contraste 3,2:1, cible 18 px, débordement de 42 px, focus absent, temps de chargement, écart de police. Elle se prouve par une mesure ou un artefact.
+2. **Défaut de conception** — un choix qui contredit l'intention, l'usage ou l'accessibilité : hiérarchie illisible, action principale cachée, état d'erreur absent, direction incohérente. Il se prouve par un raisonnement explicite et une observation.
+3. **Préférence subjective** — un goût personnel : « je préfère le bleu », « cette ombre me gêne ». Elle peut être discutée, mais elle ne devient jamais un score ou un bloqueur sans critère partagé.
+
+Une mesure n'est pas un défaut en soi. Un défaut n'est pas une préférence. Une préférence ne devient pas une preuve par répétition.
+
+## Fiche de score justifiée
+
+Pour chaque dimension, remplis une ligne. Si la preuve manque, écris **non noté**, pas une note moyenne.
+
+| Dimension | Observation (fait) | Preuve | Registre | Note | Confiance | Limite |
+|---|---|---|---|---|---|---|
+| Adéquation | ... | capture/brief | défaut | 0–4 ou non noté | haute/moyenne/basse | ... |
+| Distinction | ... | comparaison | défaut | ... | ... | ... |
+| Craft | ... | mesure | mesurable | ... | ... | ... |
+| Usage | ... | parcours | défaut | ... | ... | ... |
+| Accessibilité | ... | axe/clavier | mesurable | ... | ... | ... |
+| Contenu | ... | copy deck | défaut | ... | ... | ... |
+| Résilience | ... | test extrême | mesurable | ... | ... | ... |
+| Performance | ... | mesure | mesurable | ... | ... | ... |
+
+Règles :
+
+- une note sans observation et sans preuve est invalide ;
+- une note `4` exige une preuve et une comparaison ;
+- une dimension non testée est `non noté`, pas `2` par défaut ;
+- une préférence subjective ne peut pas faire baisser une note de défaut ;
+- le total n'est pas une vérité : il sert à localiser les faiblesses et à prioriser les corrections.
+
 ## Grille de notation
 
 Note de 0 à 4 par dimension. Une note sans justification et sans preuve est invalide.
@@ -43,8 +74,14 @@ Total sur 32. Ce n'est pas une note de concours : c'est un outil pour localiser 
 - Pas de 3 si un P0 ou P1 reste ouvert.
 - Une moyenne ne compense pas un 0 sur l'accessibilité ou l'usage.
 - La note globale n'est pas la moyenne arithmétique : les dimensions bloquantes conditionnent le statut.
+- Une différence mesurable ne devient un défaut que si elle contredit l'intention, l'usage ou le seuil applicable.
+- Une préférence subjective est consignée comme telle, jamais convertie en score de qualité.
+- Un score ne remplace pas le jugement contextualisé : il documente une décision, il ne la prend pas.
 
 ## Tests rapides
+
+### Test du premier écran
+L’action principale est-elle visible ou à un clic évident dès le premier écran ? Si l’objectif est le contact, un `mailto:` enterré à 85 % de la page est un défaut de parcours, pas une préférence.
 
 ### Test du logo
 Retire le logo et le nom. La direction reste-t-elle reconnaissable comme ce projet ? Si n'importe quelle marque peut se l'installer, la réponse est non.
@@ -77,8 +114,7 @@ Throttle 3G. L'interface est-elle compréhensible avant les images/polices ? Le 
 
 Pour chaque signal, exige une justification ou une correction :
 
-1. Hero centré avec dégradé violet/bleu sans lien avec le sujet.
-2. Trois cartes égales pour trois contenus de poids différents.
+1. Hero centré avec dégradé violet/bleu sans lien avec le sujet.2. Trois cartes égales pour trois contenus de poids différents.
 3. Icônes décoratives sans fonction, style incohérent.
 4. Emojis dans les titres ou les boutons sans raison de marque.
 5. Copy « seamless, elevate, empower, unleash ».

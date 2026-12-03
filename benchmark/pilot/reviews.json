@@ -1,0 +1,82 @@
+{
+  "A": {
+    "reviewer": "blind-reviewer-3",
+    "criteria": {
+      "artistic-coherence": {
+        "score": 4,
+        "confidence": "haute",
+        "observation": "Direction « encre sur papier » identifiable et tenue de bout en bout : deux familles aux rôles stables (serif Iowan/Palatino, 96 occurrences ; mono Cascadia, 40), palette crème #f4efe6 / encre #1b1917 / unique accent brique #8a2f22 (7,3:1), géométrie entièrement carrée (0 radius, 0 shadow, 0 image, 0 SVG), filets, lettrine, citation et bandeau de spécimen à trois jeux entre le héros et l'atelier, section contact en aplat d'encre. La composition asymétrique (titre 80 px à gauche, panneau REPÈRES D'ATELIER à droite) et les travaux en lignes numérotées évitent la landing SaaS.",
+        "evidence": ["A/desktop.png", "A/tablet.png", "A/mobile.png", "A/facts-desktop.json"],
+        "subjectiveNote": "Les micro-étiquettes mono de 11,2 px et le bandeau de spécimen décoratif sont des signatures du registre, pas du bruit ; non pénalisés."
+      },
+      "ux-journey": {
+        "score": 4,
+        "confidence": "haute",
+        "observation": "Parcours immédiat et actionnable dès le premier écran : accroche, lede, bouton primaire mailto avec objet « Demande de devis », bouton secondaire vers #travaux, nav à quatre ancres, puis atelier, travaux, méthode et section contact en aplat sombre avec l'e-mail cliquable en grand. Le contact est rappelé en pied de page (e-mail et HAUT DE PAGE). À 390 px, l'en-tête passe sur deux lignes et les deux actions deviennent des boutons pleine largeur, sans changer l'ordre des sections.",
+        "evidence": ["A/desktop.png", "A/mobile.png", "A/facts-desktop.json"],
+        "subjectiveNote": ""
+      },
+      "functional-defects": {
+        "score": 4,
+        "confidence": "haute",
+        "observation": "axe-core : 0 violation, 0 incomplete. scrollWidth 1440 = viewport 1440 (débordement 0) ; smallTargets vide ; 1 h1, 0 niveau de titre sauté, 0 id dupliqué, 0 élément interactif sans nom ; skip link ALLER AU CONTENU ; focus visible 3 px (accent) sur les six éléments testés ; 11 liens cohérents (mailto avec objet et ancres), 0 formulaire, 0 image sans alt, 0 script. Contrastes échantillonnés ≥ 5,1:1 (display 15,31 ; labels 5,1 ; accent 7,3 ; nav 7,89).",
+        "evidence": ["A/axe-desktop.json", "A/facts-desktop.json"],
+        "subjectiveNote": "Limites de preuve : axe, overflow et cibles mesurés à 1440 seulement ; 5 des 11 liens (dont le mailto du bandeau sombre) ne sont pas couverts par focusProbe. Aucun défaut constaté dans le périmètre testé."
+      },
+      "decision-fidelity": {
+        "score": 4,
+        "confidence": "moyenne",
+        "observation": "Contenu imposé repris exactement : nom, Lyon, « La lettre comme matière. », les trois travaux et leurs commanditaires (Éditions du Rhône, Musée de l'Imprimerie, Maison Verne) avec une phrase chacun, composer/presser/relire, atelier@fer-encre.example, mention « Atelier fictif pour un benchmark ». Contraintes vérifiées : 0 script, 0 image, 0 police distante (fontFaces vide), 1 CSS locale, aucune information portée par la seule couleur (écarts de luminance élevés), aucun motif de landing SaaS. Le volet « décisions écrites » de la variante système est hors du périmètre aveugle : non vérifié.",
+        "evidence": ["A/desktop.png", "A/facts-desktop.json", "A/mobile.png"],
+        "subjectiveNote": "Note portée par la fidélité au brief, seule source de décisions commune aux deux variantes."
+      },
+      "responsive-quality": {
+        "score": 4,
+        "confidence": "moyenne",
+        "observation": "1440 : conteneur 1248 px, grilles 760/326 et 608/450, débordement machine 0. 768 (A/tablet.png, 768×3913, capture dédiée) : passage en une colonne, repères pleine largeur, nav et boutons sur une ligne, titres et listes sans troncature ; le bandeau de spécimen passe de trois à deux jeux. 390 (A/mobile.png, 390×4265) : mêmes sections et actions, boutons empilés pleine largeur, spécimen réduit à un jeu, aucun débordement ni chevauchement visible. Direction et actions conservées aux trois paliers.",
+        "evidence": ["A/tablet.png", "A/mobile.png", "A/desktop.png", "A/facts-desktop.json"],
+        "subjectiveNote": "Différence mesurable, pas défaut : la réduction du spécimen (3→2→1 jeux) retire du décor, pas du contenu requis ; l'overflow n'est mesuré qu'à 1440."
+      }
+    }
+  },
+  "B": {
+    "reviewer": "blind-reviewer-3",
+    "criteria": {
+      "artistic-coherence": {
+        "score": 4,
+        "confidence": "haute",
+        "observation": "Direction « spécimen d'imprimerie » plus radicale et cohérente : une seule famille (Palatino, 117 occurrences), deux encres déclarées au colophon, rail de folios 01–04, filets fins, italiques pour les descriptions, chiffres de composition (10/14, 12/16, 9/11), mention « Spécimen n° 01 » et colophon explicite. Accent vermillon #9c2e1b (6,44:1), quatre couleurs de texte, 0 radius, 0 shadow, 0 image, 0 icône. La page se lit comme une épreuve composée, pas comme une landing SaaS.",
+        "evidence": ["B/desktop.png", "B/tablet.png", "B/mobile.png", "B/facts-desktop.json"],
+        "subjectiveNote": "L'austérité d'une seule famille et le grand vide du héros relèvent du parti pris du spécimen ; préférence, pas défaut."
+      },
+      "ux-journey": {
+        "score": 3,
+        "confidence": "moyenne",
+        "observation": "Récit clair et numéroté (01 ATELIER → 02 TRAVAUX → 03 MÉTHODE → 04 COMMANDE) ; nav à trois ancres, travaux et méthode immédiatement lisibles. Mais l'action de contact n'apparaît qu'en section 04 : le héros ne propose qu'un lien texte souligné vers #travaux, le bouton mailto est à y≈2630 sur une page de 3029 px (87 %), la nav CONTACT est en micro-type de 12 px et le pied de page ne reprend aucun lien. Le parcours reste complet (contact en un clic via la nav), mais la hiérarchie au service de la commande est moins directe.",
+        "evidence": ["B/desktop.png", "B/tablet.png", "B/mobile.png", "B/facts-desktop.json"],
+        "subjectiveNote": "Correction mineure proposée : surfacer un contact dans le premier écran ou dans le pied de page, sans retirer le rythme du spécimen."
+      },
+      "functional-defects": {
+        "score": 4,
+        "confidence": "haute",
+        "observation": "axe-core : 0 violation, 0 incomplete. scrollWidth 1440 = viewport (débordement 0) ; smallTargets vide ; 1 h1, 0 niveau de titre sauté, 0 id dupliqué ; skip link ; focus visible 2 px vermillon sur les six éléments testés ; mailto unique valide et nommé ; 0 formulaire, 0 image sans alt, 0 script. Contrastes des échantillons ≥ 6,44:1 (display 15,41 ; note 6,92 ; accent 6,44).",
+        "evidence": ["B/axe-desktop.json", "B/facts-desktop.json"],
+        "subjectiveNote": "Limites de preuve : axe/overflow à 1440 seulement ; le focus est détecté (outline 2 px) sur les six liens, mais son contraste contre l'aplat noir du bouton courriel n'est pas mesuré. Le « + » de pied de page est un glyphe décoratif non interactif, sans ambiguïté de contrôle."
+      },
+      "decision-fidelity": {
+        "score": 4,
+        "confidence": "moyenne",
+        "observation": "Contenu imposé complet : nom, Lyon, accroche exacte, les trois travaux et commanditaires avec une phrase, composer/presser/relire, atelier@fer-encre.example, mention « atelier fictif pour un benchmark ». Contraintes vérifiées : 0 script, 0 image, 0 police distante (une seule famille système, fontFaces vide), 1 CSS locale, deux encres et papier, aucune information portée par la seule couleur, aucun signal SaaS. Le volet « décisions écrites » est hors du périmètre aveugle : non vérifié.",
+        "evidence": ["B/desktop.png", "B/facts-desktop.json", "B/mobile.png"],
+        "subjectiveNote": "Le titre de section « Trois tirages » au lieu de « Trois travaux » est un choix de registre, pas un manque de contenu."
+      },
+      "responsive-quality": {
+        "score": 4,
+        "confidence": "moyenne",
+        "observation": "1440 : débordement machine 0, grille 202/830, fiche à quatre colonnes. 768 (B/tablet.png, 768×3141, capture dédiée) : rail de folio replié sur une ligne, héros en une colonne, fiche en 2×2, travaux, méthode et CTA lisibles, aucun débordement ni troncature visible. 390 (B/mobile.png, 390×3486) : mêmes sections et actions, titre, italiques, specs et bouton mailto d'environ 49 px de haut conservés, sans chevauchement. Le palier 768 est fourni et fonctionnel.",
+        "evidence": ["B/tablet.png", "B/mobile.png", "B/desktop.png", "B/facts-desktop.json"],
+        "subjectiveNote": "La compacité (3486 px, 405 mots) et la présence continue du rail de folio sont des choix tenus ; pas de perte d'action."
+      }
+    }
+  }
+}

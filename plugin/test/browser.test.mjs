@@ -56,6 +56,7 @@ test('real browser capture, journey, axe evidence, visual diff and gate', { time
       captureDom: true,
       captureAria: true,
       fullPage: true,
+      explore: { enabled: true, maxActions: 2 },
     }, { signal: new AbortController().signal })
 
     assert.equal(study.ok, true, study.display || JSON.stringify(study))
@@ -78,6 +79,8 @@ test('real browser capture, journey, axe evidence, visual diff and gate', { time
     assert.ok(mobile.summary.layout.horizontalOverflowPixels > 0, JSON.stringify(mobile.summary.layout))
     assert.equal(desktop.steps.length, 5)
     assert.equal(desktop.steps.filter((step) => step.ok).length, 5, JSON.stringify(desktop.steps, null, 2))
+    assert.ok(desktop.exploration?.explored?.length >= 1, JSON.stringify(desktop.exploration, null, 2))
+    assert.ok(desktop.exploration.explored[0].screenshot)
     assert.ok(desktop.steps[3].screenshot)
     assert.ok((await stat(desktop.screenshot)).size > 1000)
     assert.ok((await stat(desktop.steps[3].screenshot)).size > 1000)

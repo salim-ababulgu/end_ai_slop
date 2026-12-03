@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>End AI Slop — panel harness</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --dsw-alias-bg-base: #f3efe4;
+      --dsw-alias-bg-layer-1: #fbf8f0;
+      --dsw-alias-bg-layer-2: #eee7d8;
+      --dsw-alias-bg-overlay: #fffdf8;
+      --dsw-alias-border-l1: #d4cbb8;
+      --dsw-alias-border-l2: #b7ad98;
+      --dsw-alias-brand-primary: #b94827;
+      --dsw-alias-label-primary: #17211d;
+      --dsw-alias-label-secondary: #59645d;
+      --dsw-alias-state-error-primary: #b3261e;
+      --dsw-alias-state-idle-primary: #8a8a7e;
+      --dsw-alias-state-success-primary: #2e7d4f;
+      --dsw-alias-state-warn-primary: #a85f00;
+      --dsw-specific-sidebar-fill: #ece5d6;
+    }
+    html, body, #root { height: 100%; margin: 0; }
+    body { background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font-family: system-ui, sans-serif; }
+    #error { display: none; padding: 24px; color: #b3261e; font: 14px/1.5 monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <pre id="error"></pre>
+  <script src="/node_modules/react/umd/react.production.min.js"></script>
+  <script src="/node_modules/react-dom/umd/react-dom.production.min.js"></script>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme')
+    if (theme === 'dark') {
+      document.documentElement.style.colorScheme = 'dark'
+      const tokens = {
+        '--dsw-alias-bg-base': '#111614',
+        '--dsw-alias-bg-layer-1': '#171e1a',
+        '--dsw-alias-bg-layer-2': '#202923',
+        '--dsw-alias-bg-overlay': '#1a221d',
+        '--dsw-alias-border-l1': '#344039',
+        '--dsw-alias-border-l2': '#56655b',
+        '--dsw-alias-brand-primary': '#e07a54',
+        '--dsw-alias-label-primary': '#f1ede2',
+        '--dsw-alias-label-secondary': '#b7c1b8',
+        '--dsw-alias-state-error-primary': '#ff8a80',
+        '--dsw-alias-state-idle-primary': '#7d8b82',
+        '--dsw-alias-state-success-primary': '#71c99a',
+        '--dsw-alias-state-warn-primary': '#e2a84b',
+        '--dsw-specific-sidebar-fill': '#151b17',
+      }
+      for (const [key, value] of Object.entries(tokens)) document.documentElement.style.setProperty(key, value)
+    }
+    const T = {
+      panel: 'End AI Slop',
+      kicker: 'Système d’intelligence de conception',
+      headA: 'La fin du',
+      headB: 'design générique.',
+      lede: 'Un système de compétences qui étudie les références comme des preuves, choisit une direction, construit le système, implémente fidèlement et vérifie le résultat dans un vrai navigateur.',
+      contract: 'Le contrat',
+      sequence: 'Séquence',
+      modules: 'Modules',
+      modulesNote: 'Chargez l’orchestrateur d’abord. Ne chargez que les modules dont la tâche a besoin.',
+      capabilities: 'Capacités de la mission',
+      sources: 'Sources auditées',
+      actions: 'Lancer une session',
+      actionStudy: 'Étudier des références',
+      actionStudyDesc: 'Capturer pages, interactions et faits visuels, puis distiller des connaissances réutilisables.',
+      actionAudit: 'Auditer une interface',
+      actionAuditDesc: 'Vérifier parcours, responsive, accessibilité et fidélité visuelle avec des preuves.',
+      actionLearn: 'Construire une direction',
+      actionLearnDesc: 'Transformer un brief et des références en direction artistique et design system.',
+      actionDoctor: 'Vérifier le système',
+      actionDoctorDesc: 'Contrôler ce qui est réellement installé, chargé, exécutable et indisponible.',
+      copied: 'Prompt copié dans le presse-papiers.',
+      copyFailed: 'Impossible d’ouvrir une session ou de copier le prompt.',
+      loadWhen: 'Charger quand',
+      tools: 'Outils',
+      phase: 'Phase',
+      status: 'Statut',
+      core: 'Cœur',
+      support: 'Support',
+      open: 'Ouvrir',
+      footer: 'Ce panneau est un index opérationnel, pas une preuve d’exécution. La vérité vient de slop_doctor et des artefacts de slop_study.',
+      verified: 'Vérifié localement',
+      partial: 'Partiel',
+      manual: 'Manuel',
+      modulesCount: 'modules',
+      sourcesCount: 'sources',
+      toolsCount: 'outils',
+    }
+    window.__ModuleLoader__ = { load(module) { window.__MODULE__ = module } }
+    window.require = (id) => {
+      if (id === 'react') return window.React
+      throw new Error(`unexpected require: ${id}`)
+    }
+  </script>
+  <script src="/client.js"></script>
+  <script>
+    try {
+      const module = window.__MODULE__
+      if (!module) throw new Error('client.js did not call __ModuleLoader__.load')
+      const registrations = []
+      const ctx = {
+        effect(fn) { return fn() },
+        locale: { register() { return () => {} }, bind() { return (key) => T[key] || key } },
+        slots: {
+          inject(_key, callback) { callback(); return () => {} },
+          register(meta, component) { registrations.push({ meta, component }); return () => {} },
+        },
+        get() { return undefined },
+      }
+      module.factory(window.require).apply(ctx)
+      const main = registrations.find((entry) => entry.meta.name === 'main')
+      if (!main) throw new Error('main panel was not registered')
+      const props = typeof main.meta.inject === 'function' ? main.meta.inject() : {}
+      const root = ReactDOM.createRoot(document.getElementById('root'))
+      root.render(React.createElement(main.component, props))
+      window.__PANEL_REGISTRATIONS__ = registrations.map((entry) => ({ name: entry.meta.name, id: entry.meta.id, key: entry.meta.key }))
+    } catch (error) {
+      const node = document.getElementById('error')
+      node.style.display = 'block'
+      node.textContent = error && error.stack ? error.stack : String(error)
+    }
+  </script>
+</body>
+</html>

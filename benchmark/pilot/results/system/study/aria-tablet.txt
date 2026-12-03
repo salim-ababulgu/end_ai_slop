@@ -1,0 +1,91 @@
+- link "Aller au contenu":
+  - /url: "#contenu"
+- banner:
+  - paragraph: Atelier Fer & Encre Lyon
+  - navigation "Sommaire de la page":
+    - list:
+      - listitem:
+        - link "Travaux":
+          - /url: "#travaux"
+      - listitem:
+        - link "Méthode":
+          - /url: "#methode"
+      - listitem:
+        - link "Contact":
+          - /url: "#contact"
+- main:
+  - region "La lettre comme matière.":
+    - paragraph: "01"
+    - paragraph: Atelier
+    - paragraph: Spécimen n° 01
+    - heading "La lettre comme matière." [level=1]
+    - paragraph: Atelier de typographie et de letterpress à Lyon. Nous composons au plomb et au bois, nous pressons sur papier bouffant, et nous relisons chaque épreuve avant le bon à tirer.
+    - paragraph: "Notre approche tient en une contrainte : rien ne s'ajoute après la presse. Le format, l'encre et la quantité se décident avant de bloquer la forme. La méthode, elle, ne change pas : composer, presser, relire."
+    - paragraph:
+      - link "Voir les travaux":
+        - /url: "#travaux"
+    - term: Composition
+    - definition: Plomb et bois
+    - term: Presse
+    - definition: À plat
+    - term: Tirage
+    - definition: 50 à 1 200
+    - term: Papier
+    - definition: Bouffant, vélin
+  - region "Trois tirages":
+    - paragraph: "02"
+    - paragraph: Travaux
+    - paragraph: Trois tirages récents
+    - heading "Trois tirages" [level=2]
+    - list:
+      - listitem:
+        - paragraph: "01"
+        - heading "Cartographie des plis" [level=3]
+        - paragraph: Éditions du Rhône
+        - paragraph: Un atlas de rivières dont chaque pli est marqué à la presse avant le tirage, pour que la carte se referme sans casser.
+        - paragraph: Composé en 10/14 · Bouffant 120 g · Deux passages
+      - listitem:
+        - paragraph: "02"
+        - heading "Le silence des presses" [level=3]
+        - paragraph: Musée de l'Imprimerie
+        - paragraph: "Un livret de salle imprimé en deux passages : la seconde encre ne couvre que les légendes, comme une rubrique ancienne."
+        - paragraph: Composé en 12/16 · Vélin 160 g · Deux passages
+      - listitem:
+        - paragraph: "03"
+        - heading "Papier de service" [level=3]
+        - paragraph: Maison Verne
+        - paragraph: "Papier de correspondance en pur coton : une couverture pressée à sec, un colophon en seconde couleur sur le rabat."
+        - paragraph: Composé en 9/11 · Pur coton 300 g · Gaufrage à sec
+  - region "Composer, presser, relire.":
+    - paragraph: "03"
+    - paragraph: Méthode
+    - paragraph: Trois gestes
+    - heading "Composer, presser, relire." [level=2]
+    - list:
+      - listitem:
+        - paragraph: "01"
+        - heading "Composer" [level=3]
+        - paragraph: Nous composons le texte au plomb, à la main, dans la mesure du format commandé. La casse donne les lettres ; la composition donne la page, l'interlignage et les blancs.
+      - listitem:
+        - paragraph: "02"
+        - heading "Presser" [level=3]
+        - paragraph: "La forme est bloquée dans le cadre, calée au mobilier, puis pressée à plat : un passage par encre. La pression laisse dans le papier une marque que la lumière rasante révèle."
+      - listitem:
+        - paragraph: "03"
+        - heading "Relire" [level=3]
+        - paragraph: Nous relisons l'épreuve corrigée avec le commanditaire, ligne à ligne, jusqu'au bon à tirer. Le tirage est ensuite lancé et numéroté.
+  - region "Prendre commande.":
+    - paragraph: "04"
+    - paragraph: Commande
+    - paragraph: Devis et épreuve
+    - heading "Prendre commande." [level=2]
+    - paragraph: Écrivez le format, la quantité et la date souhaitée. Nous répondons par un devis et une épreuve typographique sous trois jours ouvrés.
+    - paragraph:
+      - 'link "Écrire à l''atelier : atelier@fer-encre.example"':
+        - /url: mailto:atelier@fer-encre.example
+    - paragraph: "Chaque projet commence par une épreuve papier : aucune commande n'est lancée sans un bon à tirer signé."
+- contentinfo:
+  - paragraph: Atelier Fer & Encre
+  - paragraph: Lyon — typographie et letterpress
+  - paragraph: Page composée en Palatino, une seule famille, deux encres, sans image ni script.
+  - paragraph: Mention — atelier fictif pour un benchmark.

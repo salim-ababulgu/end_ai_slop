@@ -1,0 +1,1151 @@
+{
+  "page": {
+    "url": "http://127.0.0.1:53672/",
+    "title": "Atelier Fer & Encre — Typographie & letterpress à Lyon",
+    "lang": "fr",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "scrollWidth": 1440,
+      "scrollHeight": 3714,
+      "bodyWidth": 1440
+    },
+    "counts": {
+      "elements": 146,
+      "visibleSampled": 136,
+      "links": 11,
+      "buttons": 0,
+      "images": 0,
+      "forms": 0,
+      "sections": 5,
+      "navs": 1,
+      "iframes": 0,
+      "canvases": 0,
+      "svgs": 0
+    },
+    "wordCount": 475
+  },
+  "typography": {
+    "samples": [
+      {
+        "role": "display",
+        "selector": "#hero-title",
+        "text": "La lettre comme matière.",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 80,
+        "weight": "400",
+        "lineHeight": "76.8px",
+        "letterSpacing": "-2px",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 148,
+          "y": 192,
+          "w": 761,
+          "h": 154
+        }
+      },
+      {
+        "role": "heading",
+        "selector": "#facts-title",
+        "text": "REPÈRES D’ATELIER",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 11.2,
+        "weight": "600",
+        "lineHeight": "11.424px",
+        "letterSpacing": "1.792px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(107, 100, 90)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 5.1,
+        "box": {
+          "x": 966,
+          "y": 175,
+          "w": 326,
+          "h": 11
+        }
+      },
+      {
+        "role": "heading",
+        "selector": "#atelier-title",
+        "text": "Imprimer lentement.",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 50.4,
+        "weight": "400",
+        "lineHeight": "51.408px",
+        "letterSpacing": "-1.1088px",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 148,
+          "y": 830,
+          "w": 608,
+          "h": 51
+        }
+      },
+      {
+        "role": "subheading",
+        "selector": "aside.atelier-aside > div.production > h3.mini-title",
+        "text": "CE QUE NOUS IMPRIMONS",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 11.2,
+        "weight": "600",
+        "lineHeight": "18.48px",
+        "letterSpacing": "1.792px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(107, 100, 90)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 5.1,
+        "box": {
+          "x": 843,
+          "y": 956,
+          "w": 450,
+          "h": 18
+        }
+      },
+      {
+        "role": "subheading",
+        "selector": "article.work > div.work-head:nth-of-type(1) > h3.work-title",
+        "text": "Cartographie des plis",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 34.4,
+        "weight": "400",
+        "lineHeight": "35.776px",
+        "letterSpacing": "-0.516px",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 234,
+          "g": 227,
+          "b": 214,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 13.74,
+        "box": {
+          "x": 260,
+          "y": 1603,
+          "w": 288,
+          "h": 72
+        }
+      },
+      {
+        "role": "subheading",
+        "selector": "ol.steps > li.step:nth-of-type(1) > h3.step-name",
+        "text": "Composer",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 31.2,
+        "weight": "400",
+        "lineHeight": "34.32px",
+        "letterSpacing": "-0.312px",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 260,
+          "y": 2556,
+          "w": 224,
+          "h": 34
+        }
+      },
+      {
+        "role": "body",
+        "selector": "div.wrap > div.hero-main > p.kicker:nth-of-type(1)",
+        "text": "TYPOGRAPHIE & LETTERPRESS — LYON",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 11.52,
+        "weight": "400",
+        "lineHeight": "19.008px",
+        "letterSpacing": "1.8432px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(78, 72, 64)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 7.89,
+        "box": {
+          "x": 148,
+          "y": 156,
+          "w": 761,
+          "h": 19
+        }
+      },
+      {
+        "role": "body",
+        "selector": "div.wrap > div.hero-main > p.lede:nth-of-type(2)",
+        "text": "Composition au plomb, presse à bras, papiers non couchés : nous imprimons des te",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 18.88,
+        "weight": "400",
+        "lineHeight": "30.208px",
+        "letterSpacing": "normal",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(78, 72, 64)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 7.89,
+        "box": {
+          "x": 148,
+          "y": 370,
+          "w": 544,
+          "h": 121
+        }
+      },
+      {
+        "role": "body",
+        "selector": "div.wrap > div.atelier-main > p.section-label:nth-of-type(1)",
+        "text": "L’ATELIER",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 11.2,
+        "weight": "600",
+        "lineHeight": "18.48px",
+        "letterSpacing": "2.016px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(138, 47, 34)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 7.3,
+        "box": {
+          "x": 148,
+          "y": 796,
+          "w": 576,
+          "h": 18
+        }
+      },
+      {
+        "role": "body",
+        "selector": "div.wrap > div.atelier-main > p.opening:nth-of-type(2)",
+        "text": "Atelier Fer & Encre est un atelier de typographie et de letterpress installé à L",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 17,
+        "weight": "400",
+        "lineHeight": "28.05px",
+        "letterSpacing": "normal",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 148,
+          "y": 903,
+          "w": 576,
+          "h": 84
+        }
+      },
+      {
+        "role": "body",
+        "selector": "aside.atelier-aside > blockquote.pullquote > p",
+        "text": "« Une lettre imprimée n’est pas une image de lettre : elle a une épaisseur, un g",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 22.4,
+        "weight": "400",
+        "lineHeight": "32.48px",
+        "letterSpacing": "normal",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 843,
+          "y": 815,
+          "w": 450,
+          "h": 65
+        }
+      },
+      {
+        "role": "link",
+        "selector": "html > body > a.skip",
+        "text": "ALLER AU CONTENU",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 12.48,
+        "weight": "400",
+        "lineHeight": "20.592px",
+        "letterSpacing": "0.9984px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(244, 239, 230)",
+        "background": {
+          "r": 27,
+          "g": 25,
+          "b": 23,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 52,
+          "y": -80,
+          "w": 168,
+          "h": 44
+        }
+      },
+      {
+        "role": "link",
+        "selector": "header.site-header > div.wrap > a.brand",
+        "text": "Atelier Fer & Encre LYON",
+        "family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "size": 17,
+        "weight": "400",
+        "lineHeight": "28.05px",
+        "letterSpacing": "normal",
+        "transform": "none",
+        "decoration": "none",
+        "color": "rgb(27, 25, 23)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 15.31,
+        "box": {
+          "x": 148,
+          "y": 17,
+          "w": 246,
+          "h": 32
+        }
+      },
+      {
+        "role": "link",
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(1)",
+        "text": "L’ATELIER",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 12,
+        "weight": "400",
+        "lineHeight": "19.8px",
+        "letterSpacing": "1.56px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(78, 72, 64)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 7.89,
+        "box": {
+          "x": 974,
+          "y": 17,
+          "w": 77,
+          "h": 35
+        }
+      },
+      {
+        "role": "nav",
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(1)",
+        "text": "L’ATELIER",
+        "family": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "size": 12,
+        "weight": "400",
+        "lineHeight": "19.8px",
+        "letterSpacing": "1.56px",
+        "transform": "uppercase",
+        "decoration": "none",
+        "color": "rgb(78, 72, 64)",
+        "background": {
+          "r": 244,
+          "g": 239,
+          "b": 230,
+          "a": 1
+        },
+        "backgroundUncertain": false,
+        "contrast": 7.89,
+        "box": {
+          "x": 974,
+          "y": 17,
+          "w": 77,
+          "h": 35
+        }
+      }
+    ],
+    "families": [
+      {
+        "value": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "count": 96
+      },
+      {
+        "value": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "count": 40
+      }
+    ],
+    "fontFaces": []
+  },
+  "color": {
+    "text": [
+      {
+        "value": "27,25,23",
+        "count": 70
+      },
+      {
+        "value": "78,72,64",
+        "count": 23
+      },
+      {
+        "value": "107,100,90",
+        "count": 21
+      },
+      {
+        "value": "138,47,34",
+        "count": 9
+      },
+      {
+        "value": "244,239,230",
+        "count": 7
+      },
+      {
+        "value": "207,198,184",
+        "count": 4
+      },
+      {
+        "value": "233,173,151",
+        "count": 2
+      }
+    ],
+    "background": [
+      {
+        "value": "27,25,23",
+        "count": 3
+      },
+      {
+        "value": "234,227,214",
+        "count": 2
+      }
+    ],
+    "border": [
+      {
+        "value": "201,191,174",
+        "count": 6
+      },
+      {
+        "value": "27,25,23",
+        "count": 4
+      },
+      {
+        "value": "169,158,138",
+        "count": 3
+      },
+      {
+        "value": "107,100,90",
+        "count": 1
+      },
+      {
+        "value": "244,239,230",
+        "count": 1
+      }
+    ],
+    "variables": [
+      {
+        "name": "--accent",
+        "value": "#8a2f22",
+        "selector": ":root"
+      },
+      {
+        "name": "--accent-bright",
+        "value": "#e9ad97",
+        "selector": ":root"
+      },
+      {
+        "name": "--font-serif",
+        "value": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Times New Roman\", serif",
+        "selector": ":root"
+      },
+      {
+        "name": "--font-mono",
+        "value": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", ui-monospace, monospace",
+        "selector": ":root"
+      }
+    ]
+  },
+  "layout": {
+    "gridCount": 15,
+    "flexCount": 17,
+    "containerQueryCount": 0,
+    "gridSamples": [
+      {
+        "selector": "main > section.hero:nth-of-type(1) > div.wrap",
+        "columns": "760.719px 326.031px",
+        "gap": "57.6px",
+        "box": {
+          "x": 96,
+          "y": 156,
+          "w": 1248,
+          "h": 414
+        }
+      },
+      {
+        "selector": "div.wrap > aside.hero-facts > dl",
+        "columns": "326.031px",
+        "gap": "normal",
+        "box": {
+          "x": 966,
+          "y": 197,
+          "w": 326,
+          "h": 244
+        }
+      },
+      {
+        "selector": "aside.hero-facts > dl > div:nth-of-type(1)",
+        "columns": "88px 226.031px",
+        "gap": "12px",
+        "box": {
+          "x": 966,
+          "y": 197,
+          "w": 326,
+          "h": 57
+        }
+      },
+      {
+        "selector": "aside.hero-facts > dl > div:nth-of-type(2)",
+        "columns": "88px 226.031px",
+        "gap": "12px",
+        "box": {
+          "x": 966,
+          "y": 253,
+          "w": 326,
+          "h": 66
+        }
+      },
+      {
+        "selector": "aside.hero-facts > dl > div:nth-of-type(3)",
+        "columns": "88px 226.031px",
+        "gap": "12px",
+        "box": {
+          "x": 966,
+          "y": 319,
+          "w": 326,
+          "h": 66
+        }
+      },
+      {
+        "selector": "aside.hero-facts > dl > div:nth-of-type(4)",
+        "columns": "88px 226.031px",
+        "gap": "12px",
+        "box": {
+          "x": 966,
+          "y": 385,
+          "w": 326,
+          "h": 55
+        }
+      },
+      {
+        "selector": "main > section.section:nth-of-type(2) > div.wrap",
+        "columns": "608.312px 449.641px",
+        "gap": "86.4px",
+        "box": {
+          "x": 96,
+          "y": 796,
+          "w": 1248,
+          "h": 365
+        }
+      },
+      {
+        "selector": "section.section:nth-of-type(2) > div.wrap > aside.atelier-aside",
+        "columns": "449.641px",
+        "gap": "44px",
+        "box": {
+          "x": 843,
+          "y": 796,
+          "w": 450,
+          "h": 365
+        }
+      },
+      {
+        "selector": "ul.work-list > li:nth-of-type(1) > article.work",
+        "columns": "72px 288px 704.344px",
+        "gap": "40px",
+        "box": {
+          "x": 148,
+          "y": 1564,
+          "w": 1144,
+          "h": 184
+        }
+      },
+      {
+        "selector": "ul.work-list > li:nth-of-type(2) > article.work",
+        "columns": "72px 288px 704.344px",
+        "gap": "40px",
+        "box": {
+          "x": 148,
+          "y": 1748,
+          "w": 1144,
+          "h": 184
+        }
+      }
+    ],
+    "flexSamples": [
+      {
+        "selector": "html > body > a.skip",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "normal"
+      },
+      {
+        "selector": "body > header.site-header > div.wrap",
+        "direction": "row",
+        "wrap": "wrap",
+        "gap": "8.8px 24px"
+      },
+      {
+        "selector": "header.site-header > div.wrap > a.brand",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "11.2px"
+      },
+      {
+        "selector": "header.site-header > div.wrap > nav.site-nav",
+        "direction": "row",
+        "wrap": "wrap",
+        "gap": "5.6px 20px"
+      },
+      {
+        "selector": "div.wrap > div.hero-main > p.kicker:nth-of-type(1)",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "10.4px"
+      },
+      {
+        "selector": "div.wrap > div.hero-main > div.hero-actions",
+        "direction": "row",
+        "wrap": "wrap",
+        "gap": "12px"
+      },
+      {
+        "selector": "div.hero-main > div.hero-actions > a.btn:nth-of-type(1)",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "normal"
+      },
+      {
+        "selector": "div.hero-main > div.hero-actions > a.btn:nth-of-type(2)",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "normal"
+      },
+      {
+        "selector": "main > div.specimen > div.wrap",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "56px"
+      },
+      {
+        "selector": "div.wrap > div.atelier-main > p.section-label:nth-of-type(1)",
+        "direction": "row",
+        "wrap": "nowrap",
+        "gap": "11.2px"
+      }
+    ],
+    "radii": [],
+    "shadows": [],
+    "sectionPaddingTop": [
+      {
+        "value": "112px",
+        "count": 4
+      },
+      {
+        "value": "0px",
+        "count": 3
+      },
+      {
+        "value": "86.4px",
+        "count": 1
+      },
+      {
+        "value": "40px",
+        "count": 1
+      }
+    ],
+    "maxWidths": [
+      {
+        "value": "1248px",
+        "count": 8
+      },
+      {
+        "value": "576px",
+        "count": 3
+      },
+      {
+        "value": "341.44px",
+        "count": 3
+      },
+      {
+        "value": "434.56px",
+        "count": 3
+      },
+      {
+        "value": "544px",
+        "count": 2
+      },
+      {
+        "value": "608px",
+        "count": 2
+      },
+      {
+        "value": "512px",
+        "count": 2
+      },
+      {
+        "value": "736px",
+        "count": 1
+      }
+    ],
+    "horizontalOverflowPixels": 0,
+    "overflowElements": [],
+    "breakpoints": [
+      "(min-width: 56rem)",
+      "(max-width: 34rem)",
+      "(max-width: 56rem)",
+      "(max-width: 40rem)"
+    ]
+  },
+  "imagery": {
+    "images": [],
+    "missingAlt": 0,
+    "emptyAlt": 0,
+    "backgroundImages": 0,
+    "inlineSvg": 0,
+    "videos": 0,
+    "iframes": 0
+  },
+  "forms": {
+    "fields": [],
+    "fieldCount": 0,
+    "unlabeled": [],
+    "placeholderOnly": [],
+    "forms": 0
+  },
+  "interaction": {
+    "interactiveCount": 12,
+    "inventory": [
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "ALLER AU CONTENU",
+        "accessibleName": "",
+        "selector": "html > body > a.skip",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#contenu"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "Atelier Fer & Encre LYON",
+        "accessibleName": "",
+        "selector": "header.site-header > div.wrap > a.brand",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#haut"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "L’ATELIER",
+        "accessibleName": "",
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(1)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#atelier"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "TRAVAUX",
+        "accessibleName": "",
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(2)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#travaux"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "MÉTHODE",
+        "accessibleName": "",
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(3)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#methode"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "CONTACT",
+        "accessibleName": "",
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(4)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#contact"
+      },
+      {
+        "tag": "main",
+        "role": "",
+        "type": "",
+        "text": "TYPOGRAPHIE & LETTERPRESS — LYON La lettre comme matière. Composition au plomb, ",
+        "accessibleName": "",
+        "selector": "#contenu",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": ""
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "ÉCRIRE À L’ATELIER",
+        "accessibleName": "",
+        "selector": "div.hero-main > div.hero-actions > a.btn:nth-of-type(1)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "mailto:atelier@fer-encre.example?subject=Demande%20de%20devis"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "VOIR LES TRAVAUX",
+        "accessibleName": "",
+        "selector": "div.hero-main > div.hero-actions > a.btn:nth-of-type(2)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#travaux"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "atelier@fer-encre.example",
+        "accessibleName": "",
+        "selector": "div.wrap > div.contact-side:nth-of-type(2) > a.email",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "mailto:atelier@fer-encre.example?subject=Demande%20de%20devis"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "atelier@fer-encre.example",
+        "accessibleName": "",
+        "selector": "div.footer-top > div.footer-links:nth-of-type(2) > a.footer-mail:nth-of-type(1)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "mailto:atelier@fer-encre.example"
+      },
+      {
+        "tag": "a",
+        "role": "",
+        "type": "",
+        "text": "HAUT DE PAGE",
+        "accessibleName": "",
+        "selector": "div.footer-top > div.footer-links:nth-of-type(2) > a.footer-top-link:nth-of-type(2)",
+        "disabled": false,
+        "expanded": null,
+        "inForm": false,
+        "href": "#haut"
+      }
+    ],
+    "smallTargets": [],
+    "disabledCount": 0,
+    "detailsCount": 0,
+    "dialogsCount": 0,
+    "navItems": [
+      "L’ATELIER",
+      "TRAVAUX",
+      "MÉTHODE",
+      "CONTACT"
+    ],
+    "shadowHosts": 0,
+    "shadowRoots": 0,
+    "iframes": 0,
+    "canvases": 0
+  },
+  "a11y": {
+    "lang": "fr",
+    "title": "Atelier Fer & Encre — Typographie & letterpress à Lyon",
+    "h1Count": 1,
+    "headings": [
+      {
+        "level": 1,
+        "text": "La lettre comme matière.",
+        "selector": "#hero-title"
+      },
+      {
+        "level": 2,
+        "text": "REPÈRES D’ATELIER",
+        "selector": "#facts-title"
+      },
+      {
+        "level": 2,
+        "text": "Imprimer lentement.",
+        "selector": "#atelier-title"
+      },
+      {
+        "level": 3,
+        "text": "CE QUE NOUS IMPRIMONS",
+        "selector": "aside.atelier-aside > div.production > h3.mini-title"
+      },
+      {
+        "level": 2,
+        "text": "Trois travaux",
+        "selector": "#travaux-title"
+      },
+      {
+        "level": 3,
+        "text": "Cartographie des plis",
+        "selector": "article.work > div.work-head:nth-of-type(1) > h3.work-title"
+      },
+      {
+        "level": 3,
+        "text": "Le silence des presses",
+        "selector": "article.work > div.work-head:nth-of-type(1) > h3.work-title"
+      },
+      {
+        "level": 3,
+        "text": "Papier de service",
+        "selector": "article.work > div.work-head:nth-of-type(1) > h3.work-title"
+      },
+      {
+        "level": 2,
+        "text": "La méthode",
+        "selector": "#methode-title"
+      },
+      {
+        "level": 3,
+        "text": "Composer",
+        "selector": "ol.steps > li.step:nth-of-type(1) > h3.step-name"
+      },
+      {
+        "level": 3,
+        "text": "Presser",
+        "selector": "ol.steps > li.step:nth-of-type(2) > h3.step-name"
+      },
+      {
+        "level": 3,
+        "text": "Relire",
+        "selector": "ol.steps > li.step:nth-of-type(3) > h3.step-name"
+      },
+      {
+        "level": 2,
+        "text": "Prendre commande",
+        "selector": "#contact-title"
+      },
+      {
+        "level": 3,
+        "text": "LE COURRIEL DE L’ATELIER",
+        "selector": "div.wrap > div.contact-side:nth-of-type(2) > h3.contact-cta-title"
+      }
+    ],
+    "skippedLevels": 0,
+    "landmarks": {
+      "header": 1,
+      "nav": 1,
+      "main": 1,
+      "footer": 2,
+      "aside": 2
+    },
+    "duplicateIds": [],
+    "emptyInteractive": [],
+    "missingAlt": 0,
+    "iframesWithoutTitle": 0,
+    "ariaHiddenFocusable": 0,
+    "positiveTabindex": [],
+    "focusProbe": [
+      {
+        "selector": "html > body > a.skip",
+        "visibleChange": true,
+        "outline": "solid 3px rgb(138, 47, 34)",
+        "boxShadow": "none"
+      },
+      {
+        "selector": "header.site-header > div.wrap > a.brand",
+        "visibleChange": true,
+        "outline": "solid 3px rgb(138, 47, 34)",
+        "boxShadow": "none"
+      },
+      {
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(1)",
+        "visibleChange": true,
+        "outline": "solid 3px rgb(138, 47, 34)",
+        "boxShadow": "none"
+      },
+      {
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(2)",
+        "visibleChange": true,
+        "outline": "solid 3px rgb(138, 47, 34)",
+        "boxShadow": "none"
+      },
+      {
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(3)",
+        "visibleChange": true,
+        "outline": "solid 3px rgb(138, 47, 34)",
+        "boxShadow": "none"
+      },
+      {
+        "selector": "div.wrap > nav.site-nav > a:nth-of-type(4)",
+        "visibleChange": true,
+        "outline": "solid 3px rgb(138, 47, 34)",
+        "boxShadow": "none"
+      }
+    ],
+    "skipLink": "ALLER AU CONTENU",
+    "reducedMotionCss": false,
+    "prefersReducedMotion": false,
+    "darkModeCss": false,
+    "prefersDark": false,
+    "forcedColors": false
+  },
+  "motion": {
+    "mediaQueries": [
+      "(min-width: 56rem)",
+      "(max-width: 34rem)",
+      "(max-width: 56rem)",
+      "(max-width: 40rem)",
+      "(prefers-reduced-motion: reduce)",
+      "print"
+    ],
+    "keyframes": [],
+    "animatedElements": [
+      {
+        "selector": "div.hero-main > div.hero-actions > a.btn:nth-of-type(1)",
+        "transition": "background-color, color, border-color",
+        "duration": "0.16s, 0.16s, 0.16s",
+        "easing": "ease, ease, ease"
+      },
+      {
+        "selector": "div.hero-main > div.hero-actions > a.btn:nth-of-type(2)",
+        "transition": "background-color, color, border-color",
+        "duration": "0.16s, 0.16s, 0.16s",
+        "easing": "ease, ease, ease"
+      }
+    ]
+  },
+  "assets": {
+    "resourceCount": 1,
+    "transferBytes": 16117,
+    "byType": {
+      "link": 16117
+    },
+    "scripts": 0,
+    "blockingScripts": 0,
+    "stylesheets": 1,
+    "domContentLoadedMs": 89,
+    "loadMs": 146
+  },
+  "meta": {
+    "description": "Atelier Fer & Encre, atelier de typographie et de letterpress à Lyon : composition au plomb, presse à bras et tirages en petite série pour maisons d’édition, institutions culturelles et particuliers.",
+    "viewport": "width=device-width, initial-scale=1",
+    "canonical": "",
+    "og": {
+      "title": "",
+      "description": "",
+      "image": ""
+    },
+    "meta": {
+      "viewport": "width=device-width, initial-scale=1",
+      "color-scheme": "light",
+      "description": "Atelier Fer & Encre, atelier de typographie et de letterpress à Lyon : composition au plomb, presse à bras et tirages en petite série pour maisons d’édition, institutions culturelles et particuliers."
+    },
+    "frameworkHints": {
+      "next": false,
+      "nuxt": false,
+      "reactRoot": false,
+      "vue": false,
+      "svelte": false,
+      "webComponents": false
+    }
+  }
+}

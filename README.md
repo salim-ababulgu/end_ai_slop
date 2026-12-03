@@ -4,9 +4,12 @@
 
 Dépôt : [github.com/salim-ababulgu/end_ai_slop](https://github.com/salim-ababulgu/end_ai_slop)
 
-Ce dépôt contient un bundle DeepSeek Harness (DSH) avec une entrée dans la barre latérale gauche, quatorze skills chargés à la demande, cinq outils Host, une base de connaissances versionnée et une chaîne de vérification navigateur réelle.
+Ce dépôt contient deux formats complémentaires :
 
-> État au 3 décembre 2026 : bundle installé, 14 skills visibles dans le catalogue DSH, 5 outils visibles, entrée `end-ai-slop` active dans `sidebar.panellist` et panneau `main` correspondant enregistré. Les preuves et les limites sont dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
+- un **bundle DeepSeek Harness** avec une entrée dans la barre latérale gauche, 14 skills chargés à la demande, 5 outils Host et une chaîne de vérification navigateur ;
+- un **export portable** de 14 skills Markdown pour les autres agents, avec un noyau de 4 modules et un E2E sans DSH.
+
+> **État daté, pas temps réel.** La passe de vérification du 3 décembre 2026 a observé le bundle installé, 14 skills, 5 outils, l’entrée `end-ai-slop` et le panneau `main` actifs, ainsi que les tests listés dans [docs/VERIFICATION.md](docs/VERIFICATION.md). Après une réinstallation du paquet GitHub, le processus DSH déjà ouvert doit être redémarré pour charger la nouvelle génération Host. Le benchmark pilote **ne démontre pas** une supériorité de rendu du système (A 4,00 / B 3,80) ; voir [benchmark/pilot/README.md](benchmark/pilot/README.md).
 
 ## Le problème
 
@@ -32,8 +35,10 @@ Chaque porte exige un artefact. Une étape déclarée terminée sans preuve est 
 | `slop_visual_diff` | Captures reproductibles et comparaison pixel |
 | `slop_gate` | Refuse un rapport qui déclare `done` sans preuve existante |
 | `slop_doctor` | Vérifie skills, outils, dépendances, navigateur, base de connaissances |
-| Base de connaissances | 9 fiches initiales, schéma de confiance et de portée |
-| Tests | 8 tests unitaires + 1 test navigateur réel |
+| Base de connaissances | 8 fiches de seed dans `plugin/seed/`, store utilisateur vide par défaut |
+| Format portable | 14 skills exportés en Markdown dans `portable/`, pour les agents non-DSH |
+| Tests | 11 unitaires + navigateur + E2E DSH + E2E portable + rendu de panneau |
+| Benchmark | Harnais reproductible avec/sans système, métriques et rubrique |
 | Documentation | Architecture, sources, licences, vérification, maintenance |
 
 ## Démarrage
@@ -49,6 +54,10 @@ Dans une session, demande simplement :
 ```
 
 L'agent charge l'orchestrateur, capture les pages, analyse séparément, synthétise, puis enregistre les connaissances utiles. Il ne doit pas affirmer un fait visuel sans artefact.
+
+### Vous n'utilisez pas DSH
+
+Ce n'est pas un plugin universel : le panneau et les outils sont DSH. Les **skills** sont exportés en Markdown dans [portable/](portable/). Pour démarrer sans installer le bundle, copiez les 5 dossiers de [portable/CORE.md](portable/CORE.md) dans le dossier de skills de votre agent. L'E2E portable `node portable/e2e/run.mjs` ne dépend pas de DSH.
 
 ### Installer sur une autre machine
 
@@ -100,6 +109,16 @@ Le résultat doit montrer :
 - `browser.launch` : navigateur réel lancé ;
 - `knowledge.write` : base accessible ;
 - `catalog.modules` et `client.registration` : bundle et panneau cohérents.
+
+Les instructions sont aussi disponibles en **format portable** pour les agents qui ne sont pas DSH : voir [portable/README.md](portable/README.md). Les skills y sont des Markdown autonomes ; les outils DSH ne sont pas inclus et leurs équivalents sont documentés. Pour un premier usage, [portable/CORE.md](portable/CORE.md) ne charge que l’orchestrateur et quatre modules (étude, synthèse, direction, critique).
+
+## Renforcement récent
+
+- `slop_gate` : validation sémantique des claims par type de preuve, hash, étude avec capture, axe, test/document ; les README ne prouvent plus un rendu visuel.
+- `slop_study` : exploration bornée des contrôles sûrs, actions `select/check/focus/waitForSelector`, inventaire interactif, `unobservedStates`.
+- `design-critique` : séparation entre différence mesurable, défaut de conception et préférence subjective ; note justifiée ou `non noté`. Exemple concret dans [docs/CRITIQUE-EXAMPLE.md](docs/CRITIQUE-EXAMPLE.md).
+- `slop_knowledge` : refus des doublons, portée obligatoire pour les principes/patterns, triangulation par sources distinctes, audit des contradictions.
+- E2E système et rendu réel du panneau ; benchmark avec/sans système.
 
 ## Les 14 modules
 
@@ -166,7 +185,7 @@ Vérifie la chaîne réelle : fichiers, parsing des skills, registre DSH, outils
 
 ## Base de connaissances
 
-Les fiches sont dans [`knowledge/records/`](knowledge/records). Elles sont versionnables, lisibles et reliées à des preuves ou à des sources. Les artefacts de capture vont dans `knowledge/studies/`, ignoré par Git par défaut (captures et DOM volumineux, contenu tiers).
+Les fiches vivent dans le store choisi (`knowledge/records/` par défaut dans le checkout, `$DSH_HOME/end-ai-slop/knowledge` pour une installation GitHub). Le checkout part **vide** : les 8 fiches curatées sont dans `plugin/seed/` et ne sont copiées que sur demande avec `slop_knowledge action=seed`, sans écraser l'existant. Les artefacts de capture vont dans `knowledge/studies/`, ignoré par Git (captures et DOM volumineux, contenu tiers). Aucune fiche de test n'est versionnée.
 
 Voir [knowledge/README.md](knowledge/README.md).
 
@@ -224,14 +243,14 @@ Résultats, commandes, versions et limites : [docs/VERIFICATION.md](docs/VERIFIC
 
 Résumé :
 
-- 8 tests unitaires passent ;
-- 1 test navigateur passe (capture, 5 étapes, axe, diff, gate) ;
-- `slop_doctor launch` : 15/15 checks ;
+- 11 tests unitaires passent ;
+- 1 test navigateur, 1 E2E système DSH, 1 E2E portable et 1 rendu de panneau passent ;
+- `slop_doctor launch` : 15/15 avant la réinstallation GitHub ; le paquet GitHub installé a été validé isolément ;
 - 14 skills visibles dans le registre DSH ;
 - 5 outils visibles ;
 - entrée sidebar et panneau principal actifs ;
 - étude réelle de 2 URLs × 2 viewports (25 artefacts, ~12 Mo), captures inspectées ;
-- 9 fiches de connaissances écrites et relues par l'outil.
+- 8 fiches de seed disponibles, aucune fiche de test versionnée dans `knowledge/records/`.
 
 **Non vérifié** : capture visuelle du panneau DSH lui-même (authentification Web 401, aucun jeton recherché), autres navigateurs/OS, lecteur d'écran réel, parcours derrière authentification.
 
@@ -251,7 +270,9 @@ Résumé :
 node plugin/scripts/build-catalog.mjs        # régénère le catalogue, le client et les fichiers racine du bundle
 node plugin/scripts/build-catalog.mjs --check
 node plugin/scripts/setup.mjs                # dépendances optionnelles à la racine
-npm test                                    # tests unitaires + navigateur
+npm run test:all                          # DSH + E2E portable (tous agents)
+npm run benchmark                           # benchmark avec/sans système
+npm run portable:check                      # export portable à jour
 npm run doctor:launch                       # vérification statique + navigateur
 ```
 
@@ -268,8 +289,12 @@ Pour ajouter un module : créer `plugin/skills/<nom>/SKILL.md`, ajouter une entr
 ├─ locale/                 métadonnées EN/FR du bundle
 ├─ docs/DETAIL.md          page de détail du bundle
 ├─ plugin/                 implémentation : host, skills, outils, tests, scripts
+├─ portable/               export Markdown pour agents non-DSH
+├─ benchmark/              protocole, tâches, évaluateur et pilote
+├─ scripts/                export portable
 ├─ catalog/catalog.json    source de vérité du catalogue affiché
-├─ knowledge/records/      connaissances versionnées
+├─ knowledge/records/      store utilisateur (vide au départ)
+├─ plugin/seed/            fiches curatées, import explicite
 ├─ knowledge/studies/      artefacts locaux de capture (ignorés)
 ├─ docs/                   architecture, sources, vérification, maintenance
 ├─ docs/research/          dossiers d'audit des dépôts externes

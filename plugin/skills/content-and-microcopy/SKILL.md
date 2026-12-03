@@ -64,6 +64,8 @@ Test : remplace le titre par celui d'un concurrent. S'il fonctionne encore, il n
 - Le CTA secondaire ne doit pas concurrencer visuellement le principal.
 - Le CTA annonce ce qui se passe : navigation, création, envoi, paiement.
 - Un bouton désactivé doit expliquer **pourquoi** et **comment l'activer**.
+- Pour une page dont l'objectif est le contact, l'action de contact doit être visible dans le premier écran ou dans la navigation persistante, pas seulement à 85 % du défilement.
+- Le premier écran doit contenir soit l'action principale, soit un chemin évident vers elle. Un CTA tardif est un défaut de parcours, pas une préférence.
 
 ## Erreurs
 

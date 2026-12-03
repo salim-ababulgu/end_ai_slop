@@ -5,21 +5,33 @@ import { fileURLToPath } from 'node:url'
 
 const here = fileURLToPath(new URL('.', import.meta.url))
 const fixtureRoot = here
+const repoRoot = join(here, '..', '..')
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
 }
 
 /** Start a bound local server for deterministic browser tests. */
 export async function startFixtureServer() {
   const server = createServer(async (request, response) => {
     try {
-      const requested = normalize(decodeURIComponent((request.url || '/').split('?')[0])).replace(/^([/\\])+/, '')
-      const path = join(fixtureRoot, requested || 'reference.html')
-      if (!path.startsWith(fixtureRoot)) {
+      if ((request.url || '').split('?')[0] === '/favicon.ico') {
+        response.writeHead(204).end()
+        return
+      }
+      const requested = normalize(decodeURIComponent((request.url || '/').split('?')[0])).replace(/^([/\\])+/, '').replaceAll('\\', '/')
+      let root = fixtureRoot
+      let relative = requested || 'reference.html'
+      if (relative === 'client.js' || relative.startsWith('node_modules/')) {
+        root = repoRoot
+      }
+      const path = join(root, relative)
+      if (!path.startsWith(root)) {
         response.writeHead(403).end('forbidden')
         return
       }

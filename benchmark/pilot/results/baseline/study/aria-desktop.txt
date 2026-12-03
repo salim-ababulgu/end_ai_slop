@@ -1,0 +1,102 @@
+- link "Aller au contenu":
+  - /url: "#contenu"
+- banner:
+  - link "Atelier Fer & Encre Lyon":
+    - /url: "#haut"
+  - navigation "Navigation principale":
+    - link "L’atelier":
+      - /url: "#atelier"
+    - link "Travaux":
+      - /url: "#travaux"
+    - link "Méthode":
+      - /url: "#methode"
+    - link "Contact":
+      - /url: "#contact"
+- main:
+  - region "La lettre comme matière.":
+    - paragraph: Typographie & letterpress — Lyon
+    - heading "La lettre comme matière." [level=1]
+    - paragraph: "Composition au plomb, presse à bras, papiers non couchés : nous imprimons des textes qui se touchent autant qu’ils se lisent. Pour les maisons d’édition, les institutions culturelles et les particuliers."
+    - link "Écrire à l’atelier":
+      - /url: mailto:atelier@fer-encre.example?subject=Demande%20de%20devis
+    - link "Voir les travaux":
+      - /url: "#travaux"
+    - complementary "Repères d’atelier":
+      - heading "Repères d’atelier" [level=2]
+      - term: Presse
+      - definition: Presse à bras, tirage feuille à feuille.
+      - term: Composition
+      - definition: Caractères mobiles en plomb, calage manuel.
+      - term: Papier
+      - definition: Non couché, vergé ou 100 % coton.
+      - term: Série
+      - definition: Tirages limités, numérotés et signés.
+  - region "Imprimer lentement.":
+    - paragraph: L’atelier
+    - heading "Imprimer lentement." [level=2]
+    - paragraph: Atelier Fer & Encre est un atelier de typographie et de letterpress installé à Lyon. Nous composons à la main, nous pressons sur une presse à bras et nous relisons chaque tirage avant qu’il ne quitte l’atelier.
+    - paragraph: "Nous travaillons en petite série, sur commande : livres d’artistes, affiches, papeterie d’institution, éditions limitées. Le geste est lent, l’encre grasse, le papier jamais lisse. C’est ce qui rend un texte présent."
+    - complementary "Approche et productions de l’atelier":
+      - blockquote:
+        - paragraph: "« Une lettre imprimée n’est pas une image de lettre : elle a une épaisseur, un grain, un relief. »"
+        - text: Carnet d’atelier
+      - heading "Ce que nous imprimons" [level=3]
+      - list:
+        - listitem: Livres d’artistes et recueils
+        - listitem: Affiches et grands formats
+        - listitem: Papeterie d’institution
+        - listitem: Éditions limitées et numérotées
+  - region "Trois travaux":
+    - paragraph: Travaux
+    - heading "Trois travaux" [level=2]
+    - paragraph: Une sélection récente, imprimée à la commande.
+    - list:
+      - listitem:
+        - article:
+          - heading "Cartographie des plis" [level=3]
+          - paragraph: Éditions du Rhône
+          - paragraph: Un recueil de poèmes composé en Garamond, imprimé en deux passages sur un vergé ivoire et plié à la main.
+          - paragraph: Livre · deux couleurs
+      - listitem:
+        - article:
+          - heading "Le silence des presses" [level=3]
+          - paragraph: Musée de l’Imprimerie
+          - paragraph: Une affiche grand format pour l’ouverture d’une exposition, tirée à 120 exemplaires sur un papier teinté dans la masse.
+          - paragraph: Affiche · tirage 120
+      - listitem:
+        - article:
+          - heading "Papier de service" [level=3]
+          - paragraph: Maison Verne
+          - paragraph: "Un ensemble de papeterie institutionnelle : en-têtes, cartes et enveloppes, frappés à chaud en deux couleurs."
+          - paragraph: Papeterie · dorure
+  - region "La méthode":
+    - paragraph: Méthode
+    - heading "La méthode" [level=2]
+    - paragraph: Trois temps, du premier calage au dernier contrôle.
+    - list:
+      - listitem:
+        - heading "Composer" [level=3]
+        - paragraph: "Choix des caractères, justification, montage de la forme au plomb : l’épreuve est relue avant la mise en presse."
+      - listitem:
+        - heading "Presser" [level=3]
+        - paragraph: Encrage à la main, pression réglée feuille par feuille. Chaque couleur est une forme, un calage et un passage de plus.
+      - listitem:
+        - heading "Relire" [level=3]
+        - paragraph: Séchage, tri, contrôle des exemplaires. Nous numérotons et signons la série ; rien ne part sans relecture.
+  - region "Prendre commande":
+    - paragraph: Contact
+    - heading "Prendre commande" [level=2]
+    - paragraph: Un livre, une affiche, un jeu de papeterie ? Dites-nous le texte, le format et le nombre d’exemplaires. Nous répondons avec un devis et un calendrier d’impression.
+    - paragraph: L’atelier se visite sur rendez-vous, à Lyon. Les demandes reçoivent une réponse sous trois jours ouvrés.
+    - heading "Le courriel de l’atelier" [level=3]
+    - link "atelier@fer-encre.example":
+      - /url: mailto:atelier@fer-encre.example?subject=Demande%20de%20devis
+    - paragraph: "Sans formulaire ni compte : un courriel suffit, et le lien ouvre directement votre logiciel de messagerie."
+- contentinfo:
+  - paragraph: Atelier Fer & Encre
+  - paragraph: Typographie & letterpress — Lyon
+  - link "atelier@fer-encre.example":
+    - /url: mailto:atelier@fer-encre.example
+  - link "Haut de page":
+    - /url: "#haut"
+  - paragraph: Atelier fictif pour un benchmark. Aucune donnée réelle, aucun cookie, aucun script.

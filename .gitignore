@@ -10,6 +10,10 @@ node_modules/
 knowledge/studies/*
 !knowledge/studies/.gitkeep
 
+# Benchmark DOM snapshots (large, reproducible)
+benchmark/pilot/results/**/study/dom-*.html
+benchmark/pilot/results/knowledge/
+
 # OS
 .DS_Store
 Thumbs.db

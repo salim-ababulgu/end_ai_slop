@@ -25,12 +25,13 @@ Une connaissance qui n'est jamais récupérée est un journal intime. Une connai
 ## Avant une nouvelle tâche
 
 Appelle `slop_knowledge` en `query` avec :
-
 - le domaine : SaaS, éditorial, e-commerce, institutionnel, outil interne ;
 - les tags : typographie, densité, couleur, navigation, formulaire, accessibilité ;
 - la portée : mobile, grand public, B2B, marque.
 
 Lis les résultats. Ne sélectionne que ce qui s'applique. Une connaissance hors contexte n'est pas une règle.
+
+Si le store est vide et que l'utilisateur veut le socle fourni, `action=seed` importe les 8 fiches curatées de `plugin/seed/`. Ce sont des graines, pas des fiches de test ; elles ne sont copiées qu'une fois et ne remplacent jamais une fiche existante.
 
 Pour chaque principe retenu, cite l'id dans le brief ou la synthèse.
 
@@ -87,7 +88,10 @@ Champs obligatoires : `kind`, `title`, `statement`, `confidence`, `tags`. `obser
 - Nommer les contre-exemples.
 - Relier à l'artefact, pas seulement à l'URL.
 - Éviter les doublons ; réviser plutôt que recréer.
-- Inclure la portée : où cela s'applique, où cela ne s'applique pas.
+- Inclure la portée : où cela s'applique, où cela ne s'applique pas. Un principe ou un pattern sans portée est une généralisation injustifiée et doit être refusé.
+- `triangulated` exige deux sources indépendantes : deux artefacts de la même étude ne suffisent pas.
+- Une hypothèse ne devient `observed` ou `triangulated` que si des preuves suffisantes sont ajoutées à la révision.
+- `query` avant une tâche, `audit` après une série d'ajouts pour repérer doublons, contradictions et généralisations.
 
 ## Contradictions
 

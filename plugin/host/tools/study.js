@@ -7,7 +7,10 @@ import {
 } from '../fsx.js'
 
 const MODES = new Set(['reference', 'journey', 'audit'])
-const ACTIONS = new Set(['click', 'fill', 'press', 'hover', 'wait', 'scroll', 'screenshot', 'assertVisible', 'assertText', 'assertUrl', 'goto'])
+const ACTIONS = new Set([
+  'click', 'fill', 'press', 'hover', 'wait', 'scroll', 'screenshot', 'assertVisible', 'assertText', 'assertUrl', 'goto',
+  'select', 'check', 'uncheck', 'focus', 'blur', 'waitForSelector',
+])
 const DEFAULT_VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844 },
@@ -44,17 +47,23 @@ function readSteps(input, maxSteps) {
     const action = String(step.action || '')
     if (!ACTIONS.has(action)) throw new Error(`steps[${index}].action must be one of ${[...ACTIONS].join(', ')}`)
     const selector = step.selector === undefined ? undefined : String(step.selector).slice(0, 300)
-    if (['click', 'fill', 'press', 'hover', 'assertVisible', 'assertText'].includes(action) && !selector) {
+    if (['click', 'fill', 'press', 'hover', 'assertVisible', 'assertText', 'select', 'check', 'uncheck', 'focus', 'blur', 'waitForSelector'].includes(action) && !selector) {
       throw new Error(`steps[${index}].selector is required for ${action}`)
     }
     if (action === 'fill' && typeof step.text !== 'string') throw new Error(`steps[${index}].text is required for fill`)
+    if (action === 'select' && typeof step.value !== 'string') throw new Error(`steps[${index}].value is required for select`)
     if (action === 'assertText' && typeof step.text !== 'string') throw new Error(`steps[${index}].text is required for assertText`)
     if (action === 'assertUrl' && typeof step.text !== 'string') throw new Error(`steps[${index}].text is required for assertUrl`)
     if (action === 'goto' && typeof step.url !== 'string') throw new Error(`steps[${index}].url is required for goto`)
+    if (action === 'waitForSelector' && step.state !== undefined && !['attached', 'detached', 'visible', 'hidden'].includes(step.state)) {
+      throw new Error(`steps[${index}].state must be attached, detached, visible or hidden`)
+    }
     return {
       action,
       ...(selector ? { selector } : {}),
       ...(typeof step.text === 'string' ? { text: step.text.slice(0, 1000) } : {}),
+      ...(typeof step.value === 'string' ? { value: step.value.slice(0, 1000) } : {}),
+      ...(typeof step.state === 'string' ? { state: step.state } : {}),
       ...(typeof step.key === 'string' ? { key: step.key.slice(0, 40) } : {}),
       ...(typeof step.url === 'string' ? { url: step.url.slice(0, 1000) } : {}),
       ...(Number.isFinite(Number(step.ms)) ? { ms: Math.max(0, Math.min(15000, Math.round(Number(step.ms)))) } : {}),
@@ -110,6 +119,13 @@ function summarizeFacts(facts) {
       animatedElements: facts.motion?.animatedElements?.length || 0,
       reducedMotionCss: facts.a11y?.reducedMotionCss,
     },
+    interaction: {
+      inventoryCount: facts.interaction?.inventory?.length || 0,
+      dialogsCount: facts.interaction?.dialogsCount || 0,
+      shadowHosts: facts.interaction?.shadowHosts || 0,
+      iframes: facts.interaction?.iframes || 0,
+      canvases: facts.interaction?.canvases || 0,
+    },
     assets: facts.assets,
     frameworkHints: facts.meta?.frameworkHints,
   }
@@ -142,8 +158,7 @@ async function captureScreenshot(page, path, fullPage, maxBytes, timeoutMs) {
   return { path, bytes: buffer.length, fullPage, limited: false }
 }
 
-async function runStep(page, step, artifactsDir, index, runtime, capture, captureAria) {
-  const timeout = step.timeoutMs || Math.min(runtime.defaultTimeoutMs, 10000)
+async function runStep(page, step, artifactsDir, index, runtime, capture, captureAria) {  const timeout = step.timeoutMs || Math.min(runtime.defaultTimeoutMs, 10000)
   const locator = step.selector ? page.locator(step.selector).first() : undefined
   const record = { index: index + 1, action: step.action, selector: step.selector, text: step.text, ok: true }
   try {
@@ -153,6 +168,24 @@ async function runStep(page, step, artifactsDir, index, runtime, capture, captur
         break
       case 'fill':
         await locator.fill(step.text, { timeout })
+        break
+      case 'select':
+        await locator.selectOption(step.value, { timeout })
+        break
+      case 'check':
+        await locator.check({ timeout })
+        break
+      case 'uncheck':
+        await locator.uncheck({ timeout })
+        break
+      case 'focus':
+        await locator.focus({ timeout })
+        break
+      case 'blur':
+        await locator.blur({ timeout })
+        break
+      case 'waitForSelector':
+        await locator.waitFor({ state: step.state || 'visible', timeout })
         break
       case 'press':
         if (locator) await locator.press(step.key || 'Enter', { timeout })
@@ -218,6 +251,128 @@ async function runStep(page, step, artifactsDir, index, runtime, capture, captur
     }
   }
   return record
+}
+
+const DESTRUCTIVE_LABEL = /delete|remove|supprim|détruire|acheter|payer|purchase|pay\b|logout|déconnex|disconnect|unsubscribe|désabonn|submit|envoyer|publier|publish|reset|réinitial|archive|bloquer|block|signaler|report\b|annuler|abort|cancel/i
+
+function readExplore(value) {
+  if (value === undefined || value === false) return { enabled: false, maxActions: 0, includeLinks: false }
+  if (value === true) return { enabled: true, maxActions: 4, includeLinks: false }
+  if (!value || typeof value !== 'object') throw new Error('explore must be a boolean or an object')
+  return {
+    enabled: value.enabled !== false,
+    maxActions: Math.max(1, Math.min(8, Number.isInteger(value.maxActions) ? value.maxActions : 4)),
+    includeLinks: value.includeLinks === true,
+  }
+}
+
+async function exploreInteractions(page, artifactsDir, options, runtime) {
+  const result = { enabled: true, maxActions: options.maxActions, inventoryCount: 0, explored: [], skipped: [], truncated: false }
+  let candidates = []
+  try {
+    candidates = await page.evaluate(() => {
+      const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
+      const visible = (element) => {
+        const style = getComputedStyle(element)
+        const rect = element.getBoundingClientRect()
+        return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1
+      }
+      const selectorOf = (element) => {
+        if (element.id) return `#${CSS.escape(element.id)}`
+        const parts = []
+        let node = element
+        let depth = 0
+        while (node && node.nodeType === 1 && depth < 3) {
+          let part = node.tagName.toLowerCase()
+          const parent = node.parentElement
+          if (parent) {
+            const siblings = Array.from(parent.children).filter((child) => child.tagName === node.tagName)
+            if (siblings.length > 1) part += `:nth-of-type(${siblings.indexOf(node) + 1})`
+          }
+          parts.unshift(part)
+          node = parent
+          depth += 1
+        }
+        return parts.join(' > ')
+      }
+      return Array.from(document.querySelectorAll('button, [role="button"], summary, input[type="checkbox"], input[type="radio"], [aria-expanded]'))
+        .filter(visible)
+        .slice(0, 60)
+        .map((element) => ({
+          tag: element.tagName.toLowerCase(),
+          type: element.getAttribute('type') || '',
+          role: element.getAttribute('role') || '',
+          text: clean(element.innerText || element.textContent).slice(0, 100),
+          accessibleName: clean(element.getAttribute('aria-label') || element.getAttribute('title') || '').slice(0, 100),
+          selector: selectorOf(element),
+          disabled: element.hasAttribute('disabled') || element.getAttribute('aria-disabled') === 'true',
+          inForm: Boolean(element.closest('form')),
+          expanded: element.getAttribute('aria-expanded'),
+        }))
+    })
+  } catch (error) {
+    result.error = error instanceof Error ? error.message.split('\n')[0] : String(error)
+    return result
+  }
+  result.inventoryCount = candidates.length
+  const seen = new Set()
+  const skip = (candidate, reason) => result.skipped.push({ label: candidate.accessibleName || candidate.text || '', selector: candidate.selector, reason })
+  for (const candidate of candidates) {
+    if (result.explored.length >= options.maxActions) {
+      result.truncated = true
+      break
+    }
+    const label = (candidate.accessibleName || candidate.text || '').trim()
+    if (!label) { skip(candidate, 'sans nom accessible'); continue }
+    const key = label.toLowerCase()
+    if (seen.has(key)) { skip(candidate, 'doublon de libellé'); continue }
+    seen.add(key)
+    if (candidate.disabled) { skip(candidate, 'désactivé'); continue }
+    if (!options.includeLinks && candidate.tag === 'a') { skip(candidate, 'lien non exploré (includeLinks=false)'); continue }
+    if (candidate.type === 'submit' || candidate.tag === 'input' && ['submit', 'button', 'image'].includes(candidate.type)) { skip(candidate, 'soumission potentielle'); continue }
+    if (candidate.inForm) { skip(candidate, 'contrôle dans un formulaire'); continue }
+    if (DESTRUCTIVE_LABEL.test(label)) { skip(candidate, 'libellé potentiellement destructif'); continue }
+    const locator = page.locator(candidate.selector).first()
+    try {
+      const beforeUrl = page.url()
+      await locator.click({ timeout: 4000 })
+      await page.waitForTimeout(320)
+      const afterUrl = page.url()
+      let dialogs = 0
+      try { dialogs = await page.locator('dialog[open], [role="dialog"]').count() } catch { /* optional */ }
+      const baseName = safeFileName(`explore-${result.explored.length + 1}-${label}`, `explore-${result.explored.length + 1}`)
+      const screenshotPath = join(artifactsDir, `${baseName}.png`)
+      const shot = await page.screenshot({ path: screenshotPath, fullPage: false, animations: 'disabled', caret: 'hide', timeout: 5000 })
+      const record = {
+        label,
+        selector: candidate.selector,
+        beforeUrl,
+        afterUrl,
+        urlChanged: afterUrl !== beforeUrl,
+        dialogs,
+        screenshot: screenshotPath,
+        screenshotBytes: shot.length,
+        sha256: await sha256File(screenshotPath),
+      }
+      try {
+        const aria = await page.locator('body').ariaSnapshot({ timeout: 4000 })
+        const ariaPath = join(artifactsDir, `${baseName}.aria.txt`)
+        await writeTextAtomic(ariaPath, aria)
+        record.aria = ariaPath
+      } catch { /* optional */ }
+      result.explored.push(record)
+      if (page.url() !== beforeUrl) {
+        await page.goBack({ waitUntil: 'load', timeout: 10000 }).catch(() => {})
+      } else {
+        await page.keyboard.press('Escape').catch(() => {})
+        await page.waitForTimeout(180)
+      }
+    } catch (error) {
+      result.skipped.push({ label, selector: candidate.selector, reason: `échec: ${error instanceof Error ? error.message.split('\n')[0].slice(0, 200) : String(error)}` })
+      await page.keyboard.press('Escape').catch(() => {})
+    }
+  }
+  return result
 }
 
 async function studyOneUrl(runtime, browser, url, options) {
@@ -338,6 +493,18 @@ async function studyOneUrl(runtime, browser, url, options) {
         }
         view.finalUrlAfterSteps = page.url()
       }
+
+      if (viewIndex === 0 && options.explore.enabled) {
+        try {
+          view.exploration = await exploreInteractions(page, options.artifactsDir, options.explore, runtime)
+          if (view.exploration.skipped.length > 0) {
+            options.limitations.add(`exploration: ${view.exploration.skipped.length} interaction(s) non testée(s) pour ${target}; voir skipped`)
+          }
+        } catch (error) {
+          view.exploration = { enabled: true, error: error instanceof Error ? error.message.split('\n')[0] : String(error) }
+          options.limitations.add(`exploration interrompue pour ${target}: ${view.exploration.error}`)
+        }
+      }
     } catch (error) {
       view.error = error instanceof Error ? error.message.split('\n')[0].slice(0, 500) : String(error)
       options.limitations.add(`une vue (${viewport.name}) de ${target} n'a pas pu être capturée: ${view.error}`)
@@ -388,6 +555,8 @@ function displayForStudy(study) {
     }
   }
   if (study.summary?.stepFailures) lines.push('', `Étapes en échec: ${study.summary.stepFailures}`)
+  if (study.summary?.exploredStates) lines.push(`États explorés: ${study.summary.exploredStates}`)
+  if (study.unobservedStates?.length) lines.push(`Non observé: ${study.unobservedStates.slice(0, 4).join('; ')}${study.unobservedStates.length > 4 ? ` (+${study.unobservedStates.length - 4})` : ''}`)
   if (study.limitations.length) {
     lines.push('', 'Limites:')
     for (const limitation of study.limitations.slice(0, 8)) lines.push(`- ${limitation}`)
@@ -425,13 +594,15 @@ export function createStudyTool(runtime) {
         steps: {
           type: 'array',
           maxItems: 30,
-          description: 'Interaction steps, single URL only. Actions: click, fill, press, hover, wait, scroll, screenshot, assertVisible, assertText, assertUrl, goto.',
+          description: 'Interaction steps, single URL only. Actions: click, fill, select, check, uncheck, focus, blur, press, hover, wait, scroll, screenshot, assertVisible, waitForSelector, assertText, assertUrl, goto.',
           items: {
             type: 'object',
             properties: {
               action: { type: 'string' },
               selector: { type: 'string' },
               text: { type: 'string' },
+              value: { type: 'string', description: 'Option value for action select.' },
+              state: { type: 'string', enum: ['attached', 'detached', 'visible', 'hidden'], description: 'State for waitForSelector.' },
               key: { type: 'string' },
               url: { type: 'string' },
               ms: { type: 'number' },
@@ -443,6 +614,22 @@ export function createStudyTool(runtime) {
             required: ['action'],
             additionalProperties: false,
           },
+        },
+        explore: {
+          type: 'object',
+          description: 'Explore safe interactive controls after the scripted steps: click buttons/summary/checkbox controls, capture each resulting state, close dialogs, and record skipped interactions. Default disabled. Never submits forms or follows destructive labels.',
+          properties: {
+            enabled: { type: 'boolean', description: 'Enable bounded exploration. Default true when the object is present.' },
+            maxActions: { type: 'number', description: '1–8 interactions per URL. Default 4.' },
+            includeLinks: { type: 'boolean', description: 'Also click links (may navigate). Default false.' },
+          },
+          additionalProperties: false,
+        },
+        notObserved: {
+          type: 'array',
+          items: { type: 'string' },
+          maxItems: 20,
+          description: 'States or zones explicitly not observed, stored in study.json and returned in unobservedStates.',
         },
         fullPage: { type: 'boolean', description: 'Capture the full page, with viewport fallback above the size budget. Default true.' },
         useAxe: { type: 'boolean', description: 'Run axe-core WCAG 2.x checks when installed. Default true.' },
@@ -475,6 +662,10 @@ export function createStudyTool(runtime) {
       const steps = readSteps(input.steps, runtime.maxSteps)
       if (steps.length > 0 && urls.length !== 1) throw new Error('scripted steps require exactly one URL')
       const viewports = readViewports(input.viewports, mode)
+      const explore = readExplore(input.explore)
+      const explicitUnobserved = Array.isArray(input.notObserved)
+        ? input.notObserved.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim().slice(0, 300)).slice(0, 20)
+        : []
       const timeoutMs = Number.isFinite(Number(input.timeoutMs))
         ? Math.max(5000, Math.min(120000, Math.round(Number(input.timeoutMs))))
         : runtime.defaultTimeoutMs
@@ -494,6 +685,18 @@ export function createStudyTool(runtime) {
       limitations.add('les animations sont neutralisées pour les captures; leur inventaire ne vaut pas jugement')
       limitations.add('un défilement complet est effectué avant capture pour amorcer les contenus différés; un état dépendant d’une interaction précise peut rester absent')
       if (!runtime.axePath()) limitations.add('axe-core absent: les contrôles WCAG automatisés ne sont pas exécutés')
+      const unobservedStates = new Set([
+        'authentification, paywall ou contenu privé',
+        'erreurs serveur et pannes réseau non provoquées',
+        'données réelles et personnalisation',
+        'lecteur d’écran et parcours clavier manuel complet',
+        'autres navigateurs, appareils et conditions réseau',
+      ])
+      if (steps.length === 0) unobservedStates.add('parcours scriptés par l’utilisateur')
+      if (!explore.enabled) unobservedStates.add('états révélés par interaction')
+      else unobservedStates.add('interactions destructives, soumissions de formulaire et liens non inclus')
+      for (const item of explicitUnobserved) unobservedStates.add(item)
+      limitations.add(`états non observés: ${[...unobservedStates].length} (voir unobservedStates)`)
 
       let browser
       const onAbort = () => { browser?.close().catch(() => {}) }
@@ -511,6 +714,7 @@ export function createStudyTool(runtime) {
             artifactPrefix: urls.length > 1 ? `url-${urlIndex + 1}` : '',
             viewports,
             steps,
+            explore,
             mode,
             fullPage: input.fullPage !== false,
             useAxe: input.useAxe !== false,
@@ -533,12 +737,14 @@ export function createStudyTool(runtime) {
         let consoleErrors = 0
         let failedRequests = 0
         let stepFailures = 0
+        let exploredStates = 0
         for (const page of pages) {
           for (const view of page.views) {
             if (view.screenshot) screenshots += 1
             if (view.axeSummary?.ok) axeViolations += view.axeSummary.violations
             consoleErrors += view.consoleErrors?.length || 0
             failedRequests += view.failedRequests?.length || 0
+            exploredStates += view.exploration?.explored?.length || 0
             for (const step of view.steps || []) if (!step.ok && !step.skipped) stepFailures += 1
           }
         }
@@ -556,7 +762,9 @@ export function createStudyTool(runtime) {
           browser: { channel: launched.channel, version: launched.version, executablePath: launched.executablePath || '' },
           viewports,
           pages,
-          summary: { pages: pages.length, screenshots, axeViolations, consoleErrors, failedRequests, stepFailures },
+          summary: { pages: pages.length, screenshots, axeViolations, consoleErrors, failedRequests, stepFailures, exploredStates, unobservedStates: [...unobservedStates] },
+          unobservedStates: [...unobservedStates],
+          explore: { enabled: explore.enabled, maxActions: explore.maxActions, includeLinks: explore.includeLinks },
           limitations: [...limitations],
         }
         study.studyPath = join(artifactsDir, 'study.json')
@@ -585,10 +793,16 @@ export function createStudyTool(runtime) {
               aria: view.aria,
               error: view.error,
               steps: view.steps,
+              exploration: view.exploration,
+              consoleErrors: view.consoleErrors,
+              pageErrors: view.pageErrors,
+              failedRequests: view.failedRequests,
+              httpErrors: view.httpErrors,
               summary: view.summary,
             })),
           })),
           limitations: study.limitations,
+          unobservedStates: study.unobservedStates,
           display: study.display,
         }
       } catch (error) {

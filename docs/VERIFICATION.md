@@ -74,7 +74,7 @@ Détail des checks (historique et paquet) :
 - `playwright-core`, `axe-core`, `pngjs`, `pixelmatch` résolus ;
 - `browser.executable` : 2 exécutables ;
 - `browser.launch` : Edge 158 lancé sans interface ;
-- `knowledge.write` : 9 fiches, stockage accessible ;
+- `knowledge.write` : store accessible et vide au départ, 8 fiches de seed disponibles ;
 - `catalog.modules` : cohérent ;
 - `client.registration` : sidebar + main présents.
 
@@ -89,27 +89,31 @@ Résultat : **17/17 checks passed**, dont le lancement réel du navigateur. Le C
 ## 3. Tests automatisés
 
 ```text
-node plugin/test/unit.test.mjs
-node plugin/test/browser.test.mjs
-node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs
+node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs plugin/test/e2e.test.mjs plugin/test/panel.test.mjs
+node portable/e2e/run.mjs
 ```
 
-| Suite | Résultat | Durée |
+| Suite | Résultat | Durée observée |
 |---|---|---|
-| Tests unitaires | 8/8 | ~0,25 s |
-| Test navigateur | 1/1 | ~17 s |
-| Suite combinée | 9/9 | ~17 s |
+| Tests unitaires | 11/11 | ~0,9 s |
+| Test navigateur | 1/1 | ~22 s |
+| E2E système DSH | 1/1 | ~17 s |
+| Rendu du panneau | 1/1 | ~6 s |
+| E2E portable sans DSH | 10/10 checks | ~17 s |
 
 Le test navigateur couvre :
 
 - capture d'une page fixture servie en HTTP local ;
 - 2 viewports (1440×900, 390×844) ;
 - 5 étapes : clic, `assertVisible`, `assertText`, capture, clic de fermeture ;
+- exploration bornée (`explore`) avec capture d'état ;
 - axe-core : détection de `image-alt` et `color-contrast` ;
 - débordement horizontal détecté sur mobile ;
 - `study.json`, DOM, ARIA, faits, captures et screenshots d'étape ;
 - `slop_visual_diff` : capture, comparaison identique, comparaison modifiée ;
 - `slop_gate` : `PASS_WITH_RESERVES` avec une réserve P2.
+
+L'E2E portable n'importe aucun package DSH. Il charge `portable/skills/`, appelle les outils Node de référence et vérifie 10 points : skills, preuve navigateur, synthèse, mémoire, gate sémantique, deux captures, diff et manifeste portable.
 
 ## 4. Étude réelle de références
 
@@ -145,17 +149,23 @@ La qualité perçue et le contraste mesuré divergent : c'est un résultat, pas 
 ## 5. Base de connaissances
 
 ```text
-slop_knowledge action=record   # 9 appels réels
+slop_knowledge action=record   # appels réels en test
 slop_knowledge action=query
 slop_knowledge action=stats
 slop_knowledge action=revise   # testé unitairement
 ```
 
-- 9 fiches : 4 principes, 3 patterns, 1 observation, 1 anti-pattern ;
+- 8 fiches de seed dans `plugin/seed/` (aucune fiche de test dans `knowledge/records/`) ;
+- import explicite `seed` : 8 copiées, second import 0 copiée / 8 ignorées ;
 - rôles : certaines `observed` avec artefacts, d'autres `inferred` avec sourceRefs ;
 - les enregistrements `observed` ont au moins une preuve ;
 - une révision incrémente `revision`, conserve `createdAt` et ajoute `history` (test unitaire) ;
 - une requête par tag retourne la fiche attendue ;
+- doublons : un titre identique est refusé (`DUPLICATE`) ;
+- principe/pattern sans portée refusé ;
+- `triangulated` avec deux artefacts de la même étude refusé ;
+- promotion `hypothesis → observed` refusée sans preuve, acceptée avec preuve ;
+- `audit` expose doublons, contradictions potentielles (heuristique) et généralisations ;
 - aucune donnée personnelle ou secrète stockée.
 
 ## 6. Porte de qualité
@@ -169,7 +179,14 @@ Cas testés :
 | P0 ouvert | `FAIL` | OK |
 | `partial` avec raison | `PASS_WITH_RESERVES` | OK |
 | Rapport réel de l'étude | `PASS_WITH_RESERVES` | OK |
-| Capacité `verified` sans preuve | `NOT_VERIFIED` | OK (logique) |
+| Claim visuel prouvé par un `README.md` | `NOT_VERIFIED` | OK (`EVIDENCE_KIND_MISMATCH`) |
+| Claim visuel prouvé par une étude sans capture | `NOT_VERIFIED` | OK |
+| Fichier de preuve vide | `NOT_VERIFIED` | OK (`EVIDENCE_INVALID`) |
+| Capture arbitraire non référencée par une étude | `NOT_VERIFIED` | OK (`SCREENSHOT_WITHOUT_PROVENANCE`) |
+| Hash de preuve incorrect | `NOT_VERIFIED` | OK (`EVIDENCE_INVALID`) |
+| Claim sans preuve | `NOT_VERIFIED` | OK (`CLAIM_WITHOUT_EVIDENCE`) |
+| Finding P0 avec axe | `FAIL` | OK |
+| Claim visuel + capture valide, claim fonctionnel + étude, claim a11y + axe | `PASS` | OK |
 
 Le rapport réel contient une étape `partial` (audit clavier/lecteur d'écran non fait) et une capacité `unavailable` (lecteur d'écran). La porte refuse donc un `PASS` sec, ce qui est le comportement voulu.
 
@@ -181,22 +198,27 @@ Le rapport réel contient une étape `partial` (audit clavier/lecteur d'écran n
 | Valeurs `undefined` dans le résultat `slop_study` | `invalid output: value is not lossless JSON` | wrapper `losslessJson()` sur tous les outils | test + appel réel |
 | Artefacts écrasés entre plusieurs URLs | captures d'une URL perdues | préfixe `url-N-` | étude 2 URLs |
 | `done` sans preuve classé `FAIL` | verdict trop dur, confondait absence de preuve et échec métier | reclassé `NOT_VERIFIED` | test unitaire |
+| `slop_gate` ne vérifiait que l'existence | un `README.md` pouvait prouver un rendu visuel | mode sémantique v2, types de preuve, hash, claims | test + E2E |
+| `slop_study` ne découvrait pas les états | captures statiques seulement | `explore`, inventaire, `unobservedStates`, actions étendues | test navigateur |
+| `slop_knowledge` acceptait les doublons et généralisations | base non fiable | refus doublons, portée obligatoire, triangulation stricte, audit | test unitaire |
+| Panneau seulement testé par un faux rendu | pas de preuve visuelle | harnais React/Chromium, captures clair/sombre | `panel.test.mjs` |
+| Benchmark inexistant | pas de comparaison reproductible | tâche, rubrique, évaluateur, pilote | `benchmark/` |
 | `partial` forcé en `NOT_VERIFIED` | une réserve honnête bloquait tout | `partial` → `PASS_WITH_RESERVES` | test + rapport réel |
 | Capture pleine page vide sur contenu révélé au scroll | fausse preuve d'une page vide | `primePage()` avant capture | constat de la passe + capture finale conservée |
 | `--check` du catalogue toujours en échec | faux drift | comparaison avec le saut de ligne final | `build-catalog --check` |
 
 ## 8. Non vérifié / limites
 
-- **Rendu visuel du panneau DSH** : la page Web renvoie 401 sans le jeton d'authentification ; aucun jeton n'a été recherché dans le navigateur ou le profil. L'enregistrement des slots est vérifié, pas le rendu.
+- **Panneau dans le shell DSH** : la page Web renvoie 401 sans le jeton d'authentification ; aucun jeton n'a été recherché. Le composant réel est rendu et capturé hors shell via `panel.test.mjs` ; l'intégration exacte à la colonne DSH n'est pas vérifiée visuellement.
 - **Lecteur d'écran** : aucun test NVDA/VoiceOver dans cette passe.
 - **Clavier réel** : la sonde de focus automatique existe, mais aucun parcours clavier manuel complet n'a été exécuté sur les références.
 - **Autres navigateurs/OS/appareils** : un seul Edge sur Windows.
 - **Sites derrière authentification/paywall** : non capturés.
 - **Dépôts externes** : inspectés, ni installés ni exécutés. Les capacités dites démontrées le sont par lecture de code/tests.
-- **Panneau client** : les tests vérifient le catalogue, la syntaxe et les slots, pas la géométrie, le contraste ou le comportement de chaque bouton dans l'application.
-- **`slop_study`** : les iframes cross-origin, canvas et états dépendant d'interactions précises restent partiels.
-- **`slop_gate`** : vérifie l'existence des fichiers, pas leur qualité ni leur pertinence.
-- **Base de connaissances** : 5 fiches sont `inferred` et doivent être triangulées avant d'être traitées comme des faits.
+- **Panneau client** : le composant réel est rendu et capturé via `panel.test.mjs` (React 18, Chromium, clair/sombre), mais pas dans le shell DSH authentifié.
+- **`slop_study`** : iframes cross-origin, shadow DOM fermé, canvas, authentification et états dépendant d'interactions précises restent partiels ; `unobservedStates` les liste.
+- **`slop_gate`** : vérifie la catégorie et l'existence des preuves, pas la qualité du design ; un document peut être vrai mais insuffisant.
+- **Base de connaissances** : la détection de contradictions est heuristique (polarité/voisinage) et signale des candidats à vérifier, pas des contradictions prouvées.
 
 ## 9. Ce qui peut être affirmé
 
@@ -208,9 +230,13 @@ Avec les preuves ci-dessus :
 4. l'entrée `end-ai-slop` et le panneau `main` sont enregistrés ;
 5. `slop_study` capture réellement des pages, des faits, des parcours et des violations axe ;
 6. `slop_visual_diff` compare réellement des pixels et écrit un diff ;
-7. `slop_knowledge` écrit, lit et révise des fiches ;
-8. `slop_gate` refuse les affirmations non étayées ;
-9. `slop_doctor` vérifie la chaîne et signale les dépendances manquantes.
+7. `slop_knowledge` écrit, lit, révise, refuse les doublons et audite les généralisations ;
+8. `slop_gate` refuse les affirmations non étayées et les preuves de mauvais type ;
+9. `slop_doctor` vérifie la chaîne et signale les dépendances manquantes ;
+10. `slop_study` explore des contrôles sûrs et documente les états non observés ;
+11. l'export portable et son E2E fonctionnent sans importer DSH ;
+12. le panneau client se rend avec React/Chromium en clair et sombre ;
+13. le benchmark produit des métriques identiques et un rapport comparatif.
 
 ## 10. Ce qui ne peut pas être affirmé
 
@@ -219,7 +245,8 @@ Avec les preuves ci-dessus :
 - que les sites capturés sont accessibles au-delà de ce qui a été testé ;
 - que les références sont conformes WCAG sur la base d'axe ;
 - que les méthodes externes ont été exécutées dans leur dépôt d'origine ;
-- que le système fonctionne sur macOS, Linux, Firefox ou Safari.
+- que le système fonctionne sur macOS, Linux, Firefox ou Safari ;
+- que le benchmark démontre une supériorité générale du système (voir le pilote et ses limites).
 
 ## 11. Dépôt distant
 
@@ -229,19 +256,30 @@ Avec les preuves ci-dessus :
 - Poussé le 3 décembre 2026.
 - Les dépendances `node_modules` et les artefacts `knowledge/studies/` ne sont pas poussés : ils sont ignorés par `.gitignore`. Le code, les skills, les fiches de connaissances, les tests et la documentation le sont.
 
-## 12. Reproduction
+## 12. Benchmark pilote
+
+- Tâche : [benchmark/tasks/01-letterpress.md](../benchmark/tasks/01-letterpress.md), mêmes contraintes pour A et B.
+- A = baseline produite par un agent sans skill ; B = artefact produit par un agent ayant chargé les skills.
+- Métriques `slop_study` : **égalité** sur axe (0), débordement (0), cibles (0), noms accessibles (0), titres (0), console (0), 768/390 capturés.
+- Revue aveugle (`reviews.json`, reviewer `blind-reviewer-3`) : A **4,00**, B **3,80**. Seul écart : B n’expose pas de CTA de contact avant 87 % de la page ; A a un `mailto:` dans le hero.
+- Conclusion : **le pilote ne démontre pas de supériorité du système**. Il démontre que le harnais détecte un défaut réel et que les métriques seules ne suffisent pas. Voir [benchmark/pilot/README.md](../benchmark/pilot/README.md).
+
+## 13. Reproduction
 
 ```powershell
 # Dépendances
 node plugin/scripts/setup.mjs
 
-# Cohérence du catalogue
+# Cohérence du catalogue et de l'export portable
 node plugin/scripts/build-catalog.mjs --check
+node scripts/export-portable-skills.mjs --check
 
 # Tests
-node plugin/test/unit.test.mjs
-node plugin/test/browser.test.mjs
-node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs
+node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs plugin/test/e2e.test.mjs plugin/test/panel.test.mjs
+node portable/e2e/run.mjs
+
+# Benchmark
+node benchmark/evaluate.mjs
 
 # Vérification statique + navigateur
 node plugin/scripts/doctor.mjs --launch

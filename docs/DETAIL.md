@@ -6,11 +6,13 @@ End AI Slop is a design-intelligence bundle for DeepSeek Harness. It adds fourte
 
 The bundle registers its own skills with `ctx.skills`, so the modules are visible in every session without copying files into `~/.dsh/skills`. It also registers:
 
-- `slop_study` — real-browser capture of pages, computed facts, DOM, ARIA, axe violations, console/network errors and scripted journeys;
-- `slop_knowledge` — evidence-linked, versioned design knowledge;
+- `slop_study` — real-browser capture of pages, computed facts, DOM, ARIA, axe violations, console/network errors, scripted journeys, bounded safe exploration and explicit unobserved states;
+- `slop_knowledge` — evidence-linked, versioned design knowledge with duplicate, contradiction and generalization audit; `seed` imports the 8 curated records from `plugin/seed/` without overwriting existing records;
 - `slop_visual_diff` — deterministic captures and pixel comparison;
-- `slop_gate` — rejects a quality report that claims a completed step without an existing evidence file;
+- `slop_gate` — checks that each important claim is linked to an adequate evidence kind (screenshot/study for visual claims, test/study for functional claims, axe for accessibility), not just to an existing file;
 - `slop_doctor` — checks skills, tools, optional dependencies, browser launch and knowledge-store access.
+
+The repository also provides `portable/`, a generated Markdown export of the skills for agents that cannot load a DSH bundle. The DSH tools are not included there; the portable `AGENTS.md` documents the fallbacks.
 
 The Client half adds an **End AI Slop** icon to the sidebar panel list. Its panel is an operational index: modules by phase, capability matrix, audited sources, and four prompts that open a new session.
 
@@ -35,4 +37,4 @@ The default knowledge store is the repository's `knowledge/` directory when the 
 
 ## Verification
 
-The repository `docs/VERIFICATION.md` records what was actually executed: browser launch, capture, axe violations on a fixture, pixel diff, knowledge write/query, gate verdicts, skill discovery and sidebar registration. A capability that was not executed is reported as unverified or unavailable.
+The repository `docs/VERIFICATION.md` records what was actually executed: browser launch, capture, axe violations on a fixture, pixel diff, knowledge write/query/audit, gate verdicts, skill discovery and sidebar registration. The E2E suite adds a full tool-chain test and a real-browser panel harness. A capability that was not executed is reported as unverified or unavailable.

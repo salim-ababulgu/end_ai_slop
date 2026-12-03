@@ -120,10 +120,10 @@ Ne déclare jamais `PASS` sur la seule base d'une absence d'erreur console. Ne d
 
 ## Outils
 
-- `slop_study` — capture navigateur, faits calculés, DOM/ARIA, axe, parcours. Si indisponible, retourne `ok:false` : ne l'invente pas.
-- `slop_knowledge` — base versionnée : `query` avant de concevoir, `record` après avoir prouvé.
+- `slop_study` — capture navigateur, faits calculés, DOM/ARIA, axe, parcours. `explore` permet une exploration bornée des contrôles sûrs ; les états non observés sont listés. Si indisponible, retourne `ok:false` : ne l'invente pas.
+- `slop_knowledge` — base versionnée : `query` avant de concevoir, `record` après avoir prouvé, `audit` pour les doublons/contradictions.
 - `slop_visual_diff` — captures reproductibles et diff pixel.
-- `slop_gate` — porte de qualité : une étape `done` sans fichier de preuve existant devient `NOT_VERIFIED`, un P0/P1 ouvert devient `FAIL`.
+- `slop_gate` — porte de qualité : chaque claim important doit être relié à une preuve existante et **de type adéquat** (capture/étude pour le visuel, test/étude pour le fonctionnel, axe pour l'accessibilité) ; une étape `done` sans claims prouvés devient `NOT_VERIFIED`, un P0/P1 ouvert devient `FAIL`.
 - `slop_doctor` — intégrité skills/outils/dépendances ; `action: launch` pour un vrai lancement navigateur.
 
 Appelle `slop_doctor` au démarrage d'une tâche longue ou après une installation. Ne bloque pas une tâche sur un outil optionnel : annonce la dégradation et utilise `web_fetch`/lecture de fichiers comme repli, en marquant les limites.

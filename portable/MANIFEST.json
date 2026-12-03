@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "source": "plugin/skills",
+  "skills": [
+    {
+      "name": "art-direction",
+      "sha256": "05d1e1a8a090deb2a0aa339f69b389f07d5345cee4abeb7e59e19ab1169ef7e6",
+      "bytes": 6646
+    },
+    {
+      "name": "content-and-microcopy",
+      "sha256": "64cce8ad4c944b882ccfe290df99471bd85c25283aef3a4159ad6f04600779e2",
+      "bytes": 6854
+    },
+    {
+      "name": "cross-reference-synthesis",
+      "sha256": "456cb1bafcbe0fceb0b39516ddbadcb8dd1112b091d2493700e0b8d0f6566f58",
+      "bytes": 6040
+    },
+    {
+      "name": "design-critique",
+      "sha256": "b09fdb3643c670030be2c5f5af0089658421891f0359f36fbafdfd6331602400",
+      "bytes": 9441
+    },
+    {
+      "name": "design-knowledge-engine",
+      "sha256": "b4c238b770957ccf11b9cb76226166ac51e65bc77f06276ac930a782bf245323",
+      "bytes": 6857
+    },
+    {
+      "name": "design-system-engineering",
+      "sha256": "08ba64aabc40e1f339f819f424f97a80dd8fa925b67fad0eb77ce90bcaccf7fe",
+      "bytes": 6823
+    },
+    {
+      "name": "end-ai-slop",
+      "sha256": "07182bdd1b65427bf02ac332330aa50127ee5e48d4e5d5e50871026097aa8849",
+      "bytes": 10135
+    },
+    {
+      "name": "frontend-implementation",
+      "sha256": "0ea004edc3e8746adea54a309382be7509bea5e348159957ea77778ae7a8e982",
+      "bytes": 6138
+    },
+    {
+      "name": "reference-forensics",
+      "sha256": "f1493ca22b82a16dcbcc74e11727738e7d095c06701ef378d64e684b77cb46a4",
+      "bytes": 7833
+    },
+    {
+      "name": "skill-integrity",
+      "sha256": "20c12cfea2ac5efb379d37376b7378fc3a2c4554c737d43df68ab1dc0e998817",
+      "bytes": 7761
+    },
+    {
+      "name": "ux-accessibility-audit",
+      "sha256": "03936625093bbca475013bb2f3f75adda31ab633faf3e1c0ac9cc01c7227b986",
+      "bytes": 6730
+    },
+    {
+      "name": "ux-journey-forensics",
+      "sha256": "46eb97e21b771fc5e2f65c5a7b64b1723a2ad84e2334a915f4139ed3dca34dd2",
+      "bytes": 7433
+    },
+    {
+      "name": "visual-design-analysis",
+      "sha256": "7d4d84cf83d1ec740033504c817d6b924f0380bef43f7c3b4ed4eb415e0118b0",
+      "bytes": 8393
+    },
+    {
+      "name": "visual-regression-lab",
+      "sha256": "88e1001eaa4965fab4c58c46e021ece721510bfa261d010437cadd212b5e8859",
+      "bytes": 5619
+    }
+  ]
+}

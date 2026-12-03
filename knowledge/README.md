@@ -1,12 +1,18 @@
 # Base de connaissances
 
-Cette base est lue et écrite par le skill `design-knowledge-engine` via l'outil `slop_knowledge`. Elle est versionnée pour être réutilisée sur tous les projets.
+Cette base est lue et écrite par le skill `design-knowledge-engine` via l'outil `slop_knowledge`. Le store du checkout part **vide**. Les fiches curatées sont dans `plugin/seed/` et s'importent explicitement :
+
+```text
+slop_knowledge action=seed
+```
+
+Aucune fiche produite par les tests n'est versionnée dans `knowledge/records/`.
 
 ## Structure
 
 ```text
 knowledge/
-├─ records/             fiches JSON versionnées
+├─ records/             store utilisateur (vide au départ ; .gitkeep)
 └─ studies/             artefacts de capture locaux (ignorés par Git)
    └─ <studyId>/
       ├─ study.json
@@ -63,6 +69,7 @@ Une connaissance `inferred` ou `hypothesis` ne doit pas fonder seule une décisi
 ```text
 slop_knowledge action=query query=typographie filterTag=lecture limit=10
 slop_knowledge action=get id=kb-...
+slop_knowledge action=seed
 slop_knowledge action=record kind=principle title="..." statement="..." confidence=observed tags=[...] evidence=[...]
 slop_knowledge action=revise id=kb-... statement="..." changeNote="..."
 slop_knowledge action=stats

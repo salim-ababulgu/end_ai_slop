@@ -49,9 +49,13 @@ label: nom court et stable
 note: question de recherche
 viewports: [...]
 steps: [...]          # uniquement pour journey, une seule URL
+explore: { enabled: true, maxActions: 4 }  # optionnel : contrôles sûrs
 useAxe: true
 captureDom: true
+notObserved: ["contenu derrière authentification", "..."]
 ```
+
+`explore` clique uniquement des contrôles sûrs (boutons, summaries, cases), évite les formulaires, soumissions et libellés destructifs, capture l'état obtenu puis referme. Les interactions non testées sont listées dans `skipped`. `notObserved` et `unobservedStates` documentent ce qui n'a pas été observé.
 
 Range les artefacts dans un dossier par étude. Pour un audit de projet, préfère un **chemin absolu** sous `<projet>/.design/evidence/<date>/` ; pour la connaissance durable, laisse le dossier par défaut `knowledge/studies/`.
 

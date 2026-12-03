@@ -129,6 +129,7 @@ export function collectFacts() {
       sections: document.querySelectorAll('section').length,
       navs: document.querySelectorAll('nav').length,
       iframes: document.querySelectorAll('iframe').length,
+      canvases: document.querySelectorAll('canvas').length,
       svgs: document.querySelectorAll('svg').length,
     },
     wordCount: clean(document.body ? document.body.innerText : '').split(/\s+/).filter(Boolean).length,
@@ -343,11 +344,27 @@ export function collectFacts() {
     .slice(0, 20)
   out.interaction = {
     interactiveCount: interactive.length,
+    inventory: interactive.slice(0, 50).map((element) => ({
+      tag: element.tagName.toLowerCase(),
+      role: element.getAttribute('role') || '',
+      type: element.getAttribute('type') || '',
+      text: textOf(element).slice(0, 80),
+      accessibleName: clean(element.getAttribute('aria-label') || element.getAttribute('title') || '').slice(0, 80),
+      selector: selectorOf(element),
+      disabled: element.hasAttribute('disabled') || element.getAttribute('aria-disabled') === 'true',
+      expanded: element.getAttribute('aria-expanded'),
+      inForm: Boolean(element.closest('form')),
+      href: element.getAttribute('href') || '',
+    })),
     smallTargets,
     disabledCount: document.querySelectorAll(':disabled, [aria-disabled="true"]').length,
     detailsCount: document.querySelectorAll('details').length,
     dialogsCount: document.querySelectorAll('dialog, [role="dialog"]').length,
     navItems: Array.from(document.querySelectorAll('nav a, nav button')).filter(isVisible).slice(0, 12).map(textOf),
+    shadowHosts: all.filter((element) => element.shadowRoot).length,
+    shadowRoots: all.filter((element) => element.shadowRoot).length,
+    iframes: document.querySelectorAll('iframe').length,
+    canvases: document.querySelectorAll('canvas').length,
   }
 
   // Accessibility observations that do not require axe.
