@@ -81,6 +81,8 @@ node plugin/scripts/doctor.mjs --launch
 #    Plugins > Add plugin > https://github.com/salim-ababulgu/end_ai_slop
 ```
 
+**Si le bundle est déjà installé, retire-le d'abord** (Plugins → End AI Slop → Remove), puis ajoute l'URL. Réajouter la même URL sans retirer peut produire l'erreur « Le changement de dépendance ne permet pas de déterminer quel package a été installé » : pnpm ne change pas la dépendance existante et DSH ne peut pas identifier le paquet ajouté. Ce n'est pas un défaut du dépôt. Voir [docs/INSTALL.md](docs/INSTALL.md).
+
 Le dossier `plugin/` contient l’implémentation du bundle ; **c’est la racine du dépôt qui est le bundle installable**. Ne pas installer `plugin/` seul : DSH doit trouver `cordis.patch.yml`, `index.js` et `client.js` à la racine du paquet.
 
 Après une modification du code Host, DSH doit recharger le module : retire le bundle puis réinstalle-le, ou redémarre DSH. Une modification du seul `client.js` peut être rechargée par HMR si le watcher client est actif.
