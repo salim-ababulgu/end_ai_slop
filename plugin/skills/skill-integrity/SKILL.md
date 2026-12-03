@@ -36,7 +36,7 @@ Lance `slop_doctor` avec `action: launch`. Vérifie :
 
 - `skills.parse` : chaque `SKILL.md` a un frontmatter valide, un nom kebab-case, une description ;
 - `skills.registry` : chaque nom apparaît dans `ctx.skills.snapshot()`, snapshot complet ;
-- `tools.registry` : `slop_study`, `slop_knowledge`, `slop_visual_diff`, `slop_doctor` visibles ;
+- `tools.registry` : les cinq outils `slop_study`, `slop_knowledge`, `slop_visual_diff`, `slop_gate`, `slop_doctor` visibles ;
 - dépendances optionnelles : `playwright-core`, `axe-core`, `pngjs`, `pixelmatch` ;
 - navigateur : Edge ou Chrome trouvé, lancement réel ;
 - base de connaissances : répertoire lisible/écrivable, nombre de fiches ;

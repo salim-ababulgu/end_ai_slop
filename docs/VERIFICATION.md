@@ -16,6 +16,7 @@ Cette page distingue explicitement :
 |---|---|---|
 | Bundle installé | `application: applied`, `warnings: []` | `plugin_manager install_bundle` |
 | Skills visibles | 14 / 14 | catalogue DSH de la session |
+| Chargement réel d'un skill | contenu `skill-integrity` retourné par l'outil `skill` | appel `skill({ name: 'skill-integrity' })` |
 | Outils visibles | 5 / 5 | `slop_doctor` → `tools.registry` |
 | `sidebar.panellist` | occupant `end-ai-slop`, ordre 20, actif | inspection `Slots.listSubTree` |
 | `main` | clé `end-ai-slop` active | inspection `Slots.listSubTree` |
