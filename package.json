@@ -73,7 +73,8 @@
     "test:browser": "node plugin/test/browser.test.mjs",
     "test:e2e": "node plugin/test/e2e.test.mjs",
     "test:panel": "node plugin/test/panel.test.mjs",
-    "test:portable": "node portable/e2e/run.mjs"
+    "test:portable": "node portable/e2e/run.mjs",
+    "test:installed": "node scripts/verify-installed.mjs"
   },
   "devDependencies": {
     "react": "^18.3.1",

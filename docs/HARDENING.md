@@ -56,6 +56,8 @@ Chaque score exige une observation, une preuve et une confiance ; une dimension 
 
 Le panneau est testé hors shell DSH ; le shell authentifié n'est pas capturé (401). Le test portable répond à l'exigence « tous les agents » : il ne dépend pas de DSH.
 
+Le paquet **réellement installé** est aussi vérifié hors processus DSH par `scripts/verify-installed.mjs` : 14/14 checks, dont les schémas `explore`, `audit`, `seed` et claims. Cela ne remplace pas un redémarrage du processus DSH, qui garde son cache de modules.
+
 ## 5. Benchmark
 
 Harnais :

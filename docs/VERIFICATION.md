@@ -100,6 +100,7 @@ node portable/e2e/run.mjs
 | E2E système DSH | 1/1 | ~17 s |
 | Rendu du panneau | 1/1 | ~6 s |
 | E2E portable sans DSH | 10/10 checks | ~17 s |
+| E2E paquet installé | 14/14 checks | ~15 s |
 
 Le test navigateur couvre :
 
@@ -114,6 +115,8 @@ Le test navigateur couvre :
 - `slop_gate` : `PASS_WITH_RESERVES` avec une réserve P2.
 
 L'E2E portable n'importe aucun package DSH. Il charge `portable/skills/`, appelle les outils Node de référence et vérifie 10 points : skills, preuve navigateur, synthèse, mémoire, gate sémantique, deux captures, diff et manifeste portable.
+
+L'E2E du **paquet installé** (`node scripts/verify-installed.mjs`) importe le paquet du profil desktop, pas les sources du workspace. Résultat observé : **14/14 checks**, dont `explore` dans le schéma de `slop_study`, `seed/audit` dans `slop_knowledge`, les claims dans `slop_gate`, 8 seeds copiées, un audit, un enregistrement/requête, un gate `PASS` et un diff. Cela prouve l'artefact installé ; le processus DSH déjà lancé doit quand même être redémarré pour charger les nouveaux schémas.
 
 ## 4. Étude réelle de références
 
@@ -236,7 +239,8 @@ Avec les preuves ci-dessus :
 9. `slop_doctor` vérifie la chaîne et signale les dépendances manquantes ;
 10. `slop_study` explore des contrôles sûrs et documente les états non observés ;
 11. l'export portable et son E2E fonctionnent sans importer DSH ;
-12. le panneau client se rend avec React/Chromium en clair et sombre ;
+12. le paquet installé expose les nouveaux schémas (`explore`, `audit`, `seed`, claims) et exécute la chaîne en 14/14 checks ;
+13. le panneau client se rend avec React/Chromium en clair et sombre ;
 13. le benchmark produit des métriques identiques et un rapport comparatif.
 
 ## 10. Ce qui ne peut pas être affirmé
@@ -278,6 +282,7 @@ node scripts/export-portable-skills.mjs --check
 # Tests
 node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs plugin/test/e2e.test.mjs plugin/test/panel.test.mjs
 node portable/e2e/run.mjs
+node scripts/verify-installed.mjs
 
 # Benchmark
 node benchmark/evaluate.mjs
@@ -286,4 +291,4 @@ node benchmark/evaluate.mjs
 node plugin/scripts/doctor.mjs --launch
 ```
 
-Pour vérifier dans DSH après une modification Host : retirer le bundle, le réinstaller, puis appeler `slop_doctor action=launch`. Vérifier les slots `sidebar.panellist` et `main`.
+Pour vérifier dans DSH après une modification Host : retirer le bundle, le réinstaller, puis **redémarrer DSH** (le `disable/enable` peut laisser les anciens schémas d'outils), puis appeler `slop_doctor action=launch`. Vérifier les slots `sidebar.panellist` et `main`.

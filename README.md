@@ -246,7 +246,7 @@ Résultats, commandes, versions et limites : [docs/VERIFICATION.md](docs/VERIFIC
 Résumé :
 
 - 11 tests unitaires passent ;
-- 1 test navigateur, 1 E2E système DSH, 1 E2E portable et 1 rendu de panneau passent ;
+- 1 test navigateur, 1 E2E système DSH, 1 E2E portable, 1 E2E paquet installé et 1 rendu de panneau passent ;
 - `slop_doctor launch` : 15/15 avant la réinstallation GitHub ; le paquet GitHub installé a été validé isolément ;
 - 14 skills visibles dans le registre DSH ;
 - 5 outils visibles ;
@@ -273,6 +273,7 @@ node plugin/scripts/build-catalog.mjs        # régénère le catalogue, le clie
 node plugin/scripts/build-catalog.mjs --check
 node plugin/scripts/setup.mjs                # dépendances optionnelles à la racine
 npm run test:all                          # DSH + E2E portable (tous agents)
+npm run test:installed                    # paquet réellement installé
 npm run benchmark                           # benchmark avec/sans système
 npm run portable:check                      # export portable à jour
 npm run doctor:launch                       # vérification statique + navigateur

@@ -21,6 +21,7 @@ Un autre agent peut exécuter ce scénario avec ses propres outils ; `portable/e
 | E2E système | `plugin/test/e2e.test.mjs` | skills → étude → exploration → synthèse → mémoire → gate → diff → portable | ~12-17 s |
 | Panneau | `plugin/test/panel.test.mjs` | rendu réel du composant client avec React/Chromium, thèmes clair et sombre | ~6-7 s |
 | E2E portable | `portable/e2e/run.mjs` | même chaîne sans DSH | ~17 s |
+| E2E paquet installé | `scripts/verify-installed.mjs` | schémas et chaîne du paquet du profil desktop, hors processus DSH | ~15 s |
 | Benchmark | `benchmark/evaluate.mjs` | métriques identiques sur deux artefacts, rapport comparatif | ~30 s |
 
 Commande :
