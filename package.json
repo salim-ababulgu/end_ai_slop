@@ -1,9 +1,63 @@
 {
-  "name": "end-ai-slop",
+  "name": "@salim-ababulgu/end-ai-slop",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Evidence-led design intelligence skill system for DeepSeek Harness, with a sidebar plugin and a real-browser verification toolchain.",
+  "description": "Design-intelligence skill system for DeepSeek Harness: evidence-led reference study, art direction, systems, implementation and verification.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salim-ababulgu/end_ai_slop.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "plugin/host",
+    "plugin/skills",
+    "plugin/scripts",
+    "plugin/catalog.json",
+    "plugin/client.js",
+    "plugin/index.js",
+    "plugin/docs",
+    "plugin/icon.svg",
+    "plugin/locale/*.json",
+    "plugin/cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "axe-core": "^4.10.3",
+    "pixelmatch": "^7.1.0",
+    "playwright-core": "^1.55.0",
+    "pngjs": "^7.0.0"
+  },
   "scripts": {
     "setup": "node plugin/scripts/setup.mjs",
     "catalog": "node plugin/scripts/build-catalog.mjs",

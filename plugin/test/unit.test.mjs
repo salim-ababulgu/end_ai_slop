@@ -16,7 +16,8 @@ import { createVisualDiffTool } from '../host/tools/visual-diff.js'
 import { createDoctorTool } from '../host/tools/doctor.js'
 
 const pluginRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
-const requireFromPlugin = createRequire(join(pluginRoot, 'package.json'))
+const repoRoot = resolve(pluginRoot, '..')
+const requireFromPlugin = createRequire(join(repoRoot, 'package.json'))
 const { PNG } = requireFromPlugin('pngjs')
 
 function fakeLogger() {
@@ -255,7 +256,7 @@ test('client module registers both slots and renders without crashing', async ()
   const props = main.meta.inject()
   const tree = main.component(props)
   const text = collectText(tree, []).join(' ')
-  for (const module of requireFromPlugin('./catalog.json').modules) assert.ok(text.includes(module.title), `missing ${module.title}`)
+  for (const module of JSON.parse(await readFile(join(pluginRoot, 'catalog.json'), 'utf8')).modules) assert.ok(text.includes(module.title), `missing ${module.title}`)
   const icon = sidebar.component({ size: 16, active: true })
   assert.equal(icon.type, 'svg')
 })

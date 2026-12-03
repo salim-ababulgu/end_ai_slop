@@ -62,12 +62,19 @@ node plugin/scripts/setup.mjs
 node plugin/scripts/doctor.mjs --launch
 
 # 3. Installation DSH
-#    Plugins > Add plugin > choisir le dossier plugin/
+#    Plugins > Add plugin > choisir la racine du dépôt end_ai_slop/
 #    ou, si plugin_manager est disponible :
-#    install_bundle target = C:\chemin\vers\end_ai_slop\plugin
+#    install_bundle target = C:\chemin\vers\end_ai_slop
+#
+#    Depuis GitHub :
+#    Plugins > Add plugin > https://github.com/salim-ababulgu/end_ai_slop
 ```
 
+Le dossier `plugin/` contient l’implémentation du bundle ; **c’est la racine du dépôt qui est le bundle installable**. Ne pas installer `plugin/` seul : DSH doit trouver `cordis.patch.yml`, `index.js` et `client.js` à la racine du paquet.
+
 Après une modification du code Host, DSH doit recharger le module : retire le bundle puis réinstalle-le, ou redémarre DSH. Une modification du seul `client.js` peut être rechargée par HMR si le watcher client est actif.
+
+Si une ancienne installation de `plugin/` existe dans le profil, retire-la avant d’installer la racine : `remove_bundle` sur `@salim-ababulgu/end-ai-slop`, puis `install_bundle` sur la racine.
 
 ### Vérifier l'installation dans DSH
 
@@ -230,9 +237,9 @@ Résumé :
 ## Développement
 
 ```powershell
-node plugin/scripts/build-catalog.mjs        # régénère plugin/catalog.json + l'injection client
+node plugin/scripts/build-catalog.mjs        # régénère le catalogue, le client et les fichiers racine du bundle
 node plugin/scripts/build-catalog.mjs --check
-node plugin/scripts/setup.mjs                # dépendances optionnelles locales
+node plugin/scripts/setup.mjs                # dépendances optionnelles à la racine
 npm test                                    # tests unitaires + navigateur
 npm run doctor:launch                       # vérification statique + navigateur
 ```
@@ -243,12 +250,18 @@ Pour ajouter un module : créer `plugin/skills/<nom>/SKILL.md`, ajouter une entr
 
 ```text
 .
-├─ plugin/                 bundle DSH (Host, Client, skills, outils, tests)
+├─ index.js                entrée Host du bundle installable
+├─ client.js               bundle client (généré)
+├─ cordis.patch.yml        patch du bundle racine
+├─ icon.svg                icône Plugin Manager
+├─ locale/                 métadonnées EN/FR du bundle
+├─ docs/DETAIL.md          page de détail du bundle
+├─ plugin/                 implémentation : host, skills, outils, tests, scripts
 ├─ catalog/catalog.json    source de vérité du catalogue affiché
 ├─ knowledge/records/      connaissances versionnées
 ├─ knowledge/studies/      artefacts locaux de capture (ignorés)
 ├─ docs/                   architecture, sources, vérification, maintenance
 ├─ docs/research/          dossiers d'audit des dépôts externes
 ├─ tests/fixtures/         page et serveur de test déterministes
-└─ package.json            scripts de développement
+└─ package.json            manifeste du bundle installable
 ```

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Install the optional local dependencies used by the tools.
- * They live in plugin/node_modules so the linked DSH bundle resolves them
- * regardless of the profile's package manager layout.
+ * They live at the repository root so both the bundle root and the nested
+ * implementation resolve the same packages.
  */
 import { spawn } from 'node:child_process'
 import { readFile, mkdir } from 'node:fs/promises'
@@ -25,10 +25,10 @@ const env = {
   npm_config_fund: 'false',
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1',
 }
-console.log(`Installing optional dependencies in ${pluginRoot}`)
+console.log(`Installing optional dependencies in ${repoRoot}`)
 const code = await new Promise((resolvePromise) => {
   const child = spawn(npm, args, {
-    cwd: pluginRoot,
+    cwd: repoRoot,
     env,
     stdio: 'inherit',
     shell: process.platform === 'win32',
@@ -45,7 +45,7 @@ if (code !== 0) {
 }
 for (const dependency of ['playwright-core', 'axe-core', 'pngjs', 'pixelmatch']) {
   try {
-    const manifest = JSON.parse(await readFile(join(pluginRoot, 'node_modules', dependency, 'package.json'), 'utf8'))
+    const manifest = JSON.parse(await readFile(join(repoRoot, 'node_modules', dependency, 'package.json'), 'utf8'))
     console.log(`${dependency} ${manifest.version} ${manifest.license ? `(${manifest.license})` : ''}`)
   } catch {
     console.warn(`${dependency} is not installed`)

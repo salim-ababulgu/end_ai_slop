@@ -13,7 +13,8 @@ import { createGateTool } from '../host/tools/gate.js'
 import { startFixtureServer } from '../../tests/fixtures/server.mjs'
 
 const pluginRoot = fileURLToPath(new URL('..', import.meta.url))
-const requireFromPlugin = createRequire(join(pluginRoot, 'package.json'))
+const repoRoot = join(pluginRoot, '..')
+const requireFromPlugin = createRequire(join(repoRoot, 'package.json'))
 const { PNG } = requireFromPlugin('pngjs')
 
 function fakeLogger() {

@@ -1,0 +1,12 @@
+# End AI Slop is one bundle: a Host half that registers skills and tools,
+# and a Client half that adds a global panel entry in the left sidebar.
+- insert:
+    - id: end-ai-slop
+      name: '@salim-ababulgu/end-ai-slop'
+      config:
+        # Leave unset to use <repo>/knowledge when the checkout is present,
+        # otherwise $DSH_HOME/end-ai-slop/knowledge.
+        # knowledgeDir: 'C:/absolute/path/to/knowledge'
+        browserChannel: msedge
+        allowFileUrls: false
+        defaultTimeoutMs: 30000

@@ -27,7 +27,7 @@ The default knowledge store is the repository's `knowledge/` directory when the 
 
 - Browser capture requires `playwright-core` and a system Microsoft Edge or Google Chrome. No browser binary is downloaded by this bundle.
 - Pixel comparison requires `pngjs` and `pixelmatch`; WCAG automation requires `axe-core`.
-- Install those optional packages from the bundle directory with `node scripts/setup.mjs`.
+- Install those optional packages from the repository root with `node plugin/scripts/setup.mjs`.
 - Automated accessibility checks cover only part of WCAG. Keyboard, screen-reader and cognitive checks remain manual.
 - Content behind authentication, paywalls or personalization is not captured unless a session is supplied; this bundle does not bypass access controls.
 - Screenshots are evidence of one browser, one OS and one date. They do not prove other browsers, devices or states.
