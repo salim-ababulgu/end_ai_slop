@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-090313-primitive-semantique-puis-composant",
+  "kind": "principle",
+  "title": "Primitive, sémantique, puis composant",
+  "statement": "Un design system maintenable sépare les valeurs primitives des rôles sémantiques et des décisions de composants ; les composants ne doivent référencer que les sémantiques, et chaque thème surcharge les sémantiques plutôt que les primitives.",
+  "confidence": "inferred",
+  "tags": [
+    "design-system",
+    "tokens",
+    "architecture"
+  ],
+  "scope": [
+    "design-system",
+    "frontend"
+  ],
+  "sourceRefs": [
+    "https://github.com/dylantarre/design-system-skills",
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  ],
+  "body": "Convention recoupée dans deux sources MIT de design systems, non testée sur un produit réel dans ce dépôt. Vérifier la dérive : un composant qui importe un primitif directement est une dette. Prévoir un lint ou une revue.\n",
+  "evidence": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:03:13.840Z",
+  "updatedAt": "2026-12-03T09:03:13.840Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:03:13.840Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

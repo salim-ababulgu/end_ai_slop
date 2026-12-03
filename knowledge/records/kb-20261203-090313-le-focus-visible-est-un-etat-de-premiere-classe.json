@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-090313-le-focus-visible-est-un-etat-de-premiere-classe",
+  "kind": "principle",
+  "title": "Le focus visible est un état de première classe",
+  "statement": "Le focus clavier doit rester visible, non masqué par un en-tête collant ou une superposition, et cohérent avec l’ordre visuel ; retirer le contour sans le remplacer par un indicateur contrasté rend une interface inutilisable au clavier.",
+  "confidence": "inferred",
+  "tags": [
+    "accessibilite",
+    "focus",
+    "clavier"
+  ],
+  "scope": [
+    "tous les écrans",
+    "composants interactifs"
+  ],
+  "sourceRefs": [
+    "https://github.com/Gabriel-Dalton/digital-accessibility-skill",
+    "https://github.com/vercel-labs/web-interface-guidelines"
+  ],
+  "body": "Critère WCAG 2.2 2.4.7 (Focus visible, AA) et 2.4.11 (Focus not obscured, AA). La vérification automatisée de ce système sonde quelques éléments mais ne remplace pas un parcours clavier complet.\n",
+  "evidence": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:03:13.894Z",
+  "updatedAt": "2026-12-03T09:03:13.894Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:03:13.894Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

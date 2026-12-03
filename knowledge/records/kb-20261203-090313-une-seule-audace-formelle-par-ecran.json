@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-090313-une-seule-audace-formelle-par-ecran",
+  "kind": "principle",
+  "title": "Une seule audace formelle par écran",
+  "statement": "Une interface gagne en distinction lorsqu’un seul geste formel domine — échelle typographique, composition décalée, matière ou traitement d’image — et que les autres dimensions restent disciplinées ; multiplier les gestes produit du bruit plutôt que de la personnalité.",
+  "confidence": "inferred",
+  "tags": [
+    "direction-artistique",
+    "distinction",
+    "composition"
+  ],
+  "scope": [
+    "marketing",
+    "editorial",
+    "produit"
+  ],
+  "sourceRefs": [
+    "https://github.com/anthropics/skills",
+    "https://github.com/aladicf/better-web-ui"
+  ],
+  "body": "Principe issu de la taxonomie anti-slop d’Anthropic et des méthodes de direction de Better Web UI, reformulé. Il ne dispense pas d’une thèse de direction : l’audace doit servir le positionnement. Vérifier sur captures réelles que le geste survit sans logo et avec le contenu d’un concurrent.\n",
+  "evidence": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:03:13.820Z",
+  "updatedAt": "2026-12-03T09:03:13.820Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:03:13.820Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

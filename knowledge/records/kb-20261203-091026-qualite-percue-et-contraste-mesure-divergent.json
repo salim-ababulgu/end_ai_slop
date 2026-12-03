@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-091026-qualite-percue-et-contraste-mesure-divergent",
+  "kind": "observation",
+  "title": "Qualité perçue et contraste mesuré divergent",
+  "statement": "Deux références publiques de grande qualité perçue peuvent néanmoins produire des violations de contraste détectées par axe : l’une affiche un contraste mesuré de 2,65:1 sur un rôle display, l’autre 3,45:1 sur du corps de texte. La qualité perçue et la conformité mesurée sont deux axes distincts.",
+  "confidence": "observed",
+  "tags": [
+    "accessibilite",
+    "contraste",
+    "axe",
+    "audit"
+  ],
+  "scope": [
+    "audit",
+    "références publiques"
+  ],
+  "evidence": [
+    {
+      "studyId": "",
+      "url": "",
+      "artifact": "",
+      "note": ""
+    },
+    {
+      "studyId": "",
+      "url": "",
+      "artifact": "",
+      "note": ""
+    }
+  ],
+  "body": "Les deux références présentent des violations color-contrast dans axe (15 nœuds sur Smashing desktop, 16 sur Linear desktop). Cela ne signifie pas que toute la page est inaccessible : les nœuds doivent être vérifiés. Cela signifie qu’un scan automatique doit être traité comme un point de départ, pas comme un verdict.",
+  "sourceRefs": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:10:26.229Z",
+  "updatedAt": "2026-12-03T09:10:26.229Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:10:26.229Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

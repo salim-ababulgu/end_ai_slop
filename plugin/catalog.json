@@ -1,0 +1,452 @@
+{
+  "name": "End AI Slop",
+  "version": "0.1.0",
+  "updated": "2026-12-03",
+  "tagline": "Un système de compétences pour concevoir avec des preuves, une direction et une vérification réelle.",
+  "principles": [
+    {
+      "title": "La preuve avant l'opinion",
+      "body": "Une capture, un DOM, une mesure calculée ou un artefact daté. Sans preuve, une affirmation est une hypothèse et doit être étiquetée comme telle."
+    },
+    {
+      "title": "La direction avant les composants",
+      "body": "Une thèse, trois territoires, une décision, une charte anti-slop. Les tokens et les cartes viennent après l'intention, jamais avant."
+    },
+    {
+      "title": "Vérifier avant de livrer",
+      "body": "Le rendu réel, les parcours, le responsive et l'accessibilité se prouvent dans un navigateur. Un fichier de skill chargé n'est pas une preuve."
+    }
+  ],
+  "phases": [
+    {
+      "id": "frame",
+      "index": "01",
+      "title": "Cadrer",
+      "intent": "Problème, utilisateur, contraintes, plan de preuves."
+    },
+    {
+      "id": "analyse",
+      "index": "02",
+      "title": "Analyser",
+      "intent": "Chaque référence séparément, avec des artefacts."
+    },
+    {
+      "id": "synthesize",
+      "index": "03",
+      "title": "Synthétiser",
+      "intent": "Comparer, trianguler, trancher sans moyenner."
+    },
+    {
+      "id": "direction",
+      "index": "04",
+      "title": "Diriger",
+      "intent": "Une direction spécifique et une voix."
+    },
+    {
+      "id": "system",
+      "index": "05",
+      "title": "Systématiser",
+      "intent": "Tokens, composants, états et gouvernance."
+    },
+    {
+      "id": "build",
+      "index": "06",
+      "title": "Implémenter",
+      "intent": "Construire fidèlement, avec des états réels."
+    },
+    {
+      "id": "verify",
+      "index": "07",
+      "title": "Vérifier",
+      "intent": "Captures, accessibilité, critique, corrections."
+    },
+    {
+      "id": "learn",
+      "index": "08",
+      "title": "Apprendre",
+      "intent": "Versionner les connaissances et prouver l'intégrité."
+    }
+  ],
+  "modules": [
+    {
+      "name": "end-ai-slop",
+      "title": "Orchestrateur",
+      "phase": "frame",
+      "summary": "Route la tâche, impose les preuves et les portes de sortie.",
+      "loadWhen": "Toujours, au début d'une tâche de conception, de refonte ou d'audit.",
+      "tools": [],
+      "status": "core",
+      "description": "Orchestrateur du système de conception web End AI Slop. À charger au début de toute tâche de design, refonte, audit, design system ou étude de références. Route la tâche vers les modules spécialisés, impose la preuve avant l'affirmation, la direction avant les composants et la vérification navigateur avant livraison.",
+      "whenToUse": "Toute demande de conception, refonte, analyse de référence, audit UX/accessibilité, design system ou vérification visuelle."
+    },
+    {
+      "name": "reference-forensics",
+      "title": "Forensique des références",
+      "phase": "analyse",
+      "summary": "Transforme des URLs en captures, DOM, faits calculés et fiches vérifiables.",
+      "loadWhen": "Dès qu'une page doit être étudiée, citée ou comparée.",
+      "tools": [
+        "slop_study",
+        "slop_knowledge"
+      ],
+      "status": "core",
+      "description": "Transformer des pages web en preuves inspectables plutôt qu'en impressions. Capture reproductible, lecture du DOM et des faits calculés, parcours, limites explicites, fiche d'évidence par référence. À charger dès qu'une URL doit être étudiée, citée ou comparée.",
+      "whenToUse": "Étude d'une ou plusieurs références web, audit d'une page existante, constitution d'un portfolio de références avant une direction artistique."
+    },
+    {
+      "name": "visual-design-analysis",
+      "title": "Analyse visuelle",
+      "phase": "analyse",
+      "summary": "Décompose typographie, couleur, composition, espace, forme et mouvement.",
+      "loadWhen": "Après capture, pour interpréter les faits visuels d'une référence.",
+      "tools": [
+        "slop_study"
+      ],
+      "status": "core",
+      "description": "Analyser la grammaire visuelle d'une interface à partir de faits calculés et de captures, sans jugement décoratif vague. Typographie, couleur, composition, espace, forme, imagerie, matière et mouvement, avec mesures, contrastes et vocabulaire partageable. À charger après une capture de référence ou avant une décision de tokens.",
+      "whenToUse": "Interpréter des captures et faits visuels, diagnostiquer un rendu générique, préparer une direction artistique ou un design system."
+    },
+    {
+      "name": "ux-journey-forensics",
+      "title": "Forensique des parcours",
+      "phase": "analyse",
+      "summary": "Reconstruit tâches, états, feedback, friction et parcours clavier.",
+      "loadWhen": "Quand la référence est un produit, un flux ou une interface interactive.",
+      "tools": [
+        "slop_study"
+      ],
+      "status": "core",
+      "description": "Reconstruire les parcours et interactions réels d'une interface, pas seulement son apparence. Cartographie des tâches, inventaire des états, captures d'étapes, feedback, erreurs, charge cognitive, clavier et responsive. À charger pour toute référence ou interface interactive, avant une refonte de flux ou un audit UX.",
+      "whenToUse": "Analyser un produit ou un flux, préparer une refonte, vérifier un parcours utilisateur, documenter les états d'une interface."
+    },
+    {
+      "name": "cross-reference-synthesis",
+      "title": "Synthèse croisée",
+      "phase": "synthesize",
+      "summary": "Compare plusieurs références, distingue conventions et signatures, tranche les tensions.",
+      "loadWhen": "Dès qu'il y a au moins deux références ou plusieurs observations.",
+      "tools": [
+        "slop_knowledge"
+      ],
+      "status": "core",
+      "description": "Comparer plusieurs références sans les moyenner. Matrice de comparaison, invariants, signatures, tensions, triangulation des preuves et décision argumentée avec alternatives rejetées. À charger dès qu'il y a au moins deux références ou plusieurs observations à synthétiser.",
+      "whenToUse": "Synthèse de plusieurs références, choix entre plusieurs directions, arbitrage de patterns contradictoires, revue d'un moodboard."
+    },
+    {
+      "name": "art-direction",
+      "title": "Direction artistique",
+      "phase": "direction",
+      "summary": "Définit la thèse, trois territoires, les signes distinctifs et les interdits.",
+      "loadWhen": "Avant toute décision de tokens, de composants ou de layout.",
+      "tools": [
+        "slop_knowledge"
+      ],
+      "status": "core",
+      "description": "Choisir et tenir une direction artistique spécifique au lieu d'assembler des tendances. Thèse, trois territoires distincts, signes signature, charte anti-slop, interdits et critères de dérive. À charger avant toute décision de tokens, de composants ou de mise en page.",
+      "whenToUse": "Nouveau projet, refonte, création d'une identité d'interface, choix entre plusieurs pistes visuelles, correction d'un rendu générique."
+    },
+    {
+      "name": "content-and-microcopy",
+      "title": "Contenu et microcopy",
+      "phase": "direction",
+      "summary": "Aligne hiérarchie de message, voix, CTA et états sur la direction.",
+      "loadWhen": "Quand le texte porte l'interface ou que le rendu sent le remplissage générique.",
+      "tools": [],
+      "status": "support",
+      "description": "Aligner le contenu et la microcopy sur la direction et l'usage. Hiérarchie de message, voix, titres, CTA, erreurs, états vides, chargement et localisation, avec chasse aux formules génériques. À charger pendant la direction et avant d'implémenter des écrans textuels.",
+      "whenToUse": "Rédiger ou réviser une interface, corriger un ton générique, concevoir des états d'erreur ou vides, préparer une localisation."
+    },
+    {
+      "name": "design-system-engineering",
+      "title": "Ingénierie du design system",
+      "phase": "system",
+      "summary": "Traduit la direction en tokens, composants, états et règles de cohérence.",
+      "loadWhen": "Après validation de la direction, avant l'implémentation.",
+      "tools": [],
+      "status": "core",
+      "description": "Traduire une direction artistique en système cohérent et implémentable. Tokens primitifs et sémantiques, échelle typographique fluide, espace, couleur, formes, motion, composants, états, thèmes et gouvernance. À charger après validation de la direction et avant l'implémentation.",
+      "whenToUse": "Créer ou refondre un design system, définir des tokens, harmoniser des composants, préparer un thème clair/sombre, corriger une incohérence d'interface."
+    },
+    {
+      "name": "frontend-implementation",
+      "title": "Implémentation frontend",
+      "phase": "build",
+      "summary": "Implémente fidèlement avec HTML sémantique, responsive, états et performance.",
+      "loadWhen": "Dès qu'on écrit ou modifie l'interface réelle.",
+      "tools": [
+        "slop_visual_diff",
+        "slop_study"
+      ],
+      "status": "core",
+      "description": "Implémenter fidèlement une direction et un design system dans la stack réelle du projet. Découverte de la stack, HTML sémantique, responsive, états, performance, accessibilité et traçabilité des écarts. À charger dès qu'on écrit ou modifie l'interface.",
+      "whenToUse": "Coder un écran, intégrer une maquette, corriger un rendu, refondre un composant, brancher un design system."
+    },
+    {
+      "name": "visual-regression-lab",
+      "title": "Régression visuelle",
+      "phase": "verify",
+      "summary": "Capture des matrices viewports/états, compare les pixels et documente les écarts.",
+      "loadWhen": "Après une implémentation ou avant une refonte visuelle.",
+      "tools": [
+        "slop_visual_diff",
+        "slop_study"
+      ],
+      "status": "core",
+      "description": "Prouver qu'une interface n'a pas régressé et qu'elle tient à tous les formats. Matrice viewports/états/thèmes, captures reproductibles, comparaison pixel, seuils explicites, revue des diffs et gestion des baselines. À charger après une implémentation ou avant/après une refonte.",
+      "whenToUse": "Vérifier un rendu, comparer avant/après, valider responsive et thèmes, mettre en place des tests visuels."
+    },
+    {
+      "name": "ux-accessibility-audit",
+      "title": "Audit UX et accessibilité",
+      "phase": "verify",
+      "summary": "Vérifie WCAG 2.2 AA, clavier, contrastes, cibles, mouvement et parcours.",
+      "loadWhen": "Avant livraison ou après tout changement d'interaction.",
+      "tools": [
+        "slop_study"
+      ],
+      "status": "core",
+      "description": "Auditer l'ergonomie et l'accessibilité réelles d'une interface, avec WCAG 2.2 AA comme plancher. Analyse automatique, clavier, focus, contrastes, cibles, zoom, mouvement, lecteur d'écran, erreurs et parcours, classés par sévérité avec preuves. À charger avant livraison ou après tout changement d'interaction.",
+      "whenToUse": "Audit accessibilité, revue UX avant mise en production, vérification clavier/contraste/mobile, correction d'un bloqueur d'usage."
+    },
+    {
+      "name": "design-critique",
+      "title": "Critique de design",
+      "phase": "verify",
+      "summary": "Revue adversariale notée : intention, distinction, craft, usage, résilience.",
+      "loadWhen": "Aux jalons de direction et avant livraison.",
+      "tools": [
+        "slop_study",
+        "slop_visual_diff"
+      ],
+      "status": "core",
+      "description": "Revue adversariale d'une interface contre son intention, ses références et ses preuves. Grille notée, détecteur de slop, tests logo/substitution/grayscale/mobile/clavier, findings P0–P3 et porte de livraison. À charger aux jalons de direction et avant toute livraison.",
+      "whenToUse": "Revue de design avant livraison, arbitrage d'une direction, diagnostic d'un rendu générique, validation d'une refonte."
+    },
+    {
+      "name": "design-knowledge-engine",
+      "title": "Moteur de connaissances",
+      "phase": "learn",
+      "summary": "Distille, versionne, relie et maintient les connaissances réutilisables.",
+      "loadWhen": "Avant une nouvelle tâche (lecture) et après une étude (écriture).",
+      "tools": [
+        "slop_knowledge"
+      ],
+      "status": "core",
+      "description": "Faire croître une connaissance de design réutilisable, versionnée et reliée à des preuves. Lecture avant conception, distillation observation-pattern-principe, niveaux de confiance, portée, révisions, contradictions et maintenance. À charger avant une nouvelle tâche et après chaque étude.",
+      "whenToUse": "Capitaliser après une étude, préparer une nouvelle conception, arbitrer des connaissances contradictoires, maintenir la base de connaissances."
+    },
+    {
+      "name": "skill-integrity",
+      "title": "Intégrité des skills",
+      "phase": "learn",
+      "summary": "Prouve ce qui est chargé, exécuté, appliqué et vérifié ; expose les limites.",
+      "loadWhen": "Au démarrage, après installation et avant de conclure une tâche.",
+      "tools": [
+        "slop_doctor",
+        "slop_gate"
+      ],
+      "status": "core",
+      "description": "Vérifier qu'un skill est réellement installé, chargé, utilisé et appliqué, au lieu de le supposer. Chaîne de preuves, détection des étapes sautées, capacités indisponibles, rapports honnêtes et procédure de réparation. À charger au démarrage, après installation et avant de conclure une tâche.",
+      "whenToUse": "Vérifier l'installation du système End AI Slop, auditer une session, diagnostiquer un skill qui ne se déclenche pas, préparer un rapport de livraison."
+    }
+  ],
+  "tools": [
+    {
+      "name": "slop_study",
+      "label": "Étude navigateur",
+      "purpose": "Captures, DOM, ARIA, faits typo/couleur/layout, axe, parcours.",
+      "requires": "playwright-core + Edge/Chrome + axe-core",
+      "status": "verified-local"
+    },
+    {
+      "name": "slop_knowledge",
+      "label": "Base de connaissances",
+      "purpose": "Fiches versionnées, requêtes, révisions, preuves liées.",
+      "requires": "aucune dépendance",
+      "status": "verified-local"
+    },
+    {
+      "name": "slop_visual_diff",
+      "label": "Comparaison visuelle",
+      "purpose": "Captures reproductibles et diff pixel avec image de diff.",
+      "requires": "playwright-core + pngjs + pixelmatch",
+      "status": "verified-local"
+    },
+    {
+      "name": "slop_gate",
+      "label": "Porte de qualité",
+      "purpose": "Vérifie qu'un rapport de qualité ne déclare pas un travail sans preuve.",
+      "requires": "aucune dépendance",
+      "status": "verified-local"
+    },
+    {
+      "name": "slop_doctor",
+      "label": "Intégrité",
+      "purpose": "Skills, outils, dépendances, navigateur, base de connaissances.",
+      "requires": "aucune dépendance",
+      "status": "verified-local"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "C01",
+      "label": "Recevoir plusieurs URLs",
+      "how": "slop_study accepte 1 à 5 URLs, avec artefacts séparés.",
+      "status": "outillé"
+    },
+    {
+      "id": "C02",
+      "label": "Examiner pages et interactions",
+      "how": "Playwright + Edge headless, DOM, ARIA, étapes scriptées.",
+      "status": "outillé"
+    },
+    {
+      "id": "C03",
+      "label": "Enregistrer des observations vérifiables",
+      "how": "study.json, captures, hash, fiches reliées à des preuves.",
+      "status": "outillé"
+    },
+    {
+      "id": "C04",
+      "label": "Analyser chaque référence séparément",
+      "how": "Une fiche par URL, pas de fusion prématurée.",
+      "status": "outillé"
+    },
+    {
+      "id": "C05",
+      "label": "Produire une synthèse argumentée",
+      "how": "Matrice, tensions, décision, rejets explicites.",
+      "status": "outillé"
+    },
+    {
+      "id": "C06",
+      "label": "Conserver les connaissances",
+      "how": "slop_knowledge : JSON versionné, confiance, preuves.",
+      "status": "outillé"
+    },
+    {
+      "id": "C07",
+      "label": "Réutiliser les connaissances",
+      "how": "Query avant conception ; skills chargés à la demande.",
+      "status": "outillé"
+    },
+    {
+      "id": "C08",
+      "label": "Vérifier les résultats réels",
+      "how": "Captures, axe, diff pixel, parcours ; jugement humain requis.",
+      "status": "partiel"
+    },
+    {
+      "id": "C09",
+      "label": "Détecter les étapes non exécutées",
+      "how": "slop_gate exige une preuve par étape déclarée terminée.",
+      "status": "outillé"
+    },
+    {
+      "id": "C10",
+      "label": "Signaler honnêtement les limites",
+      "how": "Statuts pass/warn/fail, limites stockées et rapport d'intégrité.",
+      "status": "outillé"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "decision": "Intégré via playwright-core + Edge système pour les captures et parcours.",
+      "commit": "be480cb5"
+    },
+    {
+      "name": "taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "decision": "Méthode adaptée : classification, plan écran par écran, porte multi-largeurs, copy-lint.",
+      "commit": "952435f"
+    },
+    {
+      "name": "impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "decision": "Outil seulement : revue notée 0–4 et P0–P3 transposées, CLI non intégrée.",
+      "commit": "85c3eeb"
+    },
+    {
+      "name": "UI/UX Pro Max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "decision": "Méthode et taxonomie adaptées ; données non vendorisées.",
+      "commit": "9ef93c0"
+    },
+    {
+      "name": "Better Web UI",
+      "url": "https://github.com/aladicf/better-web-ui",
+      "license": "NOASSERTION",
+      "decision": "Rejeté : licence custom, maintenance, aucune capacité exécutable.",
+      "commit": "af21dcf"
+    },
+    {
+      "name": "Vercel Agent Skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "license": "aucune SPDX",
+      "decision": "Aucune copie ; structure de règles seulement, via l'amont MIT.",
+      "commit": "5a37a63"
+    },
+    {
+      "name": "RCS Frontend Skill",
+      "url": "https://github.com/RitvikChunamari/rcs-frontend-skill",
+      "license": "MIT",
+      "decision": "Méthode adaptée : porte preuve/not_run, contrat d'interaction.",
+      "commit": "18663cf"
+    },
+    {
+      "name": "REA",
+      "url": "https://github.com/morluto/rea",
+      "license": "MIT",
+      "decision": "Outil seulement : vocabulaire evidence/couverture/limites réutilisé.",
+      "commit": "4630d8a"
+    },
+    {
+      "name": "API Anything",
+      "url": "https://github.com/goodnight000/api-anything",
+      "license": "MIT",
+      "decision": "Outil seulement : hors périmètre d'audit visuel.",
+      "commit": "5787947"
+    },
+    {
+      "name": "Web Interface Guidelines",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines",
+      "license": "MIT",
+      "decision": "Grille de revue adaptée, avec attribution.",
+      "commit": "434b7f9"
+    },
+    {
+      "name": "Anthropic frontend-design",
+      "url": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "decision": "Taxonomie anti-slop et « une seule audace » adaptées, avec attribution.",
+      "commit": "6e83444"
+    },
+    {
+      "name": "Digital Accessibility Skill",
+      "url": "https://github.com/Gabriel-Dalton/digital-accessibility-skill",
+      "license": "MIT",
+      "decision": "Méthode WCAG 2.2 et format de constat adaptés.",
+      "commit": "8e40300"
+    },
+    {
+      "name": "Design System Skills",
+      "url": "https://github.com/dylantarre/design-system-skills",
+      "license": "MIT",
+      "decision": "Conventions primitive → sémantique → composant adaptées.",
+      "commit": "45bddad"
+    },
+    {
+      "name": "Unprompted",
+      "url": "https://github.com/mocasus/unprompted",
+      "license": "MIT",
+      "decision": "Pilote : taxonomie de règles et gate de livraison, non intégré.",
+      "commit": "10cd954"
+    }
+  ]
+}

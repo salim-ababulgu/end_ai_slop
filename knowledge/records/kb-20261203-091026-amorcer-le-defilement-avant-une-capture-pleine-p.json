@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-091026-amorcer-le-defilement-avant-une-capture-pleine-p",
+  "kind": "pattern",
+  "title": "Amorcer le défilement avant une capture pleine page",
+  "statement": "Une capture pleine page d’un site à révélations au scroll peut manquer le contenu principal si le défilement n’est pas amorcé avant la capture ; il faut faire défiler la page jusqu’en bas, revenir en haut, puis capturer, et documenter que les états dépendant d’une interaction précise restent hors preuve.",
+  "confidence": "observed",
+  "tags": [
+    "capture",
+    "playwright",
+    "scroll",
+    "preuve"
+  ],
+  "scope": [
+    "capture",
+    "references",
+    "outillage"
+  ],
+  "evidence": [
+    {
+      "studyId": "",
+      "url": "",
+      "artifact": "",
+      "note": ""
+    },
+    {
+      "studyId": "",
+      "url": "",
+      "artifact": "",
+      "note": ""
+    }
+  ],
+  "body": "Constat opérationnel : la première capture de linear.app montrait un premier écran presque vide, les révélations au scroll n’ayant pas été déclenchées. L’ajout d’un défilement complet avant la capture a rendu le hero et les sections visibles. La méthode de capture doit donc amorcer le scroll et documenter ce choix. Un contenu dépendant d’une interaction plus précise peut encore manquer.",
+  "sourceRefs": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:10:26.246Z",
+  "updatedAt": "2026-12-03T09:10:26.246Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:10:26.246Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

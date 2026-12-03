@@ -1,0 +1,250 @@
+# End AI Slop
+
+**Une infrastructure de compétences pour concevoir des interfaces distinctives, fonctionnelles et vérifiées — pas des rendus génériques.**
+
+Ce dépôt contient un bundle DeepSeek Harness (DSH) avec une entrée dans la barre latérale gauche, quatorze skills chargés à la demande, cinq outils Host, une base de connaissances versionnée et une chaîne de vérification navigateur réelle.
+
+> État au 3 décembre 2026 : bundle installé, 14 skills visibles dans le catalogue DSH, 5 outils visibles, entrée `end-ai-slop` active dans `sidebar.panellist` et panneau `main` correspondant enregistré. Les preuves et les limites sont dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+## Le problème
+
+Les agents de design produisent souvent des interfaces plausibles et interchangeables : hero centré, dégradé, trois cartes égales, copy générique, accessibilité repoussée, « vérifié » sans capture. Le problème n'est pas le manque de style ; c'est le manque de **preuves**, de **direction** et de **vérification**.
+
+End AI Slop impose une chaîne :
+
+```text
+Cadrer → Étudier → Synthétiser → Diriger → Systématiser → Implémenter → Vérifier → Apprendre
+```
+
+Chaque porte exige un artefact. Une étape déclarée terminée sans preuve est traitée comme non vérifiée.
+
+## Ce qui est livré
+
+| Composant | Rôle |
+|---|---|
+| Bundle DSH `@salim-ababulgu/end-ai-slop` | Host + Client, installable dans un profil DSH |
+| Entrée barre latérale | Icône `end-ai-slop` dans `sidebar.panellist`, panneau `main` associé |
+| 14 skills | Orchestrateur + 13 modules spécialisés, chargés via l'outil `skill` |
+| `slop_study` | Captures navigateur, faits calculés, DOM/ARIA, axe, parcours scriptés |
+| `slop_knowledge` | Base JSON versionnée, preuves liées, requêtes, révisions |
+| `slop_visual_diff` | Captures reproductibles et comparaison pixel |
+| `slop_gate` | Refuse un rapport qui déclare `done` sans preuve existante |
+| `slop_doctor` | Vérifie skills, outils, dépendances, navigateur, base de connaissances |
+| Base de connaissances | 9 fiches initiales, schéma de confiance et de portée |
+| Tests | 8 tests unitaires + 1 test navigateur réel |
+| Documentation | Architecture, sources, licences, vérification, maintenance |
+
+## Démarrage
+
+### Le bundle est déjà installé ?
+
+Clique sur l'icône **End AI Slop** dans la barre latérale gauche. Le panneau s'ouvre dans la colonne centrale.
+
+Dans une session, demande simplement :
+
+```text
+Étudie ces références avec end-ai-slop : <URL 1>, <URL 2>.
+```
+
+L'agent charge l'orchestrateur, capture les pages, analyse séparément, synthétise, puis enregistre les connaissances utiles. Il ne doit pas affirmer un fait visuel sans artefact.
+
+### Installer sur une autre machine
+
+Prérequis : DeepSeek Harness récent, Node.js ≥ 20, Microsoft Edge ou Google Chrome.
+
+```powershell
+# 1. Dépendances optionnelles : navigateur, axe, image
+node plugin/scripts/setup.mjs
+
+# 2. Vérification statique
+node plugin/scripts/doctor.mjs --launch
+
+# 3. Installation DSH
+#    Plugins > Add plugin > choisir le dossier plugin/
+#    ou, si plugin_manager est disponible :
+#    install_bundle target = C:\chemin\vers\end_ai_slop\plugin
+```
+
+Après une modification du code Host, DSH doit recharger le module : retire le bundle puis réinstalle-le, ou redémarre DSH. Une modification du seul `client.js` peut être rechargée par HMR si le watcher client est actif.
+
+### Vérifier l'installation dans DSH
+
+```text
+slop_doctor action=launch
+```
+
+Le résultat doit montrer :
+
+- `skills.registry` : 14 skills visibles ;
+- `tools.registry` : 5 outils visibles ;
+- `browser.launch` : navigateur réel lancé ;
+- `knowledge.write` : base accessible ;
+- `catalog.modules` et `client.registration` : bundle et panneau cohérents.
+
+## Les 14 modules
+
+| Module | Phase | Rôle |
+|---|---|---|
+| `end-ai-slop` | Cadrer | Orchestrateur, routage, portes, contrat de sortie |
+| `reference-forensics` | Analyser | URLs → artefacts vérifiables, fiches par référence |
+| `visual-design-analysis` | Analyser | Typographie, couleur, composition, espace, matière |
+| `ux-journey-forensics` | Analyser | Parcours, états, feedback, clavier, friction |
+| `cross-reference-synthesis` | Synthétiser | Matrice, tensions, décision, rejets |
+| `art-direction` | Diriger | Thèse, trois territoires, signatures, anti-slop |
+| `content-and-microcopy` | Diriger | Voix, hiérarchie de message, CTA, erreurs |
+| `design-system-engineering` | Systématiser | Tokens, composants, états, gouvernance |
+| `frontend-implementation` | Implémenter | Fidélité, HTML sémantique, responsive, performance |
+| `visual-regression-lab` | Vérifier | Matrice de captures, diff pixel, baselines |
+| `ux-accessibility-audit` | Vérifier | WCAG 2.2 AA, clavier, contrastes, lecteurs d'écran |
+| `design-critique` | Vérifier | Revue adversariale, grille, slop detector, P0–P3 |
+| `design-knowledge-engine` | Apprendre | Distillation, confiance, versionnement, réutilisation |
+| `skill-integrity` | Apprendre | Chaîne installé → chargé → appliqué → vérifié |
+
+Détail des déclencheurs et des preuves attendues : [docs/SKILLS.md](docs/SKILLS.md).
+
+## Les 5 outils
+
+### `slop_study`
+
+Capture une à cinq URLs dans un vrai navigateur :
+
+- captures pleine page et fenêtre par viewport ;
+- faits calculés : typographie, couleurs, layout, débordements, médias, formulaires ;
+- DOM borné, snapshot ARIA ;
+- violations axe-core WCAG 2.x ;
+- erreurs console, erreurs page, requêtes échouées, statuts HTTP ;
+- étapes d'interaction : `click`, `fill`, `press`, `hover`, `wait`, `scroll`, `screenshot`, `assertVisible`, `assertText`, `assertUrl`, `goto` ;
+- `study.json` + artefacts et hash.
+
+### `slop_knowledge`
+
+- `record`, `revise`, `get`, `query`, `stats`, `archive` ;
+- types : principe, pattern, anti-pattern, observation, design-system, question ouverte ;
+- confiance : `observed`, `triangulated`, `inferred`, `hypothesis` ;
+- `observed` exige une preuve, `triangulated` au moins deux sources distinctes ;
+- portée, tags, sourceRefs, historique de révision.
+
+### `slop_visual_diff`
+
+- `capture` : screenshots déterministes par viewport ;
+- `compare` : fichiers ou dossiers PNG, image de diff, ratio, seuil ;
+- ne juge pas l'esthétique, seulement le changement de pixels.
+
+### `slop_gate`
+
+Prend un rapport JSON et vérifie :
+
+- une étape `done` a un fichier de preuve existant ;
+- `partial`, `blocked`, `not_run`, `not_applicable` ont une raison ;
+- un P0/P1 ouvert bloque ;
+- une capacité `verified` sans preuve n'est pas acceptée ;
+- verdict : `PASS`, `PASS_WITH_RESERVES`, `FAIL`, `NOT_VERIFIED`.
+
+### `slop_doctor`
+
+Vérifie la chaîne réelle : fichiers, parsing des skills, registre DSH, outils, dépendances optionnelles, exécutable navigateur, lancement réel, base de connaissances, catalogue, enregistrement client. Aucun `PASS` n'est déduit d'un README.
+
+## Base de connaissances
+
+Les fiches sont dans [`knowledge/records/`](knowledge/records). Elles sont versionnables, lisibles et reliées à des preuves ou à des sources. Les artefacts de capture vont dans `knowledge/studies/`, ignoré par Git par défaut (captures et DOM volumineux, contenu tiers).
+
+Voir [knowledge/README.md](knowledge/README.md).
+
+## Architecture
+
+```text
+DSH Client
+  client.js ── sidebar.panellist (id: end-ai-slop)
+             └ main (key: end-ai-slop) ── panneau opérationnel
+  locale NS "end-ai-slop"
+
+DSH Host
+  index.js
+    ├─ SkillProvider ── plugin/skills/*/SKILL.md ── ctx.skills
+    └─ ctx.tools
+         ├─ slop_study ───── playwright-core ── Edge/Chrome
+         │                    └─ axe-core
+         ├─ slop_knowledge ── knowledge/records
+         ├─ slop_visual_diff ─ pngjs + pixelmatch
+         ├─ slop_gate ─────── rapport JSON + fichiers existants
+         └─ slop_doctor ───── registre, deps, navigateur, stockage
+```
+
+Détail : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Sources et licences
+
+Le système **n'embarque aucun skill externe**. Les méthodes ont été étudiées dans les dépôts officiels, puis reformulées et réimplémentées. Les bibliothèques d'exécution (`playwright-core`, `axe-core`, `pngjs`, `pixelmatch`) sont des dépendances séparées, non vendoriées.
+
+- Inventaire complet, commits, licences, fichiers inspectés et décisions : [docs/SOURCES.md](docs/SOURCES.md)
+- Dossiers détaillés par dépôt : [docs/research/](docs/research/)
+- Attributions et licences tierces : [NOTICE.md](NOTICE.md)
+- Licence du code et des textes originaux : [LICENSE](LICENSE) (MIT)
+
+Points juridiques importants :
+
+- `vercel-labs/agent-skills` n'a **aucun fichier LICENSE** ni SPDX ; aucune copie n'en a été faite.
+- `aladicf/better-web-ui` utilise une licence custom `NOASSERTION` ; aucun texte ni code copié.
+- `pbakaus/impeccable`, `microsoft/playwright` : Apache-2.0 ; aucun code source copié.
+- `Leonxlnx/taste-skill`, `nextlevelbuilder/ui-ux-pro-max-skill`, `RitvikChunamari/rcs-frontend-skill`, `morluto/rea`, `goodnight000/api-anything` : MIT ; méthodes adaptées, pas de vendorisation.
+- `anthropics/skills` : Apache-2.0 porté par le dossier `frontend-design`, pas par la racine ; méthode adaptée.
+
+## Vérification
+
+```powershell
+node plugin/test/unit.test.mjs
+node plugin/test/browser.test.mjs
+node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs
+node plugin/scripts/doctor.mjs --launch
+```
+
+Résultats, commandes, versions et limites : [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+Résumé :
+
+- 8 tests unitaires passent ;
+- 1 test navigateur passe (capture, 5 étapes, axe, diff, gate) ;
+- `slop_doctor launch` : 15/15 checks ;
+- 14 skills visibles dans le registre DSH ;
+- 5 outils visibles ;
+- entrée sidebar et panneau principal actifs ;
+- étude réelle de 2 URLs × 2 viewports (25 artefacts, ~12 Mo), captures inspectées ;
+- 9 fiches de connaissances écrites et relues par l'outil.
+
+**Non vérifié** : capture visuelle du panneau DSH lui-même (authentification Web 401, aucun jeton recherché), autres navigateurs/OS, lecteur d'écran réel, parcours derrière authentification.
+
+## Limites assumées
+
+- Un navigateur, un OS, une date : une capture n'est pas une preuve universelle.
+- axe-core couvre une partie de WCAG ; le clavier, les lecteurs d'écran et la cognition restent manuels.
+- Les iframes cross-origin et les canvas ne sont pas analysés en profondeur.
+- Le contenu derrière authentification, paywall ou personnalisation n'est pas contourné.
+- Le diff pixel ne dit pas si un changement est beau ou voulu.
+- Le panneau client est un index opérationnel, pas un tableau de bord temps réel.
+- Les connaissances `inferred` doivent être triangulées avant d'être traitées comme des faits.
+
+## Développement
+
+```powershell
+node plugin/scripts/build-catalog.mjs        # régénère plugin/catalog.json + l'injection client
+node plugin/scripts/build-catalog.mjs --check
+node plugin/scripts/setup.mjs                # dépendances optionnelles locales
+npm test                                    # tests unitaires + navigateur
+npm run doctor:launch                       # vérification statique + navigateur
+```
+
+Pour ajouter un module : créer `plugin/skills/<nom>/SKILL.md`, ajouter une entrée dans `catalog/catalog.json`, relancer le build, les tests et `slop_doctor`. Voir [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
+
+## Structure
+
+```text
+.
+├─ plugin/                 bundle DSH (Host, Client, skills, outils, tests)
+├─ catalog/catalog.json    source de vérité du catalogue affiché
+├─ knowledge/records/      connaissances versionnées
+├─ knowledge/studies/      artefacts locaux de capture (ignorés)
+├─ docs/                   architecture, sources, vérification, maintenance
+├─ docs/research/          dossiers d'audit des dépôts externes
+├─ tests/fixtures/         page et serveur de test déterministes
+└─ package.json            scripts de développement
+```

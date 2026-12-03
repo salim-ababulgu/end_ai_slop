@@ -1,0 +1,16 @@
+{
+  "name": "end-ai-slop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-led design intelligence skill system for DeepSeek Harness, with a sidebar plugin and a real-browser verification toolchain.",
+  "scripts": {
+    "setup": "node plugin/scripts/setup.mjs",
+    "catalog": "node plugin/scripts/build-catalog.mjs",
+    "doctor": "node plugin/scripts/doctor.mjs",
+    "doctor:launch": "node plugin/scripts/doctor.mjs --launch",
+    "test": "node --test --test-isolation=none plugin/test/unit.test.mjs plugin/test/browser.test.mjs",
+    "test:unit": "node plugin/test/unit.test.mjs",
+    "test:browser": "node plugin/test/browser.test.mjs"
+  }
+}

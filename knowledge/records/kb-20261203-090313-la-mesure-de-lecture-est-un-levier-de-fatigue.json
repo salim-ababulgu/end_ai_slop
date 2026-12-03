@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-090313-la-mesure-de-lecture-est-un-levier-de-fatigue",
+  "kind": "principle",
+  "title": "La mesure de lecture est un levier de fatigue",
+  "statement": "Pour un contenu éditorial de plus de trois paragraphes, une mesure de 45 à 70 caractères avec un interlignage de 1,5 à 1,7 réduit la fatigue de lecture sans réduire la densité perçue ; les interfaces de contrôle dense sont un contre-exemple et privilégient des lignes plus courtes et des tailles plus petites.",
+  "confidence": "inferred",
+  "tags": [
+    "typographie",
+    "lecture",
+    "editorial",
+    "mesure"
+  ],
+  "scope": [
+    "contenu long",
+    "desktop",
+    "mobile"
+  ],
+  "sourceRefs": [
+    "https://github.com/vercel-labs/web-interface-guidelines",
+    "https://github.com/anthropics/skills"
+  ],
+  "body": "Inférence issue des méthodes de revue typographique, pas encore d’une capture comparative. À trianguler avec deux références éditoriales capturées (facts-*.json : font-size, line-height, largeur du bloc) avant de la traiter comme observée. Contre-exemple : tableaux de bord, listes de contrôle, interfaces de commande.\n",
+  "evidence": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:03:13.800Z",
+  "updatedAt": "2026-12-03T09:03:13.800Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:03:13.800Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

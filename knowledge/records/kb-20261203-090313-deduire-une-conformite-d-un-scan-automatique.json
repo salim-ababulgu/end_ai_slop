@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-090313-deduire-une-conformite-d-un-scan-automatique",
+  "kind": "anti-pattern",
+  "title": "Déduire une conformité d’un scan automatique",
+  "statement": "Un scan axe-core sans violation ne prouve pas la conformité WCAG 2.2 AA : il ne teste ni l’ordre de focus réel, ni la pertinence des labels, ni les parcours clavier, ni les lecteurs d’écran. Un rapport doit distinguer automatisé, manuel et non testé.",
+  "confidence": "inferred",
+  "tags": [
+    "accessibilite",
+    "wcag",
+    "verification"
+  ],
+  "scope": [
+    "audit",
+    "livraison"
+  ],
+  "sourceRefs": [
+    "https://github.com/Gabriel-Dalton/digital-accessibility-skill",
+    "https://github.com/microsoft/playwright"
+  ],
+  "body": "La méthode d’audit de ce système impose des tests clavier et une déclaration explicite des tests non réalisés. Le test navigateur de ce dépôt vérifie que axe détecte des violations réelles, pas qu’il couvre tout.\n",
+  "evidence": [],
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:03:13.857Z",
+  "updatedAt": "2026-12-03T09:03:13.857Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:03:13.857Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}

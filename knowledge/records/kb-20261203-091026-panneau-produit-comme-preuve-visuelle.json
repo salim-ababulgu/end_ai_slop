@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-20261203-091026-panneau-produit-comme-preuve-visuelle",
+  "kind": "pattern",
+  "title": "Panneau produit comme preuve visuelle",
+  "statement": "Sur la page marketing de Linear capturée en décembre 2026, la composition domine par une surface sombre presque monochrome et par des captures d’interface produit utilisées comme preuve ; le hero affiche un titre display Inter Variable de 64 px et une interface produit occupe la majeure partie du premier écran, tandis que les sections suivantes alternent texte court et grands blocs d’interface.",
+  "confidence": "observed",
+  "tags": [
+    "composition",
+    "marketing",
+    "dark-mode",
+    "preuve-produit"
+  ],
+  "scope": [
+    "marketing produit",
+    "dark mode",
+    "desktop"
+  ],
+  "evidence": [
+    {
+      "studyId": "",
+      "url": "",
+      "artifact": "",
+      "note": ""
+    },
+    {
+      "studyId": "",
+      "url": "",
+      "artifact": "",
+      "note": ""
+    }
+  ],
+  "sourceRefs": [
+    "https://linear.app/"
+  ],
+  "body": "Observation issue d’une capture unique (1440×900 et 390×844, 2026-12-03). Ne pas généraliser sans une deuxième référence produit. Le contraste mesuré par axe est un signal automatique, pas une preuve de qualité perçue.",
+  "status": "active",
+  "revision": 1,
+  "createdAt": "2026-12-03T09:10:26.214Z",
+  "updatedAt": "2026-12-03T09:10:26.214Z",
+  "history": [
+    {
+      "at": "2026-12-03T09:10:26.214Z",
+      "action": "created",
+      "changeNote": ""
+    }
+  ]
+}
