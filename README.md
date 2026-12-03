@@ -176,6 +176,8 @@ Détail : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Sources et licences
 
+Un exemple d'application de la méthode à l'étude réelle des deux références est disponible dans [docs/EXAMPLE-SYNTHESIS.md](docs/EXAMPLE-SYNTHESIS.md) : matrice, tensions, décision, rejets et connaissances mobilisées. C'est un exercice de synthèse, pas un site livré.
+
 Le système **n'embarque aucun skill externe**. Les méthodes ont été étudiées dans les dépôts officiels, puis reformulées et réimplémentées. Les bibliothèques d'exécution (`playwright-core`, `axe-core`, `pngjs`, `pixelmatch`) sont des dépendances séparées, non vendoriées.
 
 - Inventaire complet, commits, licences, fichiers inspectés et décisions : [docs/SOURCES.md](docs/SOURCES.md)
