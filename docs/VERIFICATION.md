@@ -62,7 +62,11 @@ Preuve : l'installation GitHub est appliquée, le paquet installé s'importe, se
 slop_doctor action=launch
 ```
 
-Résultat : **OK — 15/15 checks**.
+Résultat **avant la réinstallation depuis GitHub** : **OK — 15/15 checks**.
+
+Après la réinstallation depuis `github:salim-ababulgu/end_ai_slop`, la session DSH déjà ouverte conserve l'ancien module Host : `slop_doctor` y renvoie un échec `browser.launch` stale. Le **paquet GitHub installé** a été testé isolément (import, résolution des dépendances, lancement Edge 158 réussi), mais le doctor in-process ne sera à jour qu'après redémarrage de DSH. Ne pas interpréter cet échec comme un défaut du paquet installé.
+
+Détail des checks (historique et paquet) :
 
 - `skills.parse` : 14 skills parsés ;
 - `skills.registry` : 14 visibles ;
